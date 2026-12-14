@@ -50,8 +50,7 @@ Future<bool> applyDuaEditorResult(
       if (!context.mounted) return false;
       final confirmed = await showDialog<bool>(
         context: context,
-        builder: (_) =>
-            YesOrNoDialog(msg: S.of(context).deleteDuaConfirm),
+        builder: (_) => YesOrNoDialog(msg: S.of(context).deleteDuaConfirm),
       );
       if (confirmed != true) return false;
       final id = result.value.id;
@@ -149,9 +148,7 @@ class _DuaEditorState extends State<_DuaEditor> {
                 controller: _titleController,
                 hintText: s.duaTitleHint,
                 textInputAction: TextInputAction.next,
-                validator: (p0) => p0 == null || p0.trim().isEmpty
-                    ? s.fieldIsRequired
-                    : null,
+                validator: (p0) => p0 == null || p0.trim().isEmpty ? s.fieldIsRequired : null,
               ),
 
               const SizedBox(height: 16),
@@ -184,9 +181,7 @@ class _DuaEditorState extends State<_DuaEditor> {
                 hintText: s.duaTextHint,
                 maxLines: 5,
                 textInputAction: TextInputAction.newline,
-                validator: (p0) => p0 == null || p0.trim().isEmpty
-                    ? s.fieldIsRequired
-                    : null,
+                validator: (p0) => p0 == null || p0.trim().isEmpty ? s.fieldIsRequired : null,
               ),
 
               const SizedBox(height: 28),
@@ -235,8 +230,11 @@ class _DuaEditorState extends State<_DuaEditor> {
     final title = _titleController.text.trim();
     final text = _textController.text.trim();
 
-    final dua = (widget.dua ?? const DbDua(title: '', text: '', origin: DuaOrigin.user))
-        .copyWith(title: title, text: text, category: _categoryKey);
+    final dua = (widget.dua ?? const DbDua(title: '', text: '', origin: DuaOrigin.user)).copyWith(
+      title: title,
+      text: text,
+      category: _categoryKey,
+    );
 
     Navigator.pop(
       context,

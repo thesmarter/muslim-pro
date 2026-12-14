@@ -62,9 +62,7 @@ class DuasLoadedState extends DuasState {
     final q = query.trim();
     return _originFiltered.where((dua) {
       if (categoryKey != null && dua.category != categoryKey) return false;
-      if (q.isNotEmpty &&
-          !dua.title.contains(q) &&
-          !dua.text.contains(q)) {
+      if (q.isNotEmpty && !dua.title.contains(q) && !dua.text.contains(q)) {
         return false;
       }
       return true;
@@ -91,8 +89,7 @@ class DuasLoadedState extends DuasState {
   }
 
   @override
-  List<Object?> get props =>
-      [duas, originFilter, categoryKey, query, isSyncing];
+  List<Object?> get props => [duas, originFilter, categoryKey, query, isSyncing];
 }
 
 class DuasCubit extends Cubit<DuasState> {

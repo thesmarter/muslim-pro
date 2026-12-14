@@ -42,6 +42,12 @@ final List<AppComponent> appDashboardTabs = [
     title: (context) => S.of(context).sourceQuran,
     icon: Icons.auto_stories_rounded,
     inactiveIcon: Icons.auto_stories_outlined,
+    // Arabic Calligraphy 1: light stroke artwork in light mode,
+    // bright fill artwork in dark mode (same drawing, both files kept).
+    svgLightIconAsset: kArabicCalligraphy1OutlineAsset,
+    svgLightInactiveIconAsset: kArabicCalligraphy1OutlineAsset,
+    svgDarkIconAsset: kArabicCalligraphy1FillAsset,
+    svgDarkInactiveIconAsset: kArabicCalligraphy1FillAsset,
     widget: const QuranReadScreen(),
   ),
   AppComponent(
@@ -50,6 +56,12 @@ final List<AppComponent> appDashboardTabs = [
     shortTitle: (context) => S.of(context).shortPrayerTimes,
     icon: Icons.access_time_rounded,
     inactiveIcon: Icons.access_time_outlined,
+    // Prayer: Quran Holder Outline (light stroke) in light mode,
+    // Wudhu Ablution (bright fill) in dark mode — both kept.
+    svgLightIconAsset: kQuranHolderOutlineAsset,
+    svgLightInactiveIconAsset: kQuranHolderOutlineAsset,
+    svgDarkIconAsset: kWudhuAblutionFillAsset,
+    svgDarkInactiveIconAsset: kWudhuAblutionFillAsset,
     widget: const PrayerTimesScreen(),
   ),
   AppComponent(

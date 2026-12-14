@@ -72,12 +72,24 @@ class _DuaViewerScreenState extends State<DuaViewerScreen> {
             Wrap(
               spacing: 6,
               children: [
+                // Explicit label colours: the presets' chipTheme
+                // labelStyle defines no colour (inherit: false), so a
+                // bare Chip label can clash with its container colour.
                 Chip(
                   label: Text(duaCategoryLabel(context, _dua.category)),
+                  labelStyle: TextStyle(
+                    color: colorScheme.onPrimaryContainer,
+                  ),
+                  backgroundColor: colorScheme.primaryContainer,
                   side: BorderSide.none,
                 ),
                 Chip(
                   label: Text(_dua.isUser ? s.myDuas : s.authenticDuas),
+                  labelStyle: TextStyle(
+                    color: _dua.isUser
+                        ? colorScheme.onTertiaryContainer
+                        : colorScheme.onSurfaceVariant,
+                  ),
                   side: BorderSide.none,
                   backgroundColor: _dua.isUser
                       ? colorScheme.tertiaryContainer
@@ -85,6 +97,9 @@ class _DuaViewerScreenState extends State<DuaViewerScreen> {
                 ),
                 Chip(
                   label: Text(duaSourceTypeLabel(context, _dua.sourceType)),
+                  labelStyle: TextStyle(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                   avatar: Icon(
                     _dua.sourceType == DuaSourceType.quran
                         ? Icons.menu_book
@@ -92,7 +107,9 @@ class _DuaViewerScreenState extends State<DuaViewerScreen> {
                               ? Icons.fact_check_outlined
                               : Icons.person_outline),
                     size: 16,
+                    color: colorScheme.onSurfaceVariant,
                   ),
+                  backgroundColor: colorScheme.surfaceContainerHighest,
                   side: BorderSide.none,
                 ),
               ],

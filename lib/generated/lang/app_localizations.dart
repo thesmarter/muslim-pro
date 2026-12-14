@@ -1630,7 +1630,7 @@ abstract class S {
   /// No description provided for @onboardingUpdateDesc.
   ///
   /// In en, this message translates to:
-  /// **'Fixing Adhan issues and text rendering.\nAdded French, Turkish, and English to display and Azkar.'**
+  /// **'Complete Madinah Mushaf in Uthmani script with tajweed colours, multiple display modes and hands-free auto-scroll.\nMultiple tafsir and translations beside every ayah, downloadable for offline reading.\nFull ayah-by-ayah and surah recitation by famous reciters, with offline downloads and resume.\nTap any word for the ten recitations, morphology, grammar and word meanings.\nFixed the oversized Basmala at surah starts in the middle of pages.\nNew: build your memorisation with AI Tasmee — word-by-word tracking with tajweed and pronunciation correction.\nInstant surah and ayah search, plus Mushaf downloads management in Settings.'**
   String get onboardingUpdateDesc;
 
   /// No description provided for @onboardingUpdateTitle.
@@ -2206,7 +2206,7 @@ abstract class S {
   /// No description provided for @showcaseTourDrawerQuranDesc.
   ///
   /// In en, this message translates to:
-  /// **'Read the complete Holy Quran in Uthmani script with audio from famous reciters, tafsir, and translation'**
+  /// **'From here you reach every Quran section: reading the Mushaf, searching surahs and ayat, and full surah recitation. Inside the Mushaf you will find tafsir and translation, word info, and smart Tasmee checking'**
   String get showcaseTourDrawerQuranDesc;
 
   /// No description provided for @showcaseTourDrawerQuranTitle.
@@ -2218,7 +2218,7 @@ abstract class S {
   /// No description provided for @showcaseTourDrawerSettingsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Full app settings: customize azkar (sources, rulings), adjust fonts, themes and colors, manage alarms and reminders, backup and restore data, and multi-language support'**
+  /// **'Full app settings: customize azkar (sources, rulings), adjust fonts, themes and colors, manage alarms and reminders, backup and restore data, and multi-language support, plus Quran settings and tafsir/Tasmee downloads'**
   String get showcaseTourDrawerSettingsDesc;
 
   /// No description provided for @showcaseTourDrawerSettingsTitle.
@@ -2290,7 +2290,7 @@ abstract class S {
   /// No description provided for @showcaseTourQuranDesc.
   ///
   /// In en, this message translates to:
-  /// **'Read the Holy Quran in Uthmani script with tafsir, listening to famous reciters, and search for verses'**
+  /// **'Read the Holy Quran in Uthmani script with coloured tajweed, multiple display modes and auto-scroll, listen to famous reciters, search surahs and ayat, and learn the meaning of any word you tap'**
   String get showcaseTourQuranDesc;
 
   /// No description provided for @showcaseTourSearchDesc.

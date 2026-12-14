@@ -825,7 +825,7 @@ class STr extends S {
 
   @override
   String get onboardingUpdateDesc =>
-      'Ezan sorunları ve metin oluşturma düzeltildi.\nEkran ve Zikirlere Fransızca, Türkçe ve İngilizce dilleri eklendi.';
+      'Tecvid renkleriyle Osmanlı hatlı tam Medine Mushafı, çoklu görüntü modları ve dokunmadan otomatik kaydırma.\nHer ayetin yanında indirilebilir çoklu tefsir ve tercümeler, çevrimdışı okuma desteğiyle.\nÜnlü okuyuculardan ayet ayet ve sure sure tam tilavet, çevrimdışı indirme ve kaldığı yerden devam etme ile.\nOn kıraat, sarf, irab ve kelime anlamları için herhangi bir kelimeye dokunun.\nSayfa ortasında başlayan surelerdeki büyük Besmele boyutu düzeltildi.\nYeni: Yapay zekâ Tesmî ile ezberinizi güçlendirin — kelime kelime takip ve tecvid/telaffuz düzeltmesi.\nSure ve ayetlerde anında arama, ayrıca Ayarlar\'dan Mushaf indirmelerini yönetme.';
 
   @override
   String get onboardingUpdateTitle => 'Uygulama Güncellemesi';
@@ -1128,14 +1128,14 @@ class STr extends S {
 
   @override
   String get showcaseTourDrawerQuranDesc =>
-      'Kuran-ı Kerim\'in tamamını Osman hatlıyla okuyun, ünlü okuyuculardan dinleyin, tefsir ve tercüme ile birlikte';
+      'Buradan Kur\'an\'ın tüm bölümlerine ulaşırsınız: Mushaf\'ı okuma, sure ve ayet arama ve surelerin tam tilaveti. Mushaf içinde tefsir, tercüme, kelime bilgileri ve akıllı Tesmî kontrolü bulunur';
 
   @override
   String get showcaseTourDrawerQuranTitle => 'Kuran-ı Kerim';
 
   @override
   String get showcaseTourDrawerSettingsDesc =>
-      'Uygulamanın tüm ayarları: zikirleri özelleştirin (kaynaklar, hükümler), yazı tiplerini, temaları ve renkleri ayarlayın, alarmları ve hatırlatıcıları yönetin, verileri yedekleyin ve geri yükleyin, çoklu dil desteği';
+      'Uygulamanın tüm ayarları: zikirleri özelleştirin (kaynaklar, hükümler), yazı tiplerini, temaları ve renkleri ayarlayın, alarmları ve hatırlatıcıları yönetin, verileri yedekleyin ve geri yükleyin, çoklu dil desteği, ayrıca Kur\'an ayarları ve tefsir/Tesmî indirmeleri';
 
   @override
   String get showcaseTourDrawerSettingsTitle => 'Ayarlar';
@@ -1176,7 +1176,7 @@ class STr extends S {
 
   @override
   String get showcaseTourQuranDesc =>
-      'Kuran-ı Kerim\'i Osman hatlıyla okuyun, tefsir ve mealiyle birlikte ünlü okuyuculardan dinleyin';
+      'Renkli tecvid, çoklu görüntü modları ve otomatik kaydırmayla Kur\'an-ı Kerim\'i Osmanlı hatlı okuyun, ünlü okuyuculardan dinleyin, sure ve ayet arayın, dokunduğunuz kelimenin anlamını öğrenin';
 
   @override
   String get showcaseTourSearchDesc =>

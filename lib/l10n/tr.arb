@@ -263,7 +263,7 @@
   "noZikrSelectedAsFavorite": "Hiçbir zikir favori olarak seçilmemiş. Herhangi bir zikrin içindeki kalp simgesine tıklayın",
   "officialWebsite": "Resmi Web Sitesi",
   "ok": "Tamam",
-  "onboardingUpdateDesc": "Ezan sorunları ve metin oluşturma düzeltildi.\nEkran ve Zikirlere Fransızca, Türkçe ve İngilizce dilleri eklendi.",
+  "onboardingUpdateDesc": "Tecvid renkleriyle Osmanlı hatlı tam Medine Mushafı, çoklu görüntü modları ve dokunmadan otomatik kaydırma.\nHer ayetin yanında indirilebilir çoklu tefsir ve tercümeler, çevrimdışı okuma desteğiyle.\nÜnlü okuyuculardan ayet ayet ve sure sure tam tilavet, çevrimdışı indirme ve kaldığı yerden devam etme ile.\nOn kıraat, sarf, irab ve kelime anlamları için herhangi bir kelimeye dokunun.\nSayfa ortasında başlayan surelerdeki büyük Besmele boyutu düzeltildi.\nYeni: Yapay zekâ Tesmî ile ezberinizi güçlendirin — kelime kelime takip ve tecvid/telaffuz düzeltmesi.\nSure ve ayetlerde anında arama, ayrıca Ayarlar'dan Mushaf indirmelerini yönetme.",
   "onboardingUpdateTitle": "Uygulama Güncellemesi",
   "ourProducts": "Ürünlerimiz",
   "pageMode": "Sayfa Modu",
@@ -359,9 +359,9 @@
   "showcaseTourDrawerFakeHadithTitle": "Zayıf ve Uydurma Hadisler",
   "showcaseTourDrawerMoreDesc": "Geliştiriciyle iletişime geçin, diğer uygulamaları keşfedin ve Elmoslem Pro ile geliştirme ekibi hakkında daha fazla bilgi edinin",
   "showcaseTourDrawerMoreTitle": "Daha Fazla",
-  "showcaseTourDrawerQuranDesc": "Kuran-ı Kerim'in tamamını Osman hatlıyla okuyun, ünlü okuyuculardan dinleyin, tefsir ve tercüme ile birlikte",
+  "showcaseTourDrawerQuranDesc": "Buradan Kur'an'ın tüm bölümlerine ulaşırsınız: Mushaf'ı okuma, sure ve ayet arama ve surelerin tam tilaveti. Mushaf içinde tefsir, tercüme, kelime bilgileri ve akıllı Tesmî kontrolü bulunur",
   "showcaseTourDrawerQuranTitle": "Kuran-ı Kerim",
-  "showcaseTourDrawerSettingsDesc": "Uygulamanın tüm ayarları: zikirleri özelleştirin (kaynaklar, hükümler), yazı tiplerini, temaları ve renkleri ayarlayın, alarmları ve hatırlatıcıları yönetin, verileri yedekleyin ve geri yükleyin, çoklu dil desteği",
+  "showcaseTourDrawerSettingsDesc": "Uygulamanın tüm ayarları: zikirleri özelleştirin (kaynaklar, hükümler), yazı tiplerini, temaları ve renkleri ayarlayın, alarmları ve hatırlatıcıları yönetin, verileri yedekleyin ve geri yükleyin, çoklu dil desteği, ayrıca Kur'an ayarları ve tefsir/Tesmî indirmeleri",
   "showcaseTourDrawerSettingsTitle": "Ayarlar",
   "showcaseTourDrawerTallyDesc": "Yan menüden dijital tesbihi açarak günlük ve haftalık zikir takibiyle kolayca Allah'ı tesbih edin",
   "showcaseTourDrawerTallyTitle": "Tesbih",
@@ -373,7 +373,7 @@
   "showcaseTourPrayer": "Namaz Vakitleri ve Ezan",
   "showcaseTourPrayerDesc": "Doğru namaz vakitlerini görüntüleyin, ünlü müezzinlerden ezan dinleyin ve vakit ayarlarını yapın",
   "showcaseTourQuran": "Kuran-ı Kerim",
-  "showcaseTourQuranDesc": "Kuran-ı Kerim'i Osman hatlıyla okuyun, tefsir ve mealiyle birlikte ünlü okuyuculardan dinleyin",
+  "showcaseTourQuranDesc": "Renkli tecvid, çoklu görüntü modları ve otomatik kaydırmayla Kur'an-ı Kerim'i Osmanlı hatlı okuyun, ünlü okuyuculardan dinleyin, sure ve ayet arayın, dokunduğunuz kelimenin anlamını öğrenin",
   "showcaseTourSearchDesc": "Uygulamanın tüm içeriğinde arama yapın: zikirler ve başlıkları, Kuran-ı Kerim ve ayetler, hadisler. Anahtar kelime aramasıyla ihtiyacınız olanı hızlıca bulun",
   "showcaseTourSearchTitle": "Arama",
   "showcaseTourSettings": "Ayarlar",
@@ -554,7 +554,13 @@
   "noDuasFoundDesc": "Farklı bir kelime veya kategori deneyin",
   "shortFavoritesZikr": "Zikrim",
   "shortPrayerTimes": "Namaz",
-  "@duasCount": {"placeholders": {"count": {"type": "int"}}},
+  "@duasCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "duaHadithGrade": "Hadis derecesi",
   "duaReferenceNumber": "Referans numarası",
   "duaSourceType": "Kaynak türü",

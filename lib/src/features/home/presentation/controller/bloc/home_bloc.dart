@@ -107,8 +107,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final language = _currentLanguage;
 
     final dbTitles = await hisnDBHelper.getAllTitles();
-    final titleTranslations =
-        await translationDBHelper.getAllTitleTranslations(language);
+    final titleTranslations = await translationDBHelper.getAllTitleTranslations(language);
     final translatedTitles = _applyTitleTranslations(dbTitles, titleTranslations);
 
     final List<DbTitle> filtered = await applyFiltersOnTitels(
@@ -120,14 +119,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final azkarFromDB = await hisnDBHelper.getContentsByIds(
       ids: listDbContentFavourite.map((e) => e.itemId).toList(),
     );
-    final contentTranslations =
-        await translationDBHelper.getAllContentTranslations(language);
+    final contentTranslations = await translationDBHelper.getAllContentTranslations(language);
     final translatedAzkar = _applyContentTranslations(azkarFromDB, contentTranslations);
     final filteredAzkar = filters.getFilteredZikr(translatedAzkar);
     final bookmarkedTitlesIds = await userDataDBHelper.getAllFavoriteTitles();
 
     final arrangement = appSettingsRepo.getDashboardArrangement(appDashboardTabs.length);
-    
+
     emit(
       HomeLoadedState(
         titles: filtered,
@@ -233,8 +231,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final language = _currentLanguage;
 
     final dbTitles = await hisnDBHelper.getAllTitles();
-    final titleTranslations =
-        await translationDBHelper.getAllTitleTranslations(language);
+    final titleTranslations = await translationDBHelper.getAllTitleTranslations(language);
     final translatedTitles = _applyTitleTranslations(dbTitles, titleTranslations);
     final List<DbTitle> filtered = await applyFiltersOnTitels(
       translatedTitles,
@@ -245,8 +242,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final azkarFromDB = await hisnDBHelper.getContentsByIds(
       ids: listDbContentFavourite.map((e) => e.itemId).toList(),
     );
-    final contentTranslations =
-        await translationDBHelper.getAllContentTranslations(language);
+    final contentTranslations = await translationDBHelper.getAllContentTranslations(language);
     final translatedAzkar = _applyContentTranslations(azkarFromDB, contentTranslations);
 
     final filteredAzkar = event.filters.getFilteredZikr(translatedAzkar);

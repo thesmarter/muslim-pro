@@ -36,9 +36,7 @@ class DuasRepo {
     http.Client? httpClient,
     Future<String> Function()? loadBundledCatalog,
   }) : _httpClient = httpClient ?? http.Client(),
-       _loadBundledCatalog =
-           loadBundledCatalog ??
-           (() => rootBundle.loadString(kDuasBundledAsset));
+       _loadBundledCatalog = loadBundledCatalog ?? (() => rootBundle.loadString(kDuasBundledAsset));
 
   Future<List<DbDua>> _allDuas() async {
     final db = await _userDataDBHelper.database;
@@ -89,17 +87,13 @@ class DuasRepo {
   ///
   /// Returns `true` when local default duas were actually updated.
   Future<bool> syncFromRemote({bool force = false}) async {
-
     try {
-      final response = await _httpClient
-          .get(Uri.parse(kDuasRemoteUrl))
-          .timeout(_httpTimeout);
+      final response = await _httpClient.get(Uri.parse(kDuasRemoteUrl)).timeout(_httpTimeout);
       if (response.statusCode != 200) return false;
 
       final catalog = DuaCatalog.fromJsonString(response.body);
       if (catalog.duas.isEmpty ||
-          compareDuaCatalogVersions(catalog.version, DuaCatalog.emptyVersion) <=
-              0) {
+          compareDuaCatalogVersions(catalog.version, DuaCatalog.emptyVersion) <= 0) {
         return false;
       }
       if (compareDuaCatalogVersions(
@@ -138,8 +132,7 @@ class DuasRepo {
   }) async {
     final db = await _userDataDBHelper.database;
     final now = DateTime.now();
-    final nextOrder =
-        await DuasDatabaseHelper.maxUserSortOrder(db) + 1;
+    final nextOrder = await DuasDatabaseHelper.maxUserSortOrder(db) + 1;
     final dua = DbDua(
       title: title.trim(),
       text: text.trim(),

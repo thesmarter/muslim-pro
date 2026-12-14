@@ -5,11 +5,17 @@ import 'package:muslim/src/features/home/data/data_source/app_dashboard_tabs.dar
 import 'package:muslim/src/features/home/presentation/components/tab_icon.dart';
 
 void main() {
-  Future<Widget> captureIcon(WidgetTester tester, String tabId, bool active) async {
+  Future<Widget> captureIcon(
+    WidgetTester tester,
+    String tabId,
+    bool active, {
+    Brightness brightness = Brightness.light,
+  }) async {
     late Widget captured;
     final component = appDashboardTabs.singleWhere((c) => c.id == tabId);
     await tester.pumpWidget(
       MaterialApp(
+        theme: ThemeData(brightness: brightness),
         home: Builder(
           builder: (context) {
             captured = buildTabIcon(context, component, active: active);
@@ -18,6 +24,9 @@ void main() {
         ),
       ),
     );
+    // Let the animated theme transition finish so `captured` reflects the
+    // requested brightness (not the previous capture's theme).
+    await tester.pump(const Duration(milliseconds: 400));
     return captured;
   }
 
@@ -40,13 +49,51 @@ void main() {
     );
   });
 
-  testWidgets('other tabs keep their Material icons', (tester) async {
-    final icon = await captureIcon(tester, 'quran', true);
-    expect(icon, isA<Icon>());
-    expect((icon as Icon).icon, Icons.auto_stories_rounded);
+  testWidgets('quran tab: calligraphy outline in light, fill in dark', (tester) async {
+    final lightIcon = await captureIcon(tester, 'quran', true);
+    expect(lightIcon, isA<SvgPicture>());
+    expect(
+      ((lightIcon as SvgPicture).bytesLoader as SvgAssetLoader).assetName,
+      kArabicCalligraphy1OutlineAsset,
+    );
 
-    final inactiveIcon = await captureIcon(tester, 'prayer_times', false);
-    expect(inactiveIcon, isA<Icon>());
-    expect((inactiveIcon as Icon).icon, Icons.access_time_outlined);
+    final darkIcon = await captureIcon(
+      tester,
+      'quran',
+      true,
+      brightness: Brightness.dark,
+    );
+    expect(darkIcon, isA<SvgPicture>());
+    expect(
+      ((darkIcon as SvgPicture).bytesLoader as SvgAssetLoader).assetName,
+      kArabicCalligraphy1FillAsset,
+    );
+  });
+
+  testWidgets('prayer tab: holder outline in light, wudhu fill in dark', (tester) async {
+    final lightIcon = await captureIcon(tester, 'prayer_times', true);
+    expect(lightIcon, isA<SvgPicture>());
+    expect(
+      ((lightIcon as SvgPicture).bytesLoader as SvgAssetLoader).assetName,
+      kQuranHolderOutlineAsset,
+    );
+
+    final darkIcon = await captureIcon(
+      tester,
+      'prayer_times',
+      false,
+      brightness: Brightness.dark,
+    );
+    expect(darkIcon, isA<SvgPicture>());
+    expect(
+      ((darkIcon as SvgPicture).bytesLoader as SvgAssetLoader).assetName,
+      kWudhuAblutionFillAsset,
+    );
+  });
+
+  testWidgets('other tabs keep their Material icons', (tester) async {
+    final icon = await captureIcon(tester, 'index', true);
+    expect(icon, isA<Icon>());
+    expect((icon as Icon).icon, Icons.menu_book_rounded);
   });
 }

@@ -135,9 +135,7 @@ class _NavBarItem extends StatelessWidget {
               curve: animationProperties.curve,
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               decoration: BoxDecoration(
-                color: isSelected
-                    ? selectedColor.withValues(alpha: 0.14)
-                    : Colors.transparent,
+                color: isSelected ? selectedColor.withValues(alpha: 0.14) : Colors.transparent,
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Column(
@@ -165,9 +163,7 @@ class _NavBarItem extends StatelessWidget {
                       title,
                       style: item.textStyle.copyWith(
                         fontSize: 11,
-                        fontWeight: isSelected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                         color: labelColor,
                       ),
                       maxLines: 1,

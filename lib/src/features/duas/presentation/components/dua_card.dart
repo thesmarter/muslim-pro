@@ -56,8 +56,7 @@ class DuaCard extends StatelessWidget {
             onPressed: (_) async {
               final confirmed = await showDialog<bool>(
                 context: context,
-                builder: (_) =>
-                    YesOrNoDialog(msg: S.of(context).deleteDuaConfirm),
+                builder: (_) => YesOrNoDialog(msg: S.of(context).deleteDuaConfirm),
               );
               if (confirmed != true || !context.mounted || dua.id == null) {
                 return;

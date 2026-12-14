@@ -99,8 +99,7 @@ class _DuasScreenState extends State<DuasScreen> {
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.only(top: 4, bottom: 100),
                         itemCount: visible.length,
-                        itemBuilder: (context, index) =>
-                            DuaCard(dua: visible[index]),
+                        itemBuilder: (context, index) => DuaCard(dua: visible[index]),
                       ),
               ),
             ),
@@ -157,8 +156,7 @@ class _DuasScreenState extends State<DuasScreen> {
           ),
         ],
         selected: {state.originFilter},
-        onSelectionChanged: (selection) =>
-            cubit.setOriginFilter(selection.first),
+        onSelectionChanged: (selection) => cubit.setOriginFilter(selection.first),
       ),
     );
   }
@@ -180,26 +178,65 @@ class _DuasScreenState extends State<DuasScreen> {
         children: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: FilterChip(
-              label: Text(s.duasAllCategories),
+            child: _categoryChip(
+              context,
+              label: s.duasAllCategories,
               selected: state.categoryKey == null,
-              showCheckmark: false,
               onSelected: (_) => cubit.setCategory(null),
             ),
           ),
           ...categories.map(
             (key) => Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
-              child: FilterChip(
-                label: Text(duaCategoryLabel(context, key)),
+              child: _categoryChip(
+                context,
+                label: duaCategoryLabel(context, key),
                 selected: state.categoryKey == key,
-                showCheckmark: false,
                 onSelected: (_) => cubit.setCategory(key),
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  /// Category filter chip with explicit, theme-safe colours.
+  ///
+  /// The app presets' `chipTheme.labelStyle` sets no colour
+  /// (`inherit: false`), so a bare [FilterChip] label falls back to the
+  /// default text colour, which clashes with the presets' saturated
+  /// `selectedColor` backgrounds (dark label on brown/gold). Colours are
+  /// therefore pinned to the [ColorScheme] (same pattern as
+  /// `TitleFreqFilterCard`): `onPrimary` on `primary` when selected,
+  /// `onSurface` on `surfaceContainerHighest` otherwise — guaranteed
+  /// contrast in every preset, light and dark.
+  Widget _categoryChip(
+    BuildContext context, {
+    required String label,
+    required bool selected,
+    required ValueChanged<bool> onSelected,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    return FilterChip(
+      label: Text(
+        label,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+          color: selected ? scheme.onPrimary : scheme.onSurface,
+        ),
+      ),
+      selected: selected,
+      showCheckmark: false,
+      selectedColor: scheme.primary,
+      backgroundColor: scheme.surfaceContainerHighest,
+      side: BorderSide.none,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      onSelected: onSelected,
     );
   }
 
@@ -219,15 +256,11 @@ class _DuasScreenState extends State<DuasScreen> {
         Empty(
           isImage: false,
           icon: isSearching ? Icons.search_off : Icons.front_hand_outlined,
-          title: isSearching
-              ? s.noDuasFound
-              : (isUserFilter ? s.noUserDuas : s.noDuasFound),
+          title: isSearching ? s.noDuasFound : (isUserFilter ? s.noUserDuas : s.noDuasFound),
           description: isSearching
               ? s.noDuasFoundDesc
               : (isUserFilter ? s.noUserDuasDesc : s.noDuasFoundDesc),
-          onButtonCLick: isUserFilter && !isSearching
-              ? () => _addDua(context)
-              : null,
+          onButtonCLick: isUserFilter && !isSearching ? () => _addDua(context) : null,
           buttonText: s.addDua,
         ),
       ],

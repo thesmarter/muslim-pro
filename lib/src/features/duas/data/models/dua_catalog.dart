@@ -77,10 +77,8 @@ class DuaCatalog extends Equatable {
 /// missing segments count as 0). Returns negative/zero/positive like
 /// `Comparable.compareTo`.
 int compareDuaCatalogVersions(String a, String b) {
-  List<int> segments(String version) => version
-      .split('.')
-      .map((part) => int.tryParse(part.trim()) ?? 0)
-      .toList();
+  List<int> segments(String version) =>
+      version.split('.').map((part) => int.tryParse(part.trim()) ?? 0).toList();
 
   final left = segments(a);
   final right = segments(b);

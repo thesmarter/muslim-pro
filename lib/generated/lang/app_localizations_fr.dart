@@ -826,7 +826,7 @@ class SFr extends S {
 
   @override
   String get onboardingUpdateDesc =>
-      'Correction des problèmes d\'Adhan et d\'affichage du texte.\nAjout du français, du turc et de l\'anglais dans l\'affichage et les Azkar.';
+      'Mushaf de Médine complet en écriture Uthmani avec couleurs de tajwîd, plusieurs modes d\'affichage et défilement automatique.\nPlusieurs tafsirs et traductions près de chaque verset, téléchargeables pour une lecture hors ligne.\nRécitation complète verset par verset et sourate par sourate par de célèbres récitateurs, avec téléchargements hors ligne et reprise.\nTouchez un mot pour les dix récitations, la morphologie, la grammaire et les sens des mots.\nCorrection de la Basmala surdimensionnée au début des sourates en milieu de page.\nNouveau : consolidez votre mémorisation avec le Tasmî intelligent — suivi mot à mot et correction du tajwîd et de la prononciation.\nRecherche instantanée dans les sourates et les versets, et gestion des téléchargements du Mushaf dans les Paramètres.';
 
   @override
   String get onboardingUpdateTitle => 'Mise à jour de l\'application';
@@ -1137,14 +1137,14 @@ class SFr extends S {
 
   @override
   String get showcaseTourDrawerQuranDesc =>
-      'Lisez le Saint Coran complet en écriture Uthmani avec audio des récitateurs célèbres, tafsir et traduction';
+      'D\'ici, accédez à toutes les sections du Coran : lecture du Mushaf, recherche de sourates et de versets, et récitation complète des sourates. Dans le Mushaf : tafsir, traduction, informations sur les mots et correction intelligente Tasmî';
 
   @override
   String get showcaseTourDrawerQuranTitle => 'Saint Coran';
 
   @override
   String get showcaseTourDrawerSettingsDesc =>
-      'Paramètres complets de l\'application : personnalisez les azkar (sources, règles), ajustez les polices, thèmes et couleurs, gérez les alarmes et rappels, sauvegardez et restaurez les données, et support multilingue';
+      'Paramètres complets de l\'application : personnalisez les azkar (sources, règles), ajustez les polices, thèmes et couleurs, gérez les alarmes et rappels, sauvegardez et restaurez les données, et support multilingue, ainsi que les paramètres du Coran et les téléchargements de tafsir et du Tasmî';
 
   @override
   String get showcaseTourDrawerSettingsTitle => 'Paramètres';
@@ -1185,7 +1185,7 @@ class SFr extends S {
 
   @override
   String get showcaseTourQuranDesc =>
-      'Lisez le Saint Coran en écriture Uthmani avec tafsir, écoutez les récitateurs célèbres et recherchez des versets';
+      'Lisez le Saint Coran en écriture Uthmani avec tajwîd coloré, plusieurs modes d\'affichage et défilement automatique, écoutez de célèbres récitateurs, recherchez sourates et versets, et découvrez le sens de chaque mot touché';
 
   @override
   String get showcaseTourSearchDesc =>

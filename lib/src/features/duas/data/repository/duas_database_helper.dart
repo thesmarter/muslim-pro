@@ -20,7 +20,8 @@ class DuasDatabaseHelper {
 
   static const String tableName = 'duas';
 
-  static const String createTableSql = '''
+  static const String createTableSql =
+      '''
   CREATE TABLE IF NOT EXISTS "$tableName" (
     "_id"	INTEGER,
     "remote_id"	TEXT UNIQUE,
@@ -167,8 +168,7 @@ class DuasDatabaseHelper {
         if (remoteId == null || remoteId.isEmpty) continue;
         catalogIds.add(remoteId);
 
-        final existingCreatedRaw =
-            existingByRemoteId[remoteId]?['created_at'];
+        final existingCreatedRaw = existingByRemoteId[remoteId]?['created_at'];
         final stamped = dua.copyWith(
           origin: DuaOrigin.remote,
           updatedAt: now,

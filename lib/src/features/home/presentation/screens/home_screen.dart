@@ -104,8 +104,7 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen>
-    with WidgetsBindingObserver {
+class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingObserver {
   late final PersistentTabController _navController;
   final themeCubit = sl<ThemeCubit>();
   late Brightness _brightness;
@@ -135,8 +134,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   void _initShowcaseTour() {
-    final arrangement =
-        (context.read<HomeBloc>().state as HomeLoadedState).dashboardArrangement;
+    final arrangement = (context.read<HomeBloc>().state as HomeLoadedState).dashboardArrangement;
 
     final int azkarTabIdx = arrangement.indexOf(
       appDashboardTabs.indexWhere((t) => t.id == 'index'),
@@ -273,13 +271,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     return component.widget is QuranReadScreen;
   }
 
-
   bool _isFabVisible(List<int> arrangement) {
     final selectedIndex = _navController.index;
     if (selectedIndex < 0 || selectedIndex >= arrangement.length) return false;
     final component = appDashboardTabs[arrangement[selectedIndex]];
-    return component.widget is TitlesScreen &&
-        (ModalRoute.of(context)?.isCurrent ?? true);
+    return component.widget is TitlesScreen && (ModalRoute.of(context)?.isCurrent ?? true);
   }
 
   @override
@@ -315,8 +311,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             if (previousArrangement != null &&
                 previousArrangement.join(',') != arrangement.join(',')) {
               final selectedIndex = _navController.index;
-              if (selectedIndex >= 0 &&
-                  selectedIndex < previousArrangement.length) {
+              if (selectedIndex >= 0 && selectedIndex < previousArrangement.length) {
                 final selectedComponent = previousArrangement[selectedIndex];
                 final newIndex = arrangement.indexOf(selectedComponent);
                 if (newIndex >= 0 && newIndex != selectedIndex) {
@@ -334,9 +329,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                 _handleSystemBack();
               },
               child: AnimatedBuilder(
-              animation: _navController,
-              builder: (context, child) {
-                return PersistentTabView(
+                animation: _navController,
+                builder: (context, child) {
+                  return PersistentTabView(
                     controller: _navController,
                     tabs: _cachedTabs(arrangement),
                     navBarBuilder: (navBarConfig) => MuslimBottomNavBar(
@@ -356,8 +351,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                               ? Showcase(
                                   key: ShowcaseTourKeys.fabTally,
                                   title: S.of(context).showcaseTourTallyFabTitle,
-                                  description:
-                                      S.of(context).showcaseTourTallyFabDesc,
+                                  description: S.of(context).showcaseTourTallyFabDesc,
                                   targetShapeBorder: const CircleBorder(),
                                   child: FloatingActionButton(
                                     tooltip: S.of(context).tally,

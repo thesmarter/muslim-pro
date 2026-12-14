@@ -21,6 +21,14 @@ class AppComponent {
   final String? svgIconAsset;
   final String? svgInactiveIconAsset;
 
+  /// Brightness-specific SVG artwork: when set for the current theme
+  /// brightness it wins over [svgIconAsset]/[svgInactiveIconAsset]
+  /// (light artwork in light mode, bright artwork in dark mode).
+  final String? svgLightIconAsset;
+  final String? svgLightInactiveIconAsset;
+  final String? svgDarkIconAsset;
+  final String? svgDarkInactiveIconAsset;
+
   final Widget widget;
 
   const AppComponent({
@@ -31,6 +39,10 @@ class AppComponent {
     required this.inactiveIcon,
     this.svgIconAsset,
     this.svgInactiveIconAsset,
+    this.svgLightIconAsset,
+    this.svgLightInactiveIconAsset,
+    this.svgDarkIconAsset,
+    this.svgDarkInactiveIconAsset,
     required this.widget,
   });
 }
