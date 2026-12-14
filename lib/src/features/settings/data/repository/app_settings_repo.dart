@@ -235,4 +235,23 @@ class AppSettingsRepo {
 
   Future<void> changeShowAudioBarStatus({required bool value}) => box.write(showAudioBarKey, value);
 
+  ///MARK:Quran Library
+  /* ******* Quran Library preferences ******* */
+
+  /// Show Tasmee' (AI recitation checking) button in the Mushaf top bar.
+  /// Defaults to true (the library default); the user can hide it here.
+  static const String _quranTasmeeEnabledKey = "quranTasmeeEnabled";
+  bool get quranTasmeeEnabled => box.read(_quranTasmeeEnabledKey) ?? true;
+
+  Future<void> changeQuranTasmeeEnabled({required bool value}) =>
+      box.write(_quranTasmeeEnabledKey, value);
+
+  /// Allow landscape orientations while the Quran screen is visible
+  /// (enables the dual-page and Quran+tafsir side display modes).
+  /// The app's global portrait lock is restored when the screen closes.
+  static const String _quranAllowLandscapeKey = "quranAllowLandscape";
+  bool get quranAllowLandscape => box.read(_quranAllowLandscapeKey) ?? true;
+
+  Future<void> changeQuranAllowLandscape({required bool value}) =>
+      box.write(_quranAllowLandscapeKey, value);
 }

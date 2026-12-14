@@ -3,68 +3,79 @@ description: muslim-pro start kit app.
 
 publish_to: "none"
 
-version: 3.3.7+43
+version: 3.4.0+44
 
 environment:
-  sdk: ">=3.8.0 <4.0.0"
-  flutter: ">=3.32.0 <4.0.0"
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0 <4.0.0"
 
 dependencies:
   adhan: ^2.0.0+1
-  archive: ^4.1.0
+  archive: ^4.7.1
   audio_session: ^0.2.4
   audioplayers: ^6.8.1
   auto_size_text: ^3.0.0
-  bloc: ^9.2.1
+  bloc: ^9.2.3
   bot_toast: ^4.1.3
   capture_widget:
     path: packages/capture_widget
   day_night_time_picker: ^1.3.1
   easy_debounce: ^2.0.3
   equatable: ^3.0.0
-  file_picker: ^13.1.0
+  file_picker: ^13.6.3
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.3
   flutter_colorpicker: ^1.1.0
   flutter_email_sender: ^11.2.0
-  flutter_expandable_fab: ^2.5.2
+  flutter_expandable_fab: ^3.0.0
   flutter_local_notifications: ^23.1.0
   flutter_localizations:
     sdk: flutter
   flutter_native_splash: ^2.4.8
   flutter_slidable: ^5.2.0
-  flutter_timezone: ^5.1.0
+  flutter_timezone: ^5.1.1
   flutter_zoom_drawer: ^3.2.0
-  fluttertoast: ^10.0.0
+  fluttertoast: ^10.0.3
   gal: ^3.0.1
-  geocoding: ^5.0.0
-  geolocator: ^14.0.3
+  geocoding: ^5.1.0
+  geolocator: ^14.2.0
   get: ^4.7.3
   get_it: ^9.2.1
   get_storage: ^2.1.1
   hijri: ^3.0.0
-  http: ^1.6.0
+  http: ^1.7.0
   infinite_scroll_pagination: ^6.0.0
   intl: ^0.20.2
   just_audio: ^0.10.6
-  package_info_plus: ^10.2.1
+  material_ui: ^1.13.0
+  package_info_plus: ^10.2.2
   path: ^1.9.1
   path_provider: ^2.1.6
   persistent_bottom_nav_bar_v2: ^7.0.0
-  quran_library: ^5.0.1
+  quran_library: ^5.2.0
   rxdart: ^0.28.0
-  share_plus: ^13.3.0
+  share_plus: ^13.3.1
   showcaseview: ^5.0.2
-  sqflite: ^2.4.3
-  sqflite_common_ffi: ^2.4.2+1
-  timezone: ^0.11.1
-  url_launcher: ^6.3.2
-  vibration: ^3.2.0
-  wakelock_plus: ^1.7.0
-  window_manager: ^0.6.0
+  sqflite: ^2.4.7
+  sqflite_common_ffi: ^2.4.8
+  timezone: ^0.11.2
+  url_launcher: ^6.3.3
+  vibration: ^3.3.0
+  wakelock_plus: ^1.8.2
+  window_manager: ^0.7.2
+
+dependency_overrides:
+  # wakelock_plus >=1.8.1 requires dbus ^0.8.0 while geolocator_linux pins
+  # dbus ^0.7.3. dbus 0.8 keeps the client API geolocator_linux uses
+  # (verified by building the Linux target).
+  dbus: ^0.8.1
+  # xml 7.2.0 is the latest; some parents still resolve 7.0.1.
+  xml: ^7.2.0
+  # NOTE: cross_file stays 0.3.5+5 - 0.4.0 is a breaking federated rewrite
+  # that the latest share_plus/file_picker do not support yet.
 
 dev_dependencies:
   flutter_test:

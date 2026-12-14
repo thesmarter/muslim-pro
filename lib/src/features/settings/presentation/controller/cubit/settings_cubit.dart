@@ -45,6 +45,8 @@ class SettingsCubit extends Cubit<SettingsState> {
           allowZikrSessionRestoration: zikrViewerRepo.allowZikrSessionRestoration,
           ignoreNotificationPermission: appSettingsRepo.ignoreNotificationPermission,
           showAudioBar: appSettingsRepo.showAudioBar,
+          quranTasmeeEnabled: appSettingsRepo.quranTasmeeEnabled,
+          quranAllowLandscape: appSettingsRepo.quranAllowLandscape,
         ),
       );
 
@@ -79,6 +81,17 @@ class SettingsCubit extends Cubit<SettingsState> {
   Future toggleShowAudioBar({required bool show}) async {
     await appSettingsRepo.changeShowAudioBarStatus(value: show);
     emit(state.copyWith(showAudioBar: show));
+  }
+
+  ///MARK: Quran Library
+  Future toggleQuranTasmee({required bool enabled}) async {
+    await appSettingsRepo.changeQuranTasmeeEnabled(value: enabled);
+    emit(state.copyWith(quranTasmeeEnabled: enabled));
+  }
+
+  Future toggleQuranAllowLandscape({required bool allow}) async {
+    await appSettingsRepo.changeQuranAllowLandscape(value: allow);
+    emit(state.copyWith(quranAllowLandscape: allow));
   }
 
   ///MARK: praiseWithVolumeKeys

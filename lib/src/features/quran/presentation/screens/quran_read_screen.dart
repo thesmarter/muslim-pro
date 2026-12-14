@@ -1,20 +1,61 @@
-import 'package:flutter/material.dart';
-import 'package:muslim/generated/lang/app_localizations.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/core/utils/app_audio_coordinator.dart';
+import 'package:muslim/src/features/quran/data/models/quran_target.dart';
+import 'package:muslim/src/features/quran/data/repository/quran_library_service.dart';
+import 'package:muslim/src/features/quran/presentation/theme/quran_library_styles.dart';
+import 'package:muslim/src/features/quran/presentation/widgets/quran_library_gate.dart';
+import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
 import 'package:quran_library/quran_library.dart';
 
+/// Full Mushaf reader (tab or pushed route).
+///
+/// Navigation is expressed as a typed [QuranTarget] (`page`/`surah`/`juz`/
+/// `hizb`/`ayah`/`bookmark`); the legacy `startPage` still works and is
+/// treated as a page target. The library is awaited through
+/// [QuranLibraryGate] before the Mushaf is built, and the target is applied
+/// once initialization completes.
 class QuranReadScreen extends StatefulWidget {
+  final QuranTarget? target;
+
+  /// Legacy page shortcut (1..604) — prefer [target].
   final int? startPage;
 
-  const QuranReadScreen({super.key, this.startPage});
+  /// Display mode used when this instance opens (not persisted by the
+  /// library; the user's in-screen switching still works afterwards).
+  final QuranDisplayMode? initialDisplayMode;
+
+  const QuranReadScreen({
+    super.key,
+    this.target,
+    this.startPage,
+    this.initialDisplayMode,
+  });
+
+  /// Convenience for the common page deep-links.
+  QuranReadScreen.atPage(int page, {super.key})
+    : target = QuranTarget.page(page),
+      startPage = null,
+      initialDisplayMode = null;
+
+  QuranReadScreen.atSurah(int surahNumber, {super.key})
+    : target = QuranTarget.surah(surahNumber),
+      startPage = null,
+      initialDisplayMode = null;
 
   @override
   State<QuranReadScreen> createState() => _QuranReadScreenState();
 }
 
 class _QuranReadScreenState extends State<QuranReadScreen> {
+  bool _targetApplied = false;
+
+  QuranTarget? get _effectiveTarget =>
+      widget.target ?? (widget.startPage != null ? QuranTarget.page(widget.startPage!) : null);
+
   @override
   void initState() {
     super.initState();
@@ -22,111 +63,115 @@ class _QuranReadScreenState extends State<QuranReadScreen> {
     try {
       sl<AppAudioCoordinator>().setQuranScreenVisible(true);
     } catch (_) {}
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _jumpToStartPage();
-    });
+    _allowLandscapeIfEnabled();
+  }
+
+  void _allowLandscapeIfEnabled() {
+    // The app locks portrait globally at startup; dual-page / side-tafsir
+    // modes need landscape. Unlock only while this screen is visible and
+    // only on phones (desktop/tablet layouts are already unrestricted).
+    try {
+      if (!PlatformExtension.isPhone) return;
+      if (!sl<AppSettingsRepo>().quranAllowLandscape) return;
+      SystemChrome.setPreferredOrientations(const [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]);
+    } catch (_) {}
+  }
+
+  void _restorePortraitLock() {
+    try {
+      if (!PlatformExtension.isPhone) return;
+      SystemChrome.setPreferredOrientations(const [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]);
+    } catch (_) {}
   }
 
   @override
   void dispose() {
     try {
       sl<AppAudioCoordinator>().setQuranScreenVisible(false);
+      // Word-by-word playback must not leak past the reading screen;
+      // ayah/surah recitation intentionally keeps playing in background.
+      sl<AppAudioCoordinator>().stopWordAudio();
     } catch (_) {}
+    _restorePortraitLock();
     super.dispose();
   }
 
-  Future<void> _jumpToStartPage() async {
-    final page = widget.startPage;
-    if (page == null || page < 1 || page > 604) return;
+  void _applyTargetOnce() {
+    if (_targetApplied) return;
+    _targetApplied = true;
+    final target = _effectiveTarget;
+    if (target == null) return;
     try {
-      QuranLibrary().jumpToPage(page);
+      sl<QuranLibraryService>().jumpTo(target);
     } catch (e) {
-      hisnPrint("Error jumping to quran page $page: $e");
+      hisnPrint('QuranReadScreen: failed to apply target $target: $e');
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tasmeeEnabled = sl<AppSettingsRepo>().quranTasmeeEnabled;
 
-    return Theme(
+    final screen = QuranLibraryScreen(
+      parentContext: context,
+      isDark: isDark,
+      appLanguageCode: Localizations.localeOf(context).languageCode,
+      initialDisplayMode: widget.initialDisplayMode,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      ayahSelectedBackgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+      ayahIconColor: Theme.of(context).colorScheme.primary,
+      appIconPathForPlayAudioInBackground: 'assets/images/app_icon.png',
+      topBarStyle: QuranLibraryStyles.topBar(
+        context,
+        isDark: isDark,
+        showTasmeeButton: tasmeeEnabled,
+      ),
+      indexTabStyle: QuranLibraryStyles.indexTab(context, isDark: isDark),
+      searchTabStyle: QuranLibraryStyles.searchTab(context, isDark: isDark),
+      bookmarksTabStyle: QuranLibraryStyles.bookmarksTab(context, isDark: isDark),
+      surahInfoStyle: QuranLibraryStyles.surahInfo(context, isDark: isDark),
+      ayahStyle: QuranLibraryStyles.ayahAudio(context, isDark: isDark),
+      surahStyle: QuranLibraryStyles.surahAudio(context, isDark: isDark),
+      ayahDownloadManagerStyle: QuranLibraryStyles.ayahDownloadManager(context, isDark: isDark),
+      ayahMenuStyle: QuranLibraryStyles.ayahMenu(context, isDark: isDark),
+      tafsirStyle: QuranLibraryStyles.tafsir(context, isDark: isDark),
+      tajweedMenuStyle: QuranLibraryStyles.tajweedMenu(context, isDark: isDark),
+      wordInfoBottomSheetStyle: QuranLibraryStyles.wordInfo(context, isDark: isDark),
+      autoScrollStyle: QuranLibraryStyles.autoScroll(context, isDark: isDark),
+      displayModeBarStyle: QuranLibraryStyles.displayModeBar(context, isDark: isDark),
+      quranTafsirSideStyle: QuranLibraryStyles.quranTafsirSide(context, isDark: isDark),
+      ayahTafsirInlineStyle: QuranLibraryStyles.ayahTafsirInline(context, isDark: isDark),
+      topBottomQuranStyle: QuranLibraryStyles.topBottom(context, isDark: isDark),
+      bannerStyle: QuranLibraryStyles.banner(isDark: isDark),
+      basmalaStyle: QuranLibraryStyles.basmala(context),
+      snackBarStyle: QuranLibraryStyles.snackBar(context, isDark: isDark),
+      downloadFontsDialogStyle: QuranLibraryStyles.downloadFontsDialog(context, isDark: isDark),
+    );
+
+    return QuranLibraryGate(
+      onReady: _applyTargetOnce,
+      child: Theme(
         data: ThemeData(
           brightness: Theme.of(context).brightness,
           colorScheme: Theme.of(context).colorScheme,
           useMaterial3: false,
         ),
-        child: QuranLibraryScreen(
-          parentContext: context,
-          isDark: isDark,
-          appLanguageCode: Localizations.localeOf(context).languageCode,
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          ayahSelectedBackgroundColor:
-              Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
-          ayahIconColor: Theme.of(context).colorScheme.primary,
-          surahInfoStyle:
-              SurahInfoStyle.defaults(isDark: isDark, context: context)
-                  .copyWith(
-            ayahCount: S.of(context).ayaCount,
-            firstTabText: S.of(context).surahNames,
-            secondTabText: S.of(context).aboutSurah,
-          ),
-          ayahStyle: AyahAudioStyle.defaults(isDark: isDark, context: context)
-              .copyWith(
-            readersTabText: S.of(context).readers,
-          ),
-          topBarStyle:
-              QuranTopBarStyle.defaults(isDark: isDark, context: context)
-                  .copyWith(
-            // زر العودة الخاص بالمكتبة ظاهر دائماً. داخل التاب إذا فُرّغ
-            // Navigator التاب الداخلي يلتقطه الحارس في home_screen ويقفز
-            // للتب الرئيسي (بدل الشاشة الفارغة). في وضع الدفع يغلق المسار.
-            showBackButton: true,
-            showAudioButton: true,
-            showFontsButton: true,
-            tabBookmarksLabel: S.of(context).favoritesContent,
-            tabSearchLabel: S.of(context).search,
-            tabIndexLabel: S.of(context).index,
-          ),
-          indexTabStyle: IndexTabStyle.defaults(isDark: isDark, context: context)
-              .copyWith(
-            tabSurahsLabel: S.of(context).surahs,
-            tabJozzLabel: S.of(context).juzz,
-          ),
-          searchTabStyle:
-              SearchTabStyle.defaults(isDark: isDark, context: context)
-                  .copyWith(
-            searchHintText: S.of(context).search,
-          ),
-          bookmarksTabStyle:
-              BookmarksTabStyle.defaults(isDark: isDark, context: context)
-                  .copyWith(
-            emptyStateText: S.of(context).noBookmarksYet,
-            greenGroupText: S.of(context).greenBookmark,
-            yellowGroupText: S.of(context).yellowBookmark,
-            redGroupText: S.of(context).redBookmark,
-          ),
-          ayahMenuStyle: AyahMenuStyle.defaults(isDark: isDark, context: context)
-              .copyWith(
-            copySuccessMessage: S.of(context).ayahCopied,
-            showPlayAllButton: true,
-          ),
-          tafsirStyle: TafsirStyle.defaults(isDark: isDark, context: context)
-              .copyWith(
-            tafsirName: S.of(context).tafsir,
-            translateName: S.of(context).translate,
-            tafsirIsEmptyNote: S.of(context).tafsirIsEmptyNote,
-            footnotesName: S.of(context).footnotes,
-          ),
-          topBottomQuranStyle: TopBottomQuranStyle.defaults(
-            isDark: isDark,
-            context: context,
-          ).copyWith(
-            hizbName: S.of(context).hizb,
-            juzName: S.of(context).juz,
-            sajdaName: S.of(context).sajda,
-          ),
-        ),
-      );
+        child: tasmeeEnabled
+            ? TasmeeTheme(
+                style: QuranLibraryStyles.tasmee(context, isDark: isDark),
+                child: screen,
+              )
+            : screen,
+      ),
+    );
   }
 }

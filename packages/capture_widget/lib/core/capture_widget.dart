@@ -1,5 +1,5 @@
 import 'package:capture_widget/core/widget_capture_controller.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
 class CaptureWidget extends StatelessWidget {
   final Widget child;

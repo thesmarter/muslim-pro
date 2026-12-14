@@ -11,6 +11,8 @@ class SettingsState extends Equatable {
   final bool allowZikrSessionRestoration;
   final bool ignoreNotificationPermission;
   final bool showAudioBar;
+  final bool quranTasmeeEnabled;
+  final bool quranAllowLandscape;
   const SettingsState({
     required this.zikrEffects,
     required this.isCardReadMode,
@@ -22,6 +24,8 @@ class SettingsState extends Equatable {
     required this.allowZikrSessionRestoration,
     required this.ignoreNotificationPermission,
     required this.showAudioBar,
+    this.quranTasmeeEnabled = true,
+    this.quranAllowLandscape = true,
   });
 
   @override
@@ -37,6 +41,8 @@ class SettingsState extends Equatable {
       allowZikrSessionRestoration,
       ignoreNotificationPermission,
       showAudioBar,
+      quranTasmeeEnabled,
+      quranAllowLandscape,
     ];
   }
 
@@ -51,6 +57,8 @@ class SettingsState extends Equatable {
     bool? allowZikrSessionRestoration,
     bool? ignoreNotificationPermission,
     bool? showAudioBar,
+    bool? quranTasmeeEnabled,
+    bool? quranAllowLandscape,
   }) {
     return SettingsState(
       zikrEffects: zikrEffects ?? this.zikrEffects,
@@ -64,6 +72,8 @@ class SettingsState extends Equatable {
       ignoreNotificationPermission:
           ignoreNotificationPermission ?? this.ignoreNotificationPermission,
       showAudioBar: showAudioBar ?? this.showAudioBar,
+      quranTasmeeEnabled: quranTasmeeEnabled ?? this.quranTasmeeEnabled,
+      quranAllowLandscape: quranAllowLandscape ?? this.quranAllowLandscape,
     );
   }
 }

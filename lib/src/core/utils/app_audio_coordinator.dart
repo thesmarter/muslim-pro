@@ -69,6 +69,19 @@ class AppAudioCoordinator with WidgetsBindingObserver {
     await _refreshMediaButtonRouting();
   }
 
+  /// Stops word-by-word (word audio) playback only.
+  ///
+  /// Called when leaving the Quran screen: word audio is a reading aid
+  /// tied to the visible page, while ayah/surah recitation intentionally
+  /// continues in the background under system media controls.
+  Future<void> stopWordAudio() async {
+    try {
+      await QuranLibrary().stopWordAudio();
+    } catch (e) {
+      hisnPrint('AppAudioCoordinator: stop word audio failed: $e');
+    }
+  }
+
   /// Called by the Quran screen on show/hide.
   void setQuranScreenVisible(bool visible) {
     _quranScreenVisible = visible;

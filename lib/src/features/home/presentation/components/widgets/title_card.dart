@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
 import 'package:muslim/src/features/alarms_manager/presentation/components/title_card_alarm_button.dart';
 import 'package:muslim/src/features/bookmark/presentation/components/bookmark_title_button.dart';

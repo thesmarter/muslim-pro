@@ -30,6 +30,7 @@ import 'package:muslim/src/features/prayer_times/data/repository/countdown_notif
 import 'package:muslim/src/features/prayer_times/data/repository/ip_location_service.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/prayer_times_repo.dart';
 import 'package:muslim/src/features/prayer_times/presentation/controller/prayer_times_bloc.dart';
+import 'package:muslim/src/features/quran/data/repository/quran_library_service.dart';
 import 'package:muslim/src/features/quran/data/repository/uthmani_repository.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
 import 'package:muslim/src/features/settings/data/repository/zikr_text_repo.dart';
@@ -79,6 +80,9 @@ Future<void> initSL() async {
   sl.registerLazySingleton(() => TallyDatabaseHelper());
   sl.registerLazySingleton(() => AlarmDatabaseHelper());
   sl.registerLazySingleton(() => UthmaniRepository());
+  sl.registerLazySingleton(
+    () => QuranLibraryService(settingsRepo: sl<AppSettingsRepo>()),
+  );
   sl.registerLazySingleton(() => UserDataDBHelper());
   sl.registerLazySingleton(() => HisnDBHelper());
   sl.registerLazySingleton(() => FakeHadithDBHelper(sl()));

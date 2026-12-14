@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -7,6 +8,12 @@ import 'app_localizations.dart';
 /// The translations for Turkish (`tr`).
 class STr extends S {
   STr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get abdul_basit => 'Abdulbasit Abdussamed';
+
+  @override
+  String get aboutSurah => 'Sure Hakkında';
 
   @override
   String get aboutUs => 'Hakkımızda';
@@ -32,6 +39,17 @@ class STr extends S {
 
   @override
   String get addReminder => 'Hatırlatıcı ekle';
+
+  @override
+  String get adhanAudioSettings => 'Ezan Ses Ayarları';
+
+  @override
+  String adhanCountdownTitle(Object prayerName) {
+    return '$prayerName Ezanı';
+  }
+
+  @override
+  String get adjustmentMinutes => 'Dakika Ayarlaması';
 
   @override
   String get alarmEditor => 'Alarm Düzenleyici';
@@ -65,10 +83,100 @@ class STr extends S {
   String get areYouSure => 'Emin misiniz?';
 
   @override
+  String get asr => 'İkindi';
+
+  @override
+  String get audioPlayerDelay => 'Zikirler Arası Gecikme';
+
+  @override
+  String get audioPlayerDelayByPrevious => 'Önceki Zikir ile Aynı';
+
+  @override
+  String get audioPlayerDelayFixed => 'Sabit Süre';
+
+  @override
+  String get audioPlayerDelayNone => 'Gecikme Yok';
+
+  @override
+  String get audioPlayerDelaySeconds => 'Saniye';
+
+  @override
+  String get audioPlayerSettings => 'Ses Ayarları';
+
+  @override
+  String get audioPlayerSpeed => 'Oynatma Hızı';
+
+  @override
+  String get audioPlayerVolume => 'Ses';
+
+  @override
+  String get autoScrollFast => 'Hızlı';
+
+  @override
+  String get autoScrollManual => 'Yalnızca manuel';
+
+  @override
+  String get autoScrollNextHizb => 'Sonraki hizb';
+
+  @override
+  String get autoScrollNextJuz => 'Sonraki cüz';
+
+  @override
+  String get autoScrollNotes => 'Notlar';
+
+  @override
+  String get autoScrollNotesText => 'Otomatik kaydırma hızını ve durma koşulunu ayarla';
+
+  @override
+  String get autoScrollPageCount => 'Sayfa sayısı:';
+
+  @override
+  String get autoScrollPageCountCond => 'Belirli sayıda sayfadan sonra';
+
+  @override
+  String get autoScrollSlow => 'Yavaş';
+
+  @override
+  String get autoScrollSpeed => 'Hız:';
+
+  @override
+  String get autoScrollStopAt => 'Şurada dur:';
+
+  @override
+  String get autoScrollTitle => 'Otomatik kaydırma';
+
+  @override
+  String get ayaCount => 'Ayet sayısı';
+
+  @override
+  String get ayahCopied => 'Ayet kopyalandı';
+
+  @override
+  String get ayahDownloadManagerTitle => 'Sure ayet indirme yöneticisi';
+
+  @override
+  String get ayahPlural => 'ayetler';
+
+  @override
+  String get ayahSingular => 'ayet';
+
+  @override
   String get azkarFilters => 'Zikir Filtreleri';
 
   @override
   String get backgroundColor => 'Arka plan rengi';
+
+  @override
+  String get backupAndRestore => 'Yedekleme ve Geri Yükleme';
+
+  @override
+  String get backupData => 'Verileri Yedekle';
+
+  @override
+  String get backupFailed => 'Yedekleme Başarısız';
+
+  @override
+  String get backupSuccess => 'Yedekleme Başarılı';
 
   @override
   String get bookmark => 'Yer imi';
@@ -83,10 +191,52 @@ class STr extends S {
   String get brightnessSystem => 'Sistem';
 
   @override
+  String get calcMethod_dubai => 'Dubai';
+
+  @override
+  String get calcMethod_egyptian => 'Mısır Genel Ölçüm Otoritesi';
+
+  @override
+  String get calcMethod_karachi => 'İslami Bilimler Üniversitesi, Karaçi';
+
+  @override
+  String get calcMethod_kuwait => 'Kuveyt';
+
+  @override
+  String get calcMethod_moon_sighting_committee => 'Hilal Gözleme Komitesi';
+
+  @override
+  String get calcMethod_muslim_world_league => 'Dünya Müslüman Birliği';
+
+  @override
+  String get calcMethod_north_america => 'Kuzey Amerika İslam Birliği (ISNA)';
+
+  @override
+  String get calcMethod_qatar => 'Katar';
+
+  @override
+  String get calcMethod_singapore => 'Singapur';
+
+  @override
+  String get calcMethod_tehran => 'Jeofizik Enstitüsü, Tahran Üniversitesi';
+
+  @override
+  String get calcMethod_turkey => 'Türkiye';
+
+  @override
+  String get calcMethod_umm_al_qura => 'Umm el-Kura Üniversitesi, Mekke';
+
+  @override
+  String get calculationMethod => 'Hesaplama Yöntemi';
+
+  @override
   String get cardIndex => 'Kart indeksi';
 
   @override
   String get cardMode => 'Kart Modu';
+
+  @override
+  String get changeReciter => 'Okuyucuyu değiştir';
 
   @override
   String get channelInAppName => 'Uygulama İçi Bildirim';
@@ -102,6 +252,9 @@ class STr extends S {
 
   @override
   String get chat => 'Hisnü\'l Müslim Uygulaması | Sohbet';
+
+  @override
+  String get chooseMuadhin => 'Müezzin Seç';
 
   @override
   String get chooseTimeForReminder => 'Hatırlatıcı için lütfen zaman seçin';
@@ -149,6 +302,60 @@ class STr extends S {
   String get count => 'Say';
 
   @override
+  String countdownMinutesToAdhanBody(Object hours, Object minutes, Object prayerName) {
+    return '$prayerName ezanı ${hours}saat ${minutes}dakika içinde';
+  }
+
+  @override
+  String countdownMinutesToAdhanBodyFinal(Object minutes, Object prayerName) {
+    return '$prayerName ezanı sadece $minutes dakika içinde!';
+  }
+
+  @override
+  String countdownMinutesToIqamahBody(Object hours, Object minutes, Object prayerName) {
+    return '$prayerName iqamahı ${hours}saat ${minutes}dakika içinde';
+  }
+
+  @override
+  String get countdownRemaining => 'Kalan';
+
+  @override
+  String countdownSunriseEndBody(Object hours, Object minutes) {
+    return 'Güneşin doğuşu ${hours}saat ${minutes}dakika içinde sona eriyor';
+  }
+
+  @override
+  String get countdownTestCity => 'Riyad';
+
+  @override
+  String get countdownTestCountry => 'Suudi Arabistan';
+
+  @override
+  String get countdownTestHeader => 'Riyad - Geri sayım testi';
+
+  @override
+  String get countdownTestPrayerName => 'Test';
+
+  @override
+  String get countdownTestStarted => 'İki dakikalık geri sayım başladı';
+
+  @override
+  String get countdownTestTitle => 'Geri sayım';
+
+  @override
+  String countdownToAdhan(Object prayerName) {
+    return '$prayerName Ezanına Geri Sayım';
+  }
+
+  @override
+  String countdownToIqamah(Object prayerName) {
+    return 'İqamah - $prayerName';
+  }
+
+  @override
+  String get countdownToSunriseEnd => 'Güneşin doğuşu sona eriyor';
+
+  @override
   String get counterCircleMustBeGreaterThanZero => 'Sayaç döngüsü sıfırdan büyük olmalıdır';
 
   @override
@@ -162,6 +369,12 @@ class STr extends S {
 
   @override
   String get counterWillBeDeleted => 'Bu sayaç silinecektir.';
+
+  @override
+  String get currentLocation => 'Mevcut konum';
+
+  @override
+  String get currentSource => 'Geçerli kaynak';
 
   @override
   String get currentVersion => 'Mevcut sürüm';
@@ -182,6 +395,18 @@ class STr extends S {
   String get delete => 'Sil';
 
   @override
+  String get detectByGPS => 'GPS ile algıla';
+
+  @override
+  String get detectByIP => 'IP ile algıla';
+
+  @override
+  String get detectLocation => 'Konumu Otomatik Algıla';
+
+  @override
+  String get dhuhr => 'Öğle';
+
+  @override
   String get digitalCopyOfElmoslemPro =>
       'Hisnü\'l Müslim\'in dijital kopyası Aloka Network\'ten alınmıştır.';
 
@@ -192,10 +417,28 @@ class STr extends S {
   String get dismiss => 'Kapat';
 
   @override
+  String get displayModeReadLess => 'Daha az oku';
+
+  @override
+  String get displayModeReadMore => 'Daha fazla oku';
+
+  @override
   String get done => 'Tamam';
 
   @override
   String get donnotAskAgain => 'Bir daha sorma';
+
+  @override
+  String get download => 'İndir';
+
+  @override
+  String get downloaded => 'İndirildi';
+
+  @override
+  String get downloadedSurahs => 'İndirilen sureler';
+
+  @override
+  String get downloading => 'İndiriliyor…';
 
   @override
   String get drSaeedBinAliBinWahf => 'Dr. Said bin Ali bin Vehf el-Kahtani';
@@ -216,6 +459,15 @@ class STr extends S {
   String get effectManager => 'Efekt Kontrolü';
 
   @override
+  String get elmoslemPro => 'Hisnü\'l Müslim';
+
+  @override
+  String get elmoslemProApp => 'Hisnü\'l Müslim Uygulaması';
+
+  @override
+  String get elmoslemProAppVersion => 'Hisnü\'l Müslim Uygulama Sürümü';
+
+  @override
   String get enableAzkarFilters => 'Zikir filtrelerini etkinleştir';
 
   @override
@@ -223,6 +475,9 @@ class STr extends S {
 
   @override
   String get endSuraAliImran => 'Al-i İmran Suresi\'nin Sonu';
+
+  @override
+  String get enterCityName => 'Şehir adını girin';
 
   @override
   String get errorEmailAppOpen => 'Posta uygulaması açılamıyor';
@@ -252,16 +507,22 @@ class STr extends S {
   String get everyWednesday => 'Her Çarşamba';
 
   @override
+  String get fajr => 'İmsak';
+
+  @override
   String get fakeHadith => 'Uydurma Hadis';
+
+  @override
+  String get farooq_hadrawi => 'Faruk Hadravi';
 
   @override
   String get fastingMondayReminder => 'Yarın (Pazartesi) oruç';
 
   @override
-  String get fastingThursdayReminder => 'Yarın (Perşembe) oruç';
+  String get fastingMondaysThursdaysReminder => 'Pazartesi ve Perşembe Orucu Hatırlatıcısı';
 
   @override
-  String get fastingMondaysThursdaysReminder => 'Pazartesi ve Perşembe Orucu Hatırlatıcısı';
+  String get fastingThursdayReminder => 'Yarın (Perşembe) oruç';
 
   @override
   String get favoritesContent => 'favoriler';
@@ -288,10 +549,35 @@ class STr extends S {
   String get fontResetSize => 'Yazı boyutunu sıfırla';
 
   @override
+  String get fontsDefaultText => 'Varsayılan yazı tipi';
+
+  @override
+  String get fontsDialogNotes =>
+      'Mushaf görünümünü Medine Mushafı\'na benzetmek için yazı tiplerini indirebilirsiniz';
+
+  @override
+  String get fontsDialogTitle => 'Yazı tipleri';
+
+  @override
+  String get fontsDownloadedText => 'İndirilen yazı tipleri';
+
+  @override
+  String get fontsDownloading => 'İndiriliyor';
+
+  @override
   String get fontSettings => 'Yazı Tipi Ayarları';
 
   @override
+  String get fontsWithoutTajweed => 'Tecvidsiz';
+
+  @override
+  String get fontsWithTajweed => 'Tecvidli';
+
+  @override
   String get fontType => 'Yazı Tipi';
+
+  @override
+  String get footnotes => 'Dipnotlar';
 
   @override
   String get freeAdFreeAndOpenSourceApp => 'Ücretsiz, reklamsız ve açık kaynaklı uygulama';
@@ -309,13 +595,50 @@ class STr extends S {
   String get freqWeekly => 'Haftalık';
 
   @override
+  String get fullAdhanTestSuccess =>
+      'Tüm ezan sesleri başarıyla test edildi ve sistem geçerliliği onaylandı.';
+
+  @override
   String get general => 'Genel';
+
+  @override
+  String getValue(String key) {
+    String _temp0 = intl.Intl.selectLogic(
+      key,
+      {
+        'fajr': 'İmsak',
+        'sunrise': 'Güneş',
+        'sunrise_end': 'Güneş Doğuşu Sonu',
+        'dhuhr': 'Öğle',
+        'asr': 'İkindi',
+        'maghrib': 'Akşam',
+        'isha': 'Yatsı',
+        'siddiq_hamdoun': 'Sıddık Hamdun',
+        'abdul_basit': 'Abdulbasit',
+        'farooq_hadrawi': 'Faruk Hadravi',
+        'noreen_mohammed': 'Nureyn Muhammed',
+        'wadie_alyamani': 'Vadi el-Yemani',
+        'yasser_alhouri': 'Yasir el-Huri',
+        'other': '$key',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get github => 'Github kaynak kodu';
 
   @override
+  String get goodEvening => 'İyi akşamlar 🌙';
+
+  @override
+  String get goodMorning => 'Günaydın ☀️';
+
+  @override
   String get goTo => 'Git';
+
+  @override
+  String get greenBookmark => 'Yeşil Yer İmi';
 
   @override
   String get haveBeenRead => 'Okundu';
@@ -327,16 +650,7 @@ class STr extends S {
   String get haveNotReadAnythingYet => 'Henüz hiçbir şey okumadınız';
 
   @override
-  String get smartsite => 'Akıllı Ekip';
-
-  @override
-  String get elmoslemPro => 'Hisnü\'l Müslim';
-
-  @override
-  String get elmoslemProApp => 'Hisnü\'l Müslim Uygulaması';
-
-  @override
-  String get elmoslemProAppVersion => 'Hisnü\'l Müslim Uygulama Sürümü';
+  String get hizb => 'Hizb';
 
   @override
   String get hokmAthar => 'Eser';
@@ -354,19 +668,45 @@ class STr extends S {
   String get hokmSahih => 'Sahih';
 
   @override
-  String get imageQuality => 'Resim kalitesi';
-
-  @override
-  String get imageWidth => 'Resim genişliği';
-
-  @override
   String get ignoreNotificationPermission => 'Bildirim İznini Yok Say';
 
   @override
   String get ignoreNotificationPermissionDesc => 'Uygulama başlatılırken bildirim izni sorma';
 
   @override
+  String get imageQuality => 'Resim kalitesi';
+
+  @override
+  String get imageSavedSuccessfully => 'Resim başarıyla kaydedildi';
+
+  @override
+  String get imageWidth => 'Resim genişliği';
+
+  @override
+  String get imsak => 'İmsak';
+
+  @override
   String get index => 'İndeks';
+
+  @override
+  String iqamahCountdownTitle(Object prayerName) {
+    return '$prayerName İkameti';
+  }
+
+  @override
+  String get isha => 'Yatsı';
+
+  @override
+  String get juz => 'Cüz';
+
+  @override
+  String get juzz => 'Cüzler';
+
+  @override
+  String get lastListen => 'Son dinlenen';
+
+  @override
+  String get lastThird => 'Son Üçte Bir';
 
   @override
   String get later => 'Sonra';
@@ -375,7 +715,32 @@ class STr extends S {
   String get likeAboutApp => 'Bu uygulama hakkında sevdiğim şeyler:';
 
   @override
+  String get listenToSurahs => 'Surelerin tam tilaveti';
+
+  @override
+  String get loadingQuran => 'Mushaf yükleniyor…';
+
+  @override
+  String get locationNotFound => 'Konum bulunamadı';
+
+  @override
+  String get locationPermissionExplanation =>
+      'Namaz vakitlerini bulunduğunuz şehre göre doğru bir şekilde belirlemek için konumunuza erişmemiz gerekiyor. Bu isteğe bağlıdır, konumunuzu her zaman arama yoluyla manuel olarak girebilirsiniz.';
+
+  @override
+  String get locationRequired => 'Konum Gerekli';
+
+  @override
+  String get maghrib => 'Akşam';
+
+  @override
   String get message => 'Mesaj';
+
+  @override
+  String get midnight => 'Gece Yarısı';
+
+  @override
+  String get minutes => 'Dakika';
 
   @override
   String get misspelled => 'Yazım hatası';
@@ -387,7 +752,18 @@ class STr extends S {
   String get newText => 'Yeni';
 
   @override
+  String get newUpdateAvailable => 'Yeni güncelleme mevcut';
+
+  @override
+  String newVersion(Object version) {
+    return 'Yeni Sürüm: $version';
+  }
+
+  @override
   String get next => 'İleri';
+
+  @override
+  String get nextPrayer => 'Sonraki Namaz';
 
   @override
   String get no => 'Hayır';
@@ -400,10 +776,19 @@ class STr extends S {
       'Hiçbir zikir için alarm ayarlanmamış. Alarm ayarlamak için zikir başlığının yanındaki alarm işaretine tıklayın';
 
   @override
+  String get noBookmarksYet => 'Henüz yer imi yok';
+
+  @override
+  String get noInternetConnection => 'İnternet bağlantısı yok';
+
+  @override
   String get noMoreResults => 'Başka sonuç yok';
 
   @override
   String get none => 'Hiçbiri';
+
+  @override
+  String get noreen_mohammed => 'Nureyn Muhammed';
 
   @override
   String get noRemindersFound => 'Hatırlatıcı bulunamadı';
@@ -436,10 +821,29 @@ class STr extends S {
   String get officialWebsite => 'Resmi Web Sitesi';
 
   @override
+  String get ok => 'Tamam';
+
+  @override
+  String get onboardingUpdateDesc =>
+      'Ezan sorunları ve metin oluşturma düzeltildi.\nEkran ve Zikirlere Fransızca, Türkçe ve İngilizce dilleri eklendi.';
+
+  @override
+  String get onboardingUpdateTitle => 'Uygulama Güncellemesi';
+
+  @override
   String get ourProducts => 'Ürünlerimiz';
 
   @override
   String get pageMode => 'Sayfa Modu';
+
+  @override
+  String get permissionDenied => 'Reddedildi';
+
+  @override
+  String get permissionGranted => 'İzin verildi';
+
+  @override
+  String get permissionsRequired => 'Gerekli İzinler';
 
   @override
   String get phoneVibrationAtEveryPraise => 'Her tesbihte telefon titreşimi';
@@ -451,23 +855,43 @@ class STr extends S {
   String get phoneVibrationWhenAllZikrEnd => 'Tüm zikirler bittiğinde telefon titreşimi';
 
   @override
+  String get playAdhanSound => 'Ezan Sesini Çal';
+
+  @override
+  String get playAdhanSoundDesc => 'Namaz vakti girdiğinde tam ezan sesini çal';
+
+  @override
+  String get playAyahWords => 'Ayet kelimelerini çal';
+
+  @override
+  String get playingAdhanFor => 'Ezan çalınıyor';
+
+  @override
+  String get playWord => 'Kelimeyi çal';
+
+  @override
+  String get prayerAdjustments => 'Namaz Ayarlamaları';
+
+  @override
+  String get prayerNotifications => 'Namaz Bildirimleri';
+
+  @override
+  String prayerTimeReminder(Object prayerName) {
+    return '$prayerName vakti girdi';
+  }
+
+  @override
+  String get prayerTimes => 'Namaz Vakitleri';
+
+  @override
+  String get prayForUsAndParents => 'Bizim ve anne babamız için dua edin.';
+
+  @override
   String get preciseTiming => 'Hassas Zamanlama';
 
   @override
   String get preciseTimingDesc =>
       'Hatırlatıcıların tam zamanında gelmesini sağlamak için (Android 13+).';
-
-  @override
-  String get permissionGranted => 'İzin verildi';
-
-  @override
-  String get permissionDenied => 'Reddedildi';
-
-  @override
-  String get permissionsRequired => 'Gerekli İzinler';
-
-  @override
-  String get prayForUsAndParents => 'Bizim ve anne babamız için dua edin.';
 
   @override
   String get prefPraiseWithVolumeKeys => 'Ses tuşlarıyla tesbih';
@@ -486,13 +910,59 @@ class STr extends S {
       'Resûlullah ﷺ şöyle buyurdu: \'Kim bile bile benim hakkımda yalan söylerse cehennemdeki yerine hazırlansın.\'';
 
   @override
+  String get quranAllowLandscape => 'Mushaf\'ta ekranı döndür';
+
+  @override
+  String get quranAllowLandscapeDesc => 'Yalnızca Kur\'an okurken yatay izni ver';
+
+  @override
+  String get quranDownloadsDesc => 'Tefsir, tercümeler, kelime verileri, tecvid ve Tesmî modeli';
+
+  @override
+  String get quranDownloadsTitle => 'Mushaf İndirmeleri';
+
+  @override
+  String get quranInitError => 'Mushaf verileri başlatılamadı';
+
+  @override
   String get quranPagesFromAndroidQuran => 'Kuran sayfaları android quran kaynağından alınmıştır';
+
+  @override
+  String get quranSearchEmpty => 'Sonuç yok';
+
+  @override
+  String get quranSearchHint => 'Sayfa, ayet metni veya sure adıyla ara…';
+
+  @override
+  String get quranSearchTitle => 'Kur\'an\'da ara';
+
+  @override
+  String get quranSettingsTitle => 'Mushaf Ayarları';
+
+  @override
+  String get quranSourcesAttribution =>
+      'Mushaf metin kaynakları: KFGQPC ve Quranic Universal Library (QUL). Tesmî modeli: Quran-Lab (NPL-1.2 lisansı).';
+
+  @override
+  String get quranTasmee => 'Yapay Zekâ ile Ezber Kontrolü (Tesmî)';
+
+  @override
+  String get quranTasmeeDesc => 'Mushaf üst çubuğunda Tesmî düğmesini göster';
 
   @override
   String get rateTheApp => 'Hisnü\'l Müslim Uygulaması | Uygulamayı değerlendir';
 
   @override
   String get readAllContent => 'Tüm içeriği okudunuz';
+
+  @override
+  String get readers => 'Okuyucular';
+
+  @override
+  String get redBookmark => 'Kırmızı Yer İmi';
+
+  @override
+  String get redownload => 'Yeniden indir';
 
   @override
   String get reminderRemoved => 'Hatırlatıcı Kaldırıldı';
@@ -502,6 +972,12 @@ class STr extends S {
 
   @override
   String get remindersManager => 'Hatırlatıcı Kontrolü';
+
+  @override
+  String get repeatAdhan => 'Ezanı Tekrarla';
+
+  @override
+  String get repeatAdhanDesc => 'Ezan sesini manuel olarak durdurulana kadar tekrarla';
 
   @override
   String get report => 'Bildir';
@@ -522,13 +998,43 @@ class STr extends S {
   String get resetZikr => 'Zikri Sıfırla';
 
   @override
+  String get restartShowcaseTour => 'Tanıtım Turunu Yeniden Başlat';
+
+  @override
+  String get restoreData => 'Verileri Geri Yükle';
+
+  @override
+  String get restoreFailed => 'Geri Yükleme Başarısız';
+
+  @override
+  String get restoreSuccessRestart => 'Geri Yükleme Başarılı. Lütfen uygulamayı yeniden başlatın.';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
   String get reviewIndexOfBook => 'Lütfen kitabın indeksini gözden geçirin';
+
+  @override
+  String get sajda => 'Secde';
+
+  @override
+  String get saveToGallery => 'Galeriye Kaydet';
 
   @override
   String get search => 'Ara';
 
   @override
+  String get searchCityHint => 'Şehir adı ara...';
+
+  @override
   String get searchFilters => 'Arama Filtreleri';
+
+  @override
+  String get searchLocation => 'Konum Ara';
+
+  @override
+  String get searchResults => 'Arama Sonuçları';
 
   @override
   String get select => 'Seç';
@@ -540,7 +1046,19 @@ class STr extends S {
   String get selectAzkarSource => 'Zikirlerin kaynağını seç';
 
   @override
+  String get selectCity => 'Şehir Seç';
+
+  @override
   String get selectColor => 'Renk seç';
+
+  @override
+  String get selectCountry => 'Ülke Seç';
+
+  @override
+  String get selectLocation => 'Konum seç';
+
+  @override
+  String get selectSource => 'Geçerli kaynak olarak seç';
 
   @override
   String get sendEmail => 'E-posta Gönder';
@@ -558,10 +1076,138 @@ class STr extends S {
   String get shareAsImage => 'Resim olarak paylaş';
 
   @override
+  String shareImageCount(Object count) {
+    return '🔢 Zikir sayısı: $count';
+  }
+
+  @override
+  String shareImageFadl(Object value) {
+    return '🏆 Fazilet: $value';
+  }
+
+  @override
+  String shareImageSource(Object source) {
+    return '📚 Kaynak: $source';
+  }
+
+  @override
   String get shareZikr => 'Zikri Paylaş';
 
   @override
   String get shouldBe => 'Olması gereken:';
+
+  @override
+  String get showAudioBar => 'Ses Çubuğunu Göster';
+
+  @override
+  String get showAudioBarDesc => 'Zikir okuyucu sayfasında ses kontrol çubuğunu göster/gizle';
+
+  @override
+  String get showcaseTourAzkar => 'Zikirler';
+
+  @override
+  String get showcaseTourAzkarDesc =>
+      'Hisnü\'l-Müslim\'den tüm günlük zikirleri okuyabilir, dinleyebilir ve tesbih yapabilirsiniz';
+
+  @override
+  String get showcaseTourDone => 'Tamam';
+
+  @override
+  String get showcaseTourDrawerFakeHadithDesc =>
+      'İnsanlar arasında dolaşan zayıf ve uydurma hadisleri öğrenin. Bu bölüm, sahih hadisleri zayıf olanlardan ayırt etmenize yardımcı olarak dininizi korur';
+
+  @override
+  String get showcaseTourDrawerFakeHadithTitle => 'Zayıf ve Uydurma Hadisler';
+
+  @override
+  String get showcaseTourDrawerMoreDesc =>
+      'Geliştiriciyle iletişime geçin, diğer uygulamaları keşfedin ve Elmoslem Pro ile geliştirme ekibi hakkında daha fazla bilgi edinin';
+
+  @override
+  String get showcaseTourDrawerMoreTitle => 'Daha Fazla';
+
+  @override
+  String get showcaseTourDrawerQuranDesc =>
+      'Kuran-ı Kerim\'in tamamını Osman hatlıyla okuyun, ünlü okuyuculardan dinleyin, tefsir ve tercüme ile birlikte';
+
+  @override
+  String get showcaseTourDrawerQuranTitle => 'Kuran-ı Kerim';
+
+  @override
+  String get showcaseTourDrawerSettingsDesc =>
+      'Uygulamanın tüm ayarları: zikirleri özelleştirin (kaynaklar, hükümler), yazı tiplerini, temaları ve renkleri ayarlayın, alarmları ve hatırlatıcıları yönetin, verileri yedekleyin ve geri yükleyin, çoklu dil desteği';
+
+  @override
+  String get showcaseTourDrawerSettingsTitle => 'Ayarlar';
+
+  @override
+  String get showcaseTourDrawerTallyDesc =>
+      'Yan menüden dijital tesbihi açarak günlük ve haftalık zikir takibiyle kolayca Allah\'ı tesbih edin';
+
+  @override
+  String get showcaseTourDrawerTallyTitle => 'Tesbih';
+
+  @override
+  String get showcaseTourFavoritesTitles => 'Favoriler - Zikir Başlıkları';
+
+  @override
+  String get showcaseTourFavoritesTitlesDesc =>
+      'Hızlı erişim için favori zikir başlıklarınızı kaydedin. Zikir listesindeki her başlığın yanındaki yıldız simgesiyle herhangi bir zikri favorilere ekleyebilirsiniz';
+
+  @override
+  String get showcaseTourFavoritesZikr => 'Favoriler - Zikir İçeriği';
+
+  @override
+  String get showcaseTourFavoritesZikrDesc =>
+      'Kaydettiğiniz bireysel zikir içeriğini gözden geçirin. Bu sekme, zikir okurken kaydettiğiniz içeriği doğrudan geri dönmek için içerir';
+
+  @override
+  String get showcaseTourNext => 'İleri';
+
+  @override
+  String get showcaseTourPrayer => 'Namaz Vakitleri ve Ezan';
+
+  @override
+  String get showcaseTourPrayerDesc =>
+      'Doğru namaz vakitlerini görüntüleyin, ünlü müezzinlerden ezan dinleyin ve vakit ayarlarını yapın';
+
+  @override
+  String get showcaseTourQuran => 'Kuran-ı Kerim';
+
+  @override
+  String get showcaseTourQuranDesc =>
+      'Kuran-ı Kerim\'i Osman hatlıyla okuyun, tefsir ve mealiyle birlikte ünlü okuyuculardan dinleyin';
+
+  @override
+  String get showcaseTourSearchDesc =>
+      'Uygulamanın tüm içeriğinde arama yapın: zikirler ve başlıkları, Kuran-ı Kerim ve ayetler, hadisler. Anahtar kelime aramasıyla ihtiyacınız olanı hızlıca bulun';
+
+  @override
+  String get showcaseTourSearchTitle => 'Arama';
+
+  @override
+  String get showcaseTourSettings => 'Ayarlar';
+
+  @override
+  String get showcaseTourSettingsDesc =>
+      'Buradan uygulamayı özelleştirmek için ayarlara erişebilirsiniz: temalar, yazı tipleri, bildirimler ve daha fazlası';
+
+  @override
+  String get showcaseTourSkip => 'Turu Geç';
+
+  @override
+  String get showcaseTourTallyFabDesc =>
+      'Bir düğmeye dokunarak Allah\'ı tesbih edin! Dijital tesbih ile Subhanallah, Elhamdülillah, Allahu Ekber ve La ilahe illallah\'ı takip edin. Birden çok sayaç oluşturun, devir sayısı belirleyin ve günlük zikir başarılarınızı paylaşın';
+
+  @override
+  String get showcaseTourTallyFabTitle => 'Tesbih';
+
+  @override
+  String get showcaseTourWelcomeDesc =>
+      'Uygulamanın ana özelliklerini tanıtmak için size hızlı bir tur düzenleyelim';
+
+  @override
+  String get showcaseTourWelcomeTitle => 'Hisnü\'l Müslim\'e Hoş Geldiniz';
 
   @override
   String get showDiacritics => 'Hareke Göster';
@@ -585,7 +1231,13 @@ class STr extends S {
   String get shuffleModeDeactivated => 'Karışık Mod Devre Dışı Bırakıldı';
 
   @override
+  String get siddiq_hamdoun => 'Sıddık Hamdun';
+
+  @override
   String get skip => 'Geç';
+
+  @override
+  String get smartsite => 'Akıllı Ekip';
 
   @override
   String get soundEffectAtEveryPraise => 'Her tesbihte ses efekti';
@@ -651,10 +1303,31 @@ class STr extends S {
   String get start => 'Başla';
 
   @override
+  String get startingFullAdhanTest => 'Tüm namazlar için ezan testi başlatılıyor...';
+
+  @override
+  String get stopAdhan => 'Ezanı Durdur';
+
+  @override
   String get subject => 'Konu';
 
   @override
   String get subtitleColor => 'Alt başlık rengi';
+
+  @override
+  String get sunrise => 'Güneş';
+
+  @override
+  String get sunriseEnd => 'Güneşin Doğuşu Sonu';
+
+  @override
+  String get sunriseEndCountdownTitle => 'Güneşin Doğuşu Sonu';
+
+  @override
+  String get sunriseEndNotificationBody => 'Güneş doğuşu sona erdi';
+
+  @override
+  String get sunriseNotificationBody => 'Güneş doğdu';
 
   @override
   String get suraAlKahf => 'Kehf Suresi';
@@ -669,6 +1342,39 @@ class STr extends S {
   String get suraAsSajdah => 'Secde Suresi';
 
   @override
+  String get surahNames => 'Sure İsimleri';
+
+  @override
+  String get surahs => 'Sureler';
+
+  @override
+  String get tafsir => 'Tefsir';
+
+  @override
+  String get tafsirChangeTitle => 'Tefsiri değiştir';
+
+  @override
+  String get tafsirIsEmptyNote => 'Bu ayet için tefsir bulunamadı';
+
+  @override
+  String get tajweedAyahData => 'Ayet tecvid hükümleri';
+
+  @override
+  String get tajweedDownloadText => 'Tecvid hükümlerini indir';
+
+  @override
+  String get tajweedLoadErrorText => 'Tecvid verileri yüklenemedi';
+
+  @override
+  String get tajweedNoDataText => 'Bu ayet için tecvid verisi yok';
+
+  @override
+  String get tajweedRules => 'Tecvid kuralları';
+
+  @override
+  String get tajweedUnavailableText => 'Tecvid verileri şu anda kullanılamıyor';
+
+  @override
   String get tally => 'Tesbih';
 
   @override
@@ -676,6 +1382,101 @@ class STr extends S {
 
   @override
   String get tallyEditor => 'Tesbih Düzenleyici';
+
+  @override
+  String get tasmeeActual => 'Okunan';
+
+  @override
+  String get tasmeeCheckServer => 'Bağlantıyı test et';
+
+  @override
+  String get tasmeeDisclaimerShort =>
+      'Otomatik kontrol hatalı olabilir ve nitelikli bir öğretmenin yerini tutmaz; 12 yaş altında doğruluk düşüktür.';
+
+  @override
+  String get tasmeeEngineLocal => 'Yerel model (çevrimdışı)';
+
+  @override
+  String get tasmeeEngineServer => 'Muaalem sunucusu (durdurduktan sonra)';
+
+  @override
+  String get tasmeeExit => 'Tesmî modundan çık';
+
+  @override
+  String get tasmeeExpected => 'Beklenen';
+
+  @override
+  String get tasmeeHideWords => 'Kelimeleri gizle';
+
+  @override
+  String get tasmeeModelDownload => 'Tesmî modelini indir';
+
+  @override
+  String get tasmeeModelDownloadNote =>
+      '73 MB\'lık model bir kez indirilir; Tesmî sonra çevrimdışı çalışır.';
+
+  @override
+  String get tasmeeModelDownloadTitle => 'Tesmî modelini indir';
+
+  @override
+  String get tasmeeModelReady => 'Tesmî modeli hazır ve çevrimdışı çalışır';
+
+  @override
+  String get tasmeeModelTitle => 'Tesmî modeli (73 MB)';
+
+  @override
+  String get tasmeeNoErrors => 'Aferin! Hata yok';
+
+  @override
+  String get tasmeeNormalErrors => 'Telaffuz';
+
+  @override
+  String get tasmeeProcessing => 'Tilavetiniz analiz ediliyor…';
+
+  @override
+  String get tasmeeRecording => 'Kaydediliyor…';
+
+  @override
+  String get tasmeeResultsTitle => 'Tesmî sonucu';
+
+  @override
+  String get tasmeeResultsToggle => 'Tesmî sonucunu göster';
+
+  @override
+  String get tasmeeRetry => 'Tekrar kayda al';
+
+  @override
+  String get tasmeeServerUrl => 'Sunucu adresi';
+
+  @override
+  String get tasmeeSettings => 'Tesmî ayarları';
+
+  @override
+  String get tasmeeShowWords => 'Kelimeleri göster';
+
+  @override
+  String get tasmeeStartRecording => 'Tesmîye başla';
+
+  @override
+  String get tasmeeStopRecording => 'Durdur ve sonucu göster';
+
+  @override
+  String get tasmeeTajweedErrors => 'Tecvid';
+
+  @override
+  String get tasmeeTashkeelErrors => 'Teşkil';
+
+  @override
+  String get tasmeeTotalErrors => 'Toplam hata';
+
+  @override
+  String get testCompleted => 'Test Tamamlandı';
+
+  @override
+  String get testCountdown => 'Geri Sayım Bildirimi Testi';
+
+  @override
+  String get testFullAdhan => 'Bildirim Testi (Ezan)';
 
   @override
   String get text => 'Metin';
@@ -696,38 +1497,38 @@ class STr extends S {
   String get themeManager => 'Tema Kontrolü';
 
   @override
-  String get themePresets => 'Renk Önayarları';
-
-  @override
-  String get themeMigrationTitle => 'Yeni Tema Mevcut!';
-
-  @override
   String get themeMigrationDesc =>
       'Özgün bir İslami renk paletiyle yeni Rawh temasını ekledik. Denemek ister misiniz?';
-
-  @override
-  String get themeMigrationTry => 'Yeni Temayı Dene';
 
   @override
   String get themeMigrationKeep => 'Mevcut Olanı Koru';
 
   @override
-  String get themeSelectionTitle => 'Temanızı Seçin';
+  String get themeMigrationTitle => 'Yeni Tema Mevcut!';
 
   @override
-  String get themeSelectionSubtitle => 'Herhangi bir temaya dokunarak anında önizleyebilirsiniz';
-
-  @override
-  String get themeSelectionConfirm => 'Seçimi Onayla';
-
-  @override
-  String get themeSelectionTapToPreview => 'Dokunarak değiştirin';
+  String get themeMigrationTry => 'Yeni Temayı Dene';
 
   @override
   String get themeOverrideBackground => 'Arka Planı Değiştir';
 
   @override
+  String get themePresets => 'Renk Önayarları';
+
+  @override
   String get themeSelectColor => 'Renk Seç';
+
+  @override
+  String get themeSelectionConfirm => 'Seçimi Onayla';
+
+  @override
+  String get themeSelectionSubtitle => 'Herhangi bir temaya dokunarak anında önizleyebilirsiniz';
+
+  @override
+  String get themeSelectionTapToPreview => 'Dokunarak değiştirin';
+
+  @override
+  String get themeSelectionTitle => 'Temanızı Seçin';
 
   @override
   String get themeUseMaterial3 => 'Material3 Kullan';
@@ -745,13 +1546,25 @@ class STr extends S {
   String get titleColor => 'Başlık rengi';
 
   @override
-  String get trueBlackTheme => 'Gerçek Siyah Tema';
+  String get translate => 'Tercüme';
 
   @override
   String get translationLanguage => 'Çeviri Dili';
 
   @override
+  String get trueBlackTheme => 'Gerçek Siyah Tema';
+
+  @override
+  String get tryDifferentQuery => 'Farklı bir arama terimi deneyin';
+
+  @override
   String get typical => 'Tipik';
+
+  @override
+  String get unknownLocation => 'Bilinmeyen Konum';
+
+  @override
+  String get updateNow => 'Şimdi Güncelle';
 
   @override
   String get updatesHistory => 'Güncelleme Geçmişi';
@@ -766,6 +1579,47 @@ class STr extends S {
   String get version => 'Sürüm';
 
   @override
+  String get vibrationDuration => 'Titreşim süresi (ms)';
+
+  @override
+  String get wadie_alyamani => 'Vadi el-Yemani';
+
+  @override
+  String get wordInfoData => 'Kelime bilgisi verileri';
+
+  @override
+  String get wordInfoEerab => 'İrab';
+
+  @override
+  String get wordInfoLoadError => 'Bu kelimenin verileri yüklenemedi.';
+
+  @override
+  String get wordInfoMeaning => 'Kelime anlamları';
+
+  @override
+  String get wordInfoNoData => 'Bu kelime için veri yok.';
+
+  @override
+  String get wordInfoRecitations => 'On kıraat';
+
+  @override
+  String get wordInfoTasreef => 'Sarf';
+
+  @override
+  String get wordInfoTitle => 'Bu kelime hakkında';
+
+  @override
+  String wordInfoUnavailable(String kind) {
+    return '$kind verileri bu cihazda indirilmemiş.';
+  }
+
+  @override
+  String get yasser_alhouri => 'Yasir el-Huri';
+
+  @override
+  String get yellowBookmark => 'Sarı Yer İmi';
+
+  @override
   String get yes => 'Evet';
 
   @override
@@ -775,571 +1629,9 @@ class STr extends S {
   String get zikrIndex => 'Zikir İndeksi';
 
   @override
-  String get zikrViewerRestoreSessionMsg =>
-      'Önceki bir oturum bulundu, geri yüklemek ister misiniz?';
-
-  @override
-  String get audioPlayerSpeed => 'Oynatma Hızı';
-
-  @override
-  String get audioPlayerVolume => 'Ses';
-
-  @override
-  String get audioPlayerDelay => 'Zikirler Arası Gecikme';
-
-  @override
-  String get audioPlayerDelayNone => 'Gecikme Yok';
-
-  @override
-  String get audioPlayerDelayByPrevious => 'Önceki Zikir ile Aynı';
-
-  @override
-  String get audioPlayerDelayFixed => 'Sabit Süre';
-
-  @override
-  String get audioPlayerDelaySeconds => 'Saniye';
-
-  @override
-  String get audioPlayerSettings => 'Ses Ayarları';
-
-  @override
-  String get vibrationDuration => 'Titreşim süresi (ms)';
-
-  @override
-  String get saveToGallery => 'Galeriye Kaydet';
-
-  @override
-  String get imageSavedSuccessfully => 'Resim başarıyla kaydedildi';
-
-  @override
-  String get backupAndRestore => 'Yedekleme ve Geri Yükleme';
-
-  @override
-  String get backupData => 'Verileri Yedekle';
-
-  @override
-  String get restoreData => 'Verileri Geri Yükle';
-
-  @override
-  String get backupSuccess => 'Yedekleme Başarılı';
-
-  @override
-  String get restoreSuccessRestart => 'Geri Yükleme Başarılı. Lütfen uygulamayı yeniden başlatın.';
-
-  @override
-  String get backupFailed => 'Yedekleme Başarısız';
-
-  @override
-  String get restoreFailed => 'Geri Yükleme Başarısız';
-
-  @override
-  String get showAudioBar => 'Ses Çubuğunu Göster';
-
-  @override
-  String get showAudioBarDesc => 'Zikir okuyucu sayfasında ses kontrol çubuğunu göster/gizle';
-
-  @override
   String get zikrRestoreSession => 'Zikir oturumu kurtarma';
 
   @override
-  String get prayerTimes => 'Namaz Vakitleri';
-
-  @override
-  String get fajr => 'İmsak';
-
-  @override
-  String get sunrise => 'Güneş';
-
-  @override
-  String get dhuhr => 'Öğle';
-
-  @override
-  String get asr => 'İkindi';
-
-  @override
-  String get maghrib => 'Akşam';
-
-  @override
-  String get isha => 'Yatsı';
-
-  @override
-  String get nextPrayer => 'Sonraki Namaz';
-
-  @override
-  String get prayerAdjustments => 'Namaz Ayarlamaları';
-
-  @override
-  String get adjustmentMinutes => 'Dakika Ayarlaması';
-
-  @override
-  String get selectCountry => 'Ülke Seç';
-
-  @override
-  String get selectCity => 'Şehir Seç';
-
-  @override
-  String get calculationMethod => 'Hesaplama Yöntemi';
-
-  @override
-  String get locationRequired => 'Konum Gerekli';
-
-  @override
-  String get detectLocation => 'Konumu Otomatik Algıla';
-
-  @override
-  String get minutes => 'Dakika';
-
-  @override
-  String get imsak => 'İmsak';
-
-  @override
-  String get midnight => 'Gece Yarısı';
-
-  @override
-  String get lastThird => 'Son Üçte Bir';
-
-  @override
-  String get unknownLocation => 'Bilinmeyen Konum';
-
-  @override
-  String get searchLocation => 'Konum Ara';
-
-  @override
-  String get enterCityName => 'Şehir adını girin';
-
-  @override
-  String get locationNotFound => 'Konum bulunamadı';
-
-  @override
-  String get prayerNotifications => 'Namaz Bildirimleri';
-
-  @override
-  String get adhanAudioSettings => 'Ezan Ses Ayarları';
-
-  @override
-  String get playAdhanSound => 'Ezan Sesini Çal';
-
-  @override
-  String get playAdhanSoundDesc => 'Namaz vakti girdiğinde tam ezan sesini çal';
-
-  @override
-  String get repeatAdhan => 'Ezanı Tekrarla';
-
-  @override
-  String get repeatAdhanDesc => 'Ezan sesini manuel olarak durdurulana kadar tekrarla';
-
-  @override
-  String get chooseMuadhin => 'Müezzin Seç';
-
-  @override
-  String get siddiq_hamdoun => 'Sıddık Hamdun';
-
-  @override
-  String get abdul_basit => 'Abdulbasit Abdussamed';
-
-  @override
-  String get farooq_hadrawi => 'Faruk Hadravi';
-
-  @override
-  String get noreen_mohammed => 'Nureyn Muhammed';
-
-  @override
-  String get wadie_alyamani => 'Vadi el-Yemani';
-
-  @override
-  String get yasser_alhouri => 'Yasir el-Huri';
-
-  @override
-  String get stopAdhan => 'Ezanı Durdur';
-
-  @override
-  String prayerTimeReminder(Object prayerName) {
-    return '$prayerName vakti girdi';
-  }
-
-  @override
-  String get sunriseNotificationBody => 'Güneş doğdu';
-
-  @override
-  String get sunriseEnd => 'Güneşin Doğuşu Sonu';
-
-  @override
-  String get sunriseEndNotificationBody => 'Güneş doğuşu sona erdi';
-
-  @override
-  String getValue(String key) {
-    String _temp0 = intl.Intl.selectLogic(
-      key,
-      {
-        'fajr': 'İmsak',
-        'sunrise': 'Güneş',
-        'sunrise_end': 'Güneş Doğuşu Sonu',
-        'dhuhr': 'Öğle',
-        'asr': 'İkindi',
-        'maghrib': 'Akşam',
-        'isha': 'Yatsı',
-        'siddiq_hamdoun': 'Sıddık Hamdun',
-        'abdul_basit': 'Abdulbasit',
-        'farooq_hadrawi': 'Faruk Hadravi',
-        'noreen_mohammed': 'Nureyn Muhammed',
-        'wadie_alyamani': 'Vadi el-Yemani',
-        'yasser_alhouri': 'Yasir el-Huri',
-        'other': '$key',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get locationPermissionExplanation =>
-      'Namaz vakitlerini bulunduğunuz şehre göre doğru bir şekilde belirlemek için konumunuza erişmemiz gerekiyor. Bu isteğe bağlıdır, konumunuzu her zaman arama yoluyla manuel olarak girebilirsiniz.';
-
-  @override
-  String get testFullAdhan => 'Bildirim Testi (Ezan)';
-
-  @override
-  String get testCountdown => 'Geri Sayım Bildirimi Testi';
-
-  @override
-  String get startingFullAdhanTest => 'Tüm namazlar için ezan testi başlatılıyor...';
-
-  @override
-  String get playingAdhanFor => 'Ezan çalınıyor';
-
-  @override
-  String get testCompleted => 'Test Tamamlandı';
-
-  @override
-  String get fullAdhanTestSuccess =>
-      'Tüm ezan sesleri başarıyla test edildi ve sistem geçerliliği onaylandı.';
-
-  @override
-  String get ok => 'Tamam';
-
-  @override
-  String get surahs => 'Sureler';
-
-  @override
-  String get juzz => 'Cüzler';
-
-  @override
-  String get readers => 'Okuyucular';
-
-  @override
-  String get greenBookmark => 'Yeşil Yer İmi';
-
-  @override
-  String get yellowBookmark => 'Sarı Yer İmi';
-
-  @override
-  String get redBookmark => 'Kırmızı Yer İmi';
-
-  @override
-  String get tafsir => 'Tefsir';
-
-  @override
-  String get translate => 'Tercüme';
-
-  @override
-  String get footnotes => 'Dipnotlar';
-
-  @override
-  String get hizb => 'Hizb';
-
-  @override
-  String get juz => 'Cüz';
-
-  @override
-  String get sajda => 'Secde';
-
-  @override
-  String get surahNames => 'Sure İsimleri';
-
-  @override
-  String get aboutSurah => 'Sure Hakkında';
-
-  @override
-  String get ayahCopied => 'Ayet kopyalandı';
-
-  @override
-  String get noBookmarksYet => 'Henüz yer imi yok';
-
-  @override
-  String get ayaCount => 'Ayet sayısı';
-
-  @override
-  String get tafsirIsEmptyNote => 'Bu ayet için tefsir bulunamadı';
-
-  @override
-  String countdownToAdhan(Object prayerName) {
-    return '$prayerName Ezanına Geri Sayım';
-  }
-
-  @override
-  String countdownToIqamah(Object prayerName) {
-    return 'İqamah - $prayerName';
-  }
-
-  @override
-  String get countdownToSunriseEnd => 'Güneşin doğuşu sona eriyor';
-
-  @override
-  String countdownMinutesToAdhanBody(Object hours, Object minutes, Object prayerName) {
-    return '$prayerName ezanı ${hours}saat ${minutes}dakika içinde';
-  }
-
-  @override
-  String countdownMinutesToAdhanBodyFinal(Object minutes, Object prayerName) {
-    return '$prayerName ezanı sadece $minutes dakika içinde!';
-  }
-
-  @override
-  String countdownMinutesToIqamahBody(Object hours, Object minutes, Object prayerName) {
-    return '$prayerName iqamahı ${hours}saat ${minutes}dakika içinde';
-  }
-
-  @override
-  String countdownSunriseEndBody(Object hours, Object minutes) {
-    return 'Güneşin doğuşu ${hours}saat ${minutes}dakika içinde sona eriyor';
-  }
-
-  @override
-  String get searchCityHint => 'Şehir adı ara...';
-
-  @override
-  String get searchResults => 'Arama Sonuçları';
-
-  @override
-  String get detectByIP => 'IP ile algıla';
-
-  @override
-  String get detectByGPS => 'GPS ile algıla';
-
-  @override
-  String get selectLocation => 'Konum seç';
-
-  @override
-  String get currentLocation => 'Mevcut konum';
-
-  @override
-  String get tryDifferentQuery => 'Farklı bir arama terimi deneyin';
-
-  @override
-  String adhanCountdownTitle(Object prayerName) {
-    return '$prayerName Ezanı';
-  }
-
-  @override
-  String iqamahCountdownTitle(Object prayerName) {
-    return '$prayerName İkameti';
-  }
-
-  @override
-  String get sunriseEndCountdownTitle => 'Güneşin Doğuşu Sonu';
-
-  @override
-  String get countdownRemaining => 'Kalan';
-
-  @override
-  String get showcaseTourNext => 'İleri';
-
-  @override
-  String get showcaseTourSkip => 'Turu Geç';
-
-  @override
-  String get showcaseTourDone => 'Tamam';
-
-  @override
-  String get showcaseTourWelcomeTitle => 'Hisnü\'l Müslim\'e Hoş Geldiniz';
-
-  @override
-  String get showcaseTourWelcomeDesc =>
-      'Uygulamanın ana özelliklerini tanıtmak için size hızlı bir tur düzenleyelim';
-
-  @override
-  String get showcaseTourAzkar => 'Zikirler';
-
-  @override
-  String get showcaseTourAzkarDesc =>
-      'Hisnü\'l-Müslim\'den tüm günlük zikirleri okuyabilir, dinleyebilir ve tesbih yapabilirsiniz';
-
-  @override
-  String get showcaseTourQuran => 'Kuran-ı Kerim';
-
-  @override
-  String get showcaseTourQuranDesc =>
-      'Kuran-ı Kerim\'i Osman hatlıyla okuyun, tefsir ve mealiyle birlikte ünlü okuyuculardan dinleyin';
-
-  @override
-  String get showcaseTourPrayer => 'Namaz Vakitleri ve Ezan';
-
-  @override
-  String get showcaseTourPrayerDesc =>
-      'Doğru namaz vakitlerini görüntüleyin, ünlü müezzinlerden ezan dinleyin ve vakit ayarlarını yapın';
-
-  @override
-  String get showcaseTourSettings => 'Ayarlar';
-
-  @override
-  String get showcaseTourSettingsDesc =>
-      'Buradan uygulamayı özelleştirmek için ayarlara erişebilirsiniz: temalar, yazı tipleri, bildirimler ve daha fazlası';
-
-  @override
-  String get showcaseTourSearchTitle => 'Arama';
-
-  @override
-  String get showcaseTourSearchDesc =>
-      'Uygulamanın tüm içeriğinde arama yapın: zikirler ve başlıkları, Kuran-ı Kerim ve ayetler, hadisler. Anahtar kelime aramasıyla ihtiyacınız olanı hızlıca bulun';
-
-  @override
-  String get showcaseTourFavoritesTitles => 'Favoriler - Zikir Başlıkları';
-
-  @override
-  String get showcaseTourFavoritesTitlesDesc =>
-      'Hızlı erişim için favori zikir başlıklarınızı kaydedin. Zikir listesindeki her başlığın yanındaki yıldız simgesiyle herhangi bir zikri favorilere ekleyebilirsiniz';
-
-  @override
-  String get showcaseTourFavoritesZikr => 'Favoriler - Zikir İçeriği';
-
-  @override
-  String get showcaseTourFavoritesZikrDesc =>
-      'Kaydettiğiniz bireysel zikir içeriğini gözden geçirin. Bu sekme, zikir okurken kaydettiğiniz içeriği doğrudan geri dönmek için içerir';
-
-  @override
-  String get showcaseTourTallyFabTitle => 'Tesbih';
-
-  @override
-  String get showcaseTourTallyFabDesc =>
-      'Bir düğmeye dokunarak Allah\'ı tesbih edin! Dijital tesbih ile Subhanallah, Elhamdülillah, Allahu Ekber ve La ilahe illallah\'ı takip edin. Birden çok sayaç oluşturun, devir sayısı belirleyin ve günlük zikir başarılarınızı paylaşın';
-
-  @override
-  String get showcaseTourDrawerTallyTitle => 'Tesbih';
-
-  @override
-  String get showcaseTourDrawerTallyDesc =>
-      'Yan menüden dijital tesbihi açarak günlük ve haftalık zikir takibiyle kolayca Allah\'ı tesbih edin';
-
-  @override
-  String get showcaseTourDrawerQuranTitle => 'Kuran-ı Kerim';
-
-  @override
-  String get showcaseTourDrawerQuranDesc =>
-      'Kuran-ı Kerim\'in tamamını Osman hatlıyla okuyun, ünlü okuyuculardan dinleyin, tefsir ve tercüme ile birlikte';
-
-  @override
-  String get showcaseTourDrawerFakeHadithTitle => 'Zayıf ve Uydurma Hadisler';
-
-  @override
-  String get showcaseTourDrawerFakeHadithDesc =>
-      'İnsanlar arasında dolaşan zayıf ve uydurma hadisleri öğrenin. Bu bölüm, sahih hadisleri zayıf olanlardan ayırt etmenize yardımcı olarak dininizi korur';
-
-  @override
-  String get showcaseTourDrawerSettingsTitle => 'Ayarlar';
-
-  @override
-  String get showcaseTourDrawerSettingsDesc =>
-      'Uygulamanın tüm ayarları: zikirleri özelleştirin (kaynaklar, hükümler), yazı tiplerini, temaları ve renkleri ayarlayın, alarmları ve hatırlatıcıları yönetin, verileri yedekleyin ve geri yükleyin, çoklu dil desteği';
-
-  @override
-  String get showcaseTourDrawerMoreTitle => 'Daha Fazla';
-
-  @override
-  String get showcaseTourDrawerMoreDesc =>
-      'Geliştiriciyle iletişime geçin, diğer uygulamaları keşfedin ve Elmoslem Pro ile geliştirme ekibi hakkında daha fazla bilgi edinin';
-
-  @override
-  String get restartShowcaseTour => 'Tanıtım Turunu Yeniden Başlat';
-
-  @override
-  String get goodMorning => 'Günaydın ☀️';
-
-  @override
-  String get goodEvening => 'İyi akşamlar 🌙';
-
-  @override
-  String get newUpdateAvailable => 'Yeni güncelleme mevcut';
-
-  @override
-  String newVersion(Object version) {
-    return 'Yeni Sürüm: $version';
-  }
-
-  @override
-  String get updateNow => 'Şimdi Güncelle';
-
-  @override
-  String get onboardingUpdateTitle => 'Uygulama Güncellemesi';
-
-  @override
-  String get onboardingUpdateDesc =>
-      'Ezan sorunları ve metin oluşturma düzeltildi.\nEkran ve Zikirlere Fransızca, Türkçe ve İngilizce dilleri eklendi.';
-
-  @override
-  String get calcMethod_muslim_world_league => 'Dünya Müslüman Birliği';
-
-  @override
-  String get calcMethod_egyptian => 'Mısır Genel Ölçüm Otoritesi';
-
-  @override
-  String get calcMethod_karachi => 'İslami Bilimler Üniversitesi, Karaçi';
-
-  @override
-  String get calcMethod_umm_al_qura => 'Umm el-Kura Üniversitesi, Mekke';
-
-  @override
-  String get calcMethod_dubai => 'Dubai';
-
-  @override
-  String get calcMethod_moon_sighting_committee => 'Hilal Gözleme Komitesi';
-
-  @override
-  String get calcMethod_north_america => 'Kuzey Amerika İslam Birliği (ISNA)';
-
-  @override
-  String get calcMethod_kuwait => 'Kuveyt';
-
-  @override
-  String get calcMethod_qatar => 'Katar';
-
-  @override
-  String get calcMethod_singapore => 'Singapur';
-
-  @override
-  String get calcMethod_tehran => 'Jeofizik Enstitüsü, Tahran Üniversitesi';
-
-  @override
-  String get calcMethod_turkey => 'Türkiye';
-
-  @override
-  String get countdownTestStarted => 'İki dakikalık geri sayım başladı';
-
-  @override
-  String get countdownTestPrayerName => 'Test';
-
-  @override
-  String get countdownTestTitle => 'Geri sayım';
-
-  @override
-  String get countdownTestCity => 'Riyad';
-
-  @override
-  String get countdownTestCountry => 'Suudi Arabistan';
-
-  @override
-  String get countdownTestHeader => 'Riyad - Geri sayım testi';
-
-  @override
-  String shareImageFadl(Object value) {
-    return '🏆 Fazilet: $value';
-  }
-
-  @override
-  String shareImageSource(Object source) {
-    return '📚 Kaynak: $source';
-  }
-
-  @override
-  String shareImageCount(Object count) {
-    return '🔢 Zikir sayısı: $count';
-  }
+  String get zikrViewerRestoreSessionMsg =>
+      'Önceki bir oturum bulundu, geri yüklemek ister misiniz?';
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/extensions/extension_object.dart';
 
 class AnimatedZikrCounter extends StatelessWidget {

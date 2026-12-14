@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/features/themes/data/models/theme_brightness_mode_enum.dart';
 

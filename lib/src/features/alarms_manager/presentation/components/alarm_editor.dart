@@ -1,6 +1,6 @@
 import 'package:day_night_time_picker/day_night_time_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/functions/show_toast.dart';
 import 'package:muslim/src/core/models/editor_result.dart';
@@ -33,13 +33,14 @@ class _AlarmEditor extends StatefulWidget {
 }
 
 class _AlarmEditorState extends State<_AlarmEditor> {
-  late TimeOfDay _time = TimeOfDay.now();
+  // day_night_time_picker's own Time type (its picker API is typed on it).
+  late Time _time = Time(hour: DateTime.now().hour, minute: DateTime.now().minute);
 
   bool iosStyle = true;
   int? selectedHour;
   int? selectedMinute;
 
-  void onTimeChanged(TimeOfDay newTime) {
+  void onTimeChanged(Time newTime) {
     setState(() {
       _time = newTime;
       selectedHour = newTime.hour;
@@ -55,10 +56,7 @@ class _AlarmEditorState extends State<_AlarmEditor> {
   void initState() {
     super.initState();
     if (widget.isToEdit) {
-      _time = TimeOfDay.now().replacing(
-        hour: widget.dbAlarm.hour,
-        minute: widget.dbAlarm.minute,
-      );
+      _time = Time(hour: widget.dbAlarm.hour, minute: widget.dbAlarm.minute);
 
       bodyController = TextEditingController(text: widget.dbAlarm.body);
       repeatType = widget.dbAlarm.repeatType;
@@ -125,18 +123,17 @@ class _AlarmEditorState extends State<_AlarmEditor> {
                 onTap: () {
                   Navigator.of(context).push(
                     showPicker(
-                          context: context,
-                          value: Time(hour: _time.hour, minute: _time.minute),
-                          onChange: onTimeChanged,
-                          iosStylePicker: true,
-                          backgroundColor: Theme.of(
-                            context,
-                          ).scaffoldBackgroundColor,
+                      context: context,
+                      value: Time(hour: _time.hour, minute: _time.minute),
+                      onChange: onTimeChanged,
+                      iosStylePicker: true,
+                      backgroundColor: Theme.of(
+                        context,
+                      ).scaffoldBackgroundColor,
 
-                          // Optional onChange to receive value as DateTime
-                          onChangeDateTime: (DateTime dateTime) {},
-                        )
-                        as Route,
+                      // Optional onChange to receive value as DateTime
+                      onChangeDateTime: (DateTime dateTime) {},
+                    ) as Route,
                   );
                 },
               ),

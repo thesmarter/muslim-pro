@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/extensions/string_extension.dart';
 import 'package:muslim/src/core/values/constant.dart';
 import 'package:muslim/src/features/zikr_viewer/data/models/zikr_content.dart';

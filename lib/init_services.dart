@@ -1,13 +1,14 @@
 // ignore_for_file: unreachable_from_main
 import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/app.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart' as service_locator;
@@ -21,9 +22,9 @@ import 'package:muslim/src/core/values/constant.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/adhan_audio_service.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/prayer_times_repo.dart';
+import 'package:muslim/src/features/quran/data/repository/quran_library_service.dart';
 import 'package:muslim/src/features/themes/data/repository/theme_repo.dart';
 import 'package:muslim/src/features/ui/data/repository/local_repo.dart';
-import 'package:quran_library/quran_library.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -143,7 +144,10 @@ Future<void> initServices() async {
 /// تهيئة ثقيلة غير حاجبة: قرآن + إشعارات + أذان + Firebase + جدولة الصلوات.
 Future<void> _initHeavyInBackground() async {
   try {
-    await QuranLibrary.init();
+    // Via the service facade: cached/idempotent future shared with the
+    // Quran screens' gate, word audio enabled, app digit conventions set.
+    // A failure here is not fatal — the gate retries on screen open.
+    await sl<QuranLibraryService>().ensureInitialized();
   } catch (e) {
     hisnPrint("Error initializing QuranLibrary: $e");
   }

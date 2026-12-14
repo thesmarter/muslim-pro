@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/features/themes/data/models/theme_brightness_mode_enum.dart';
 import 'package:muslim/src/features/themes/presentation/controller/cubit/theme_cubit.dart';

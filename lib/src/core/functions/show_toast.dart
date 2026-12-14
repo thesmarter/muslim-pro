@@ -1,6 +1,6 @@
 import 'package:bot_toast/bot_toast.dart';
-import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/extensions/extension_color.dart';
 import 'package:muslim/src/core/extensions/extension_platform.dart';
 

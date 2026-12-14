@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/extensions/extension_color.dart';
 
 class DotBar extends StatelessWidget {

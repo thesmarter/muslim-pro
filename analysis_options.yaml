@@ -33,3 +33,9 @@ linter:
     # while preserving generated-file ignores (type=lint) elsewhere.
     public_member_api_docs: false
     sort_constructors_first: false
+
+    # Dart 3.14 analyzer style suggestions (primary constructors etc.):
+    # not adopted project-wide.
+    use_primary_constructors: false
+    unnecessary_type_name_in_constructor: false
+    empty_container_bodies: false

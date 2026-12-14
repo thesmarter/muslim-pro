@@ -1,11 +1,12 @@
 import 'dart:developer';
 import 'dart:io';
-// ignore_for_file: unreachable_from_main
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+// ignore_for_file: unreachable_from_main
+
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/app.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
@@ -16,6 +17,7 @@ import 'package:muslim/src/features/alarms_manager/data/repository/alarms_repo.d
 import 'package:muslim/src/features/alarms_manager/presentation/components/permission_dialog.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/adhan_audio_service.dart';
 import 'package:muslim/src/features/prayer_times/presentation/screens/prayer_times_screen.dart';
+import 'package:muslim/src/features/quran/data/models/quran_target.dart';
 import 'package:muslim/src/features/quran/presentation/screens/quran_read_screen.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
 import 'package:muslim/src/features/zikr_viewer/presentation/screens/zikr_viewer_screen.dart';
@@ -655,7 +657,7 @@ class LocalNotificationManager {
     } else if (payload.startsWith('prayer_time_pre_adhan_') || payload.startsWith('prayer_time_post_adhan_')) {
       context.push(const PrayerTimesScreen());
     } else if (payload == "الكهف") {
-      context.push(const QuranReadScreen(startPage: 293));
+      context.push(const QuranReadScreen(target: QuranTarget.surah(18)));
     } else if (payload == "555" || payload == "666") {
     } else {
       final int? pageIndex = int.tryParse(payload);

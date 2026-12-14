@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
@@ -19,6 +19,7 @@ import 'package:muslim/src/features/backup_restore/presentation/controller/cubit
 import 'package:muslim/src/features/effects_manager/presentation/screens/effects_manager_screen.dart';
 import 'package:muslim/src/features/fonts/presentation/screens/font_family_screen.dart';
 import 'package:muslim/src/features/localization/presentation/screens/app_language_screen.dart';
+import 'package:muslim/src/features/quran/presentation/screens/quran_downloads_screen.dart';
 import 'package:muslim/src/features/settings/presentation/components/rearrange_dashboard/rearrange_dashboard_page.dart';
 import 'package:muslim/src/features/settings/presentation/controller/cubit/settings_cubit.dart';
 import 'package:muslim/src/features/themes/presentation/screens/themes_manager_screen.dart';
@@ -106,6 +107,9 @@ class SettingsScreen extends StatelessWidget {
           const Divider(),
           Title(title: S.of(context).fontSettings),
           const FontSettingsToolbox(),
+
+          const Divider(),
+          const _SettingsQuranSection(),
 
           const Divider(),
           const _SettingsAlarmsSection(),
@@ -207,6 +211,59 @@ class SettingsGeneralSection extends StatelessWidget {
                   use: !state.useHindiDigits,
                 );
               },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SettingsQuranSection extends StatelessWidget {
+  const _SettingsQuranSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SettingsCubit, SettingsState>(
+      builder: (context, state) {
+        return Column(
+          children: [
+            Title(title: S.of(context).quranSettingsTitle),
+            SwitchListTile(
+              secondary: const Icon(Icons.mic_none),
+              title: Text(S.of(context).quranTasmee),
+              subtitle: Text(S.of(context).quranTasmeeDesc),
+              value: state.quranTasmeeEnabled,
+              onChanged: (value) {
+                context.read<SettingsCubit>().toggleQuranTasmee(
+                  enabled: value,
+                );
+              },
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.screen_rotation),
+              title: Text(S.of(context).quranAllowLandscape),
+              subtitle: Text(S.of(context).quranAllowLandscapeDesc),
+              value: state.quranAllowLandscape,
+              onChanged: (value) {
+                context.read<SettingsCubit>().toggleQuranAllowLandscape(
+                  allow: value,
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.download_done),
+              title: Text(S.of(context).quranDownloadsTitle),
+              subtitle: Text(S.of(context).quranDownloadsDesc),
+              trailing: const Icon(Icons.keyboard_arrow_left),
+              onTap: () {
+                context.push(const QuranDownloadsScreen());
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.menu_book),
+              title: Text(S.of(context).quranSourcesAttribution),
+              titleTextStyle: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         );

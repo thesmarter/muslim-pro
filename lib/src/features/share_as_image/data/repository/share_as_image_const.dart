@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const Color kShareImageBackgroundColor = Color(0xFF191A21);
 const Color kShareImageTitleTextColor = Color(0xFF01979F);

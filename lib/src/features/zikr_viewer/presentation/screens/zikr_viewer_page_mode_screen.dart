@@ -10,44 +10,49 @@ class _ZikrViewerPageModeScreen extends StatelessWidget {
         if (state is! ZikrViewerLoadedState) {
           return const Loading();
         }
-        return Scaffold(
-          appBar: AppBar(
-            centerTitle: true,
-            title: Text(
-              state.title.nameEn != null && state.title.nameEn!.isNotEmpty
-                  ? state.title.nameEn!
-                  : state.title.name,
-            ),
-            actions: [
-              AnimatedZikrProgressCounter(
-                currentIndex: state.activeZikrIndex,
-                totalCount: state.azkarToView.length,
+        // flutter_expandable_fab 3.x is built on material_ui, so this screen
+        // uses material_ui's Scaffold (its location type is not assignable
+        // to the SDK Scaffold).
+        return ScaffoldMessenger(
+          child: Scaffold(
+            appBar: AppBar(
+              centerTitle: true,
+              title: Text(
+                state.title.nameEn != null && state.title.nameEn!.isNotEmpty
+                    ? state.title.nameEn!
+                    : state.title.name,
               ),
-              BookmarkTitleButton(titleId: state.title.id),
-            ],
-            bottom: state.activeZikr == null
+              actions: [
+                AnimatedZikrProgressCounter(
+                  currentIndex: state.activeZikrIndex,
+                  totalCount: state.azkarToView.length,
+                ),
+                BookmarkTitleButton(titleId: state.title.id),
+              ],
+              bottom: state.activeZikr == null
+                  ? null
+                  : const PreferredSize(
+                      preferredSize: Size.fromHeight(10),
+                      child: Column(children: [ZikrViewerProgressBar()]),
+                    ),
+            ),
+            body: PageView.builder(
+              physics: const BouncingScrollPhysics(),
+              controller: context.read<ZikrViewerBloc>().pageController,
+              itemCount: state.azkarToView.length,
+              itemBuilder: (context, index) {
+                return ZikrViewerPageBuilder(dbContent: state.azkarToView[index]);
+              },
+            ),
+            bottomNavigationBar: state.activeZikr == null
                 ? null
-                : const PreferredSize(
-                    preferredSize: Size.fromHeight(10),
-                    child: Column(children: [ZikrViewerProgressBar()]),
-                  ),
-          ),
-          body: PageView.builder(
-            physics: const BouncingScrollPhysics(),
-            controller: context.read<ZikrViewerBloc>().pageController,
-            itemCount: state.azkarToView.length,
-            itemBuilder: (context, index) {
-              return ZikrViewerPageBuilder(dbContent: state.azkarToView[index]);
-            },
-          ),
-          bottomNavigationBar: state.activeZikr == null
-              ? null
-              : ZikrViewerPageModeBottomBar(dbContent: state.activeZikr!),
+                : ZikrViewerPageModeBottomBar(dbContent: state.activeZikr!),
 
-          floatingActionButton: state.activeZikr == null
-              ? null
-              : ZikrViewerExpandingFab(dbContent: state.activeZikr!),
-          floatingActionButtonLocation: ExpandableFab.location,
+            floatingActionButton: state.activeZikr == null
+                ? null
+                : ZikrViewerExpandingFab(dbContent: state.activeZikr!),
+            floatingActionButtonLocation: ExpandableFab.location,
+          ),
         );
       },
     );

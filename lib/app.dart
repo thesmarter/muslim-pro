@@ -1,7 +1,6 @@
 import 'package:bot_toast/bot_toast.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/scroll_behavior.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
@@ -45,7 +44,9 @@ class AppState extends State<App> {
     super.initState();
     _initNotifications();
     Future.delayed(const Duration(seconds: 6), () {
-      try { App.navigatorKey.currentContext?.read<UpdateCubit>().checkForUpdate(); } catch (_) {}
+      try {
+        App.navigatorKey.currentContext?.read<UpdateCubit>().checkForUpdate();
+      } catch (_) {}
     });
   }
 
@@ -106,12 +107,7 @@ class AppState extends State<App> {
             scrollBehavior: AppScrollBehavior(),
             locale: state.locale,
             supportedLocales: S.supportedLocales,
-            localizationsDelegates: const [
-              S.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
+            localizationsDelegates: S.localizationsDelegates,
             localeResolutionCallback: (locale, supportedLocales) {
               return locale != null && supportedLocales.contains(locale)
                   ? locale
@@ -121,7 +117,7 @@ class AppState extends State<App> {
             theme: state.theme,
             navigatorObservers: [BotToastNavigatorObserver()],
             builder: (context, child) {
-                if (!_migrationDialogShown) {
+              if (!_migrationDialogShown) {
                 final themeCubit = context.read<ThemeCubit>();
                 if (themeCubit.shouldShowThemeSelection) {
                   _migrationDialogShown = true;
@@ -140,36 +136,41 @@ class AppState extends State<App> {
                 }
               }
 
-              return BlocBuilder<UpdateCubit, UpdateState>(
-                builder: (context, updateState) {
-                  if (updateState is ForceUpdateRequired) {
-                    return ForceUpdateScreen(
-                      updateInfo: updateState.updateInfo,
-                    );
-                  }
+              // Bridge mui ThemeData/localizations to legacy
+              // package:flutter/material.dart widgets in third-party packages.
+              // ignore: deprecated_member_use
+              return MaterialUiCompatibilityBridge(
+                child: BlocBuilder<UpdateCubit, UpdateState>(
+                  builder: (context, updateState) {
+                    if (updateState is ForceUpdateRequired) {
+                      return ForceUpdateScreen(
+                        updateInfo: updateState.updateInfo,
+                      );
+                    }
 
-                  if (updateState is OptionalUpdateAvailable) {
-                    return ForceUpdateScreen(
-                      updateInfo: updateState.updateInfo,
-                      canDismiss: true,
-                    );
-                  }
+                    if (updateState is OptionalUpdateAvailable) {
+                      return ForceUpdateScreen(
+                        updateInfo: updateState.updateInfo,
+                        canDismiss: true,
+                      );
+                    }
 
-                  if (PlatformExtension.isDesktop) {
-                    final botToastBuilder = BotToastInit();
-                    return DesktopWindowWrapper(
-                      child: botToastBuilder(context, child),
-                    );
-                  }
-                  return child ?? const SizedBox();
-                },
+                    if (PlatformExtension.isDesktop) {
+                      final botToastBuilder = BotToastInit();
+                      return DesktopWindowWrapper(
+                        child: botToastBuilder(context, child),
+                      );
+                    }
+                    return child ?? const SizedBox();
+                  },
+                ),
               );
             },
             home: !sl<AppSettingsRepo>().isLanguageChosen
                 ? const LanguageSelectionScreen()
                 : sl<AppSettingsRepo>().currentVersion != sl<PackageInfo>().version
-                    ? const OnBoardingScreen()
-                    : const HomeScreen(),
+                ? const OnBoardingScreen()
+                : const HomeScreen(),
           );
         },
       ),

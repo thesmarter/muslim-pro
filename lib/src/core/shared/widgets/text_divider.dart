@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/features/home_search/presentation/components/squiggly_line_painter.dart';
 
 class TextDivider extends StatelessWidget {

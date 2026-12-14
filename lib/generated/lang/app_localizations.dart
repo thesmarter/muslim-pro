@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
@@ -78,8 +78,7 @@ abstract class S {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class S {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -99,6 +96,18 @@ abstract class S {
     Locale('fr'),
     Locale('tr'),
   ];
+
+  /// No description provided for @abdul_basit.
+  ///
+  /// In en, this message translates to:
+  /// **'Abdul Basit Abdul Samad'**
+  String get abdul_basit;
+
+  /// No description provided for @aboutSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'About Surah'**
+  String get aboutSurah;
 
   /// No description provided for @aboutUs.
   ///
@@ -147,6 +156,24 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Add reminder'**
   String get addReminder;
+
+  /// No description provided for @adhanAudioSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan Audio Settings'**
+  String get adhanAudioSettings;
+
+  /// No description provided for @adhanCountdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan {prayerName}'**
+  String adhanCountdownTitle(Object prayerName);
+
+  /// No description provided for @adjustmentMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment Minutes'**
+  String get adjustmentMinutes;
 
   /// No description provided for @alarmEditor.
   ///
@@ -208,6 +235,162 @@ abstract class S {
   /// **'Are you sure?'**
   String get areYouSure;
 
+  /// No description provided for @asr.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr'**
+  String get asr;
+
+  /// No description provided for @audioPlayerDelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Delay Between Azkar'**
+  String get audioPlayerDelay;
+
+  /// No description provided for @audioPlayerDelayByPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as Previous Zikr'**
+  String get audioPlayerDelayByPrevious;
+
+  /// No description provided for @audioPlayerDelayFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Time'**
+  String get audioPlayerDelayFixed;
+
+  /// No description provided for @audioPlayerDelayNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Delay'**
+  String get audioPlayerDelayNone;
+
+  /// No description provided for @audioPlayerDelaySeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seconds'**
+  String get audioPlayerDelaySeconds;
+
+  /// No description provided for @audioPlayerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Settings'**
+  String get audioPlayerSettings;
+
+  /// No description provided for @audioPlayerSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback Speed'**
+  String get audioPlayerSpeed;
+
+  /// No description provided for @audioPlayerVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get audioPlayerVolume;
+
+  /// No description provided for @autoScrollFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get autoScrollFast;
+
+  /// No description provided for @autoScrollManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual only'**
+  String get autoScrollManual;
+
+  /// No description provided for @autoScrollNextHizb.
+  ///
+  /// In en, this message translates to:
+  /// **'Next hizb'**
+  String get autoScrollNextHizb;
+
+  /// No description provided for @autoScrollNextJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Next juz'**
+  String get autoScrollNextJuz;
+
+  /// No description provided for @autoScrollNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get autoScrollNotes;
+
+  /// No description provided for @autoScrollNotesText.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust auto-scroll speed and stop condition'**
+  String get autoScrollNotesText;
+
+  /// No description provided for @autoScrollPageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Page count:'**
+  String get autoScrollPageCount;
+
+  /// No description provided for @autoScrollPageCountCond.
+  ///
+  /// In en, this message translates to:
+  /// **'After a set number of pages'**
+  String get autoScrollPageCountCond;
+
+  /// No description provided for @autoScrollSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow'**
+  String get autoScrollSlow;
+
+  /// No description provided for @autoScrollSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed:'**
+  String get autoScrollSpeed;
+
+  /// No description provided for @autoScrollStopAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop at:'**
+  String get autoScrollStopAt;
+
+  /// No description provided for @autoScrollTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-scroll'**
+  String get autoScrollTitle;
+
+  /// No description provided for @ayaCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs count'**
+  String get ayaCount;
+
+  /// No description provided for @ayahCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah copied'**
+  String get ayahCopied;
+
+  /// No description provided for @ayahDownloadManagerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah ayah download manager'**
+  String get ayahDownloadManagerTitle;
+
+  /// No description provided for @ayahPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'ayat'**
+  String get ayahPlural;
+
+  /// No description provided for @ayahSingular.
+  ///
+  /// In en, this message translates to:
+  /// **'ayah'**
+  String get ayahSingular;
+
   /// No description provided for @azkarFilters.
   ///
   /// In en, this message translates to:
@@ -219,6 +402,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Background color'**
   String get backgroundColor;
+
+  /// No description provided for @backupAndRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Restore'**
+  String get backupAndRestore;
+
+  /// No description provided for @backupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup Data'**
+  String get backupData;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup Failed'**
+  String get backupFailed;
+
+  /// No description provided for @backupSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup Success'**
+  String get backupSuccess;
 
   /// No description provided for @bookmark.
   ///
@@ -244,6 +451,84 @@ abstract class S {
   /// **'System'**
   String get brightnessSystem;
 
+  /// No description provided for @calcMethod_dubai.
+  ///
+  /// In en, this message translates to:
+  /// **'Dubai'**
+  String get calcMethod_dubai;
+
+  /// No description provided for @calcMethod_egyptian.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian General Authority of Survey'**
+  String get calcMethod_egyptian;
+
+  /// No description provided for @calcMethod_karachi.
+  ///
+  /// In en, this message translates to:
+  /// **'University of Islamic Sciences, Karachi'**
+  String get calcMethod_karachi;
+
+  /// No description provided for @calcMethod_kuwait.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuwait'**
+  String get calcMethod_kuwait;
+
+  /// No description provided for @calcMethod_moon_sighting_committee.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon Sighting Committee'**
+  String get calcMethod_moon_sighting_committee;
+
+  /// No description provided for @calcMethod_muslim_world_league.
+  ///
+  /// In en, this message translates to:
+  /// **'Muslim World League'**
+  String get calcMethod_muslim_world_league;
+
+  /// No description provided for @calcMethod_north_america.
+  ///
+  /// In en, this message translates to:
+  /// **'ISNA'**
+  String get calcMethod_north_america;
+
+  /// No description provided for @calcMethod_qatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Qatar'**
+  String get calcMethod_qatar;
+
+  /// No description provided for @calcMethod_singapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Singapore'**
+  String get calcMethod_singapore;
+
+  /// No description provided for @calcMethod_tehran.
+  ///
+  /// In en, this message translates to:
+  /// **'Institute of Geophysics, University of Tehran'**
+  String get calcMethod_tehran;
+
+  /// No description provided for @calcMethod_turkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkey'**
+  String get calcMethod_turkey;
+
+  /// No description provided for @calcMethod_umm_al_qura.
+  ///
+  /// In en, this message translates to:
+  /// **'Umm al-Qura University, Makkah'**
+  String get calcMethod_umm_al_qura;
+
+  /// No description provided for @calculationMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation Method'**
+  String get calculationMethod;
+
   /// No description provided for @cardIndex.
   ///
   /// In en, this message translates to:
@@ -255,6 +540,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Card Mode'**
   String get cardMode;
+
+  /// No description provided for @changeReciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Change reciter'**
+  String get changeReciter;
 
   /// No description provided for @channelInAppName.
   ///
@@ -285,6 +576,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Elmoslem Pro App | Chat'**
   String get chat;
+
+  /// No description provided for @chooseMuadhin.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Muadhin'**
+  String get chooseMuadhin;
 
   /// No description provided for @chooseTimeForReminder.
   ///
@@ -376,6 +673,90 @@ abstract class S {
   /// **'Count'**
   String get count;
 
+  /// No description provided for @countdownMinutesToAdhanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayerName} adhan in {hours}h {minutes}m'**
+  String countdownMinutesToAdhanBody(Object hours, Object minutes, Object prayerName);
+
+  /// No description provided for @countdownMinutesToAdhanBodyFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayerName} adhan in just {minutes} minutes!'**
+  String countdownMinutesToAdhanBodyFinal(Object minutes, Object prayerName);
+
+  /// No description provided for @countdownMinutesToIqamahBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{prayerName} iqamah in {hours}h {minutes}m'**
+  String countdownMinutesToIqamahBody(Object hours, Object minutes, Object prayerName);
+
+  /// No description provided for @countdownRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get countdownRemaining;
+
+  /// No description provided for @countdownSunriseEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise ends in {hours}h {minutes}m'**
+  String countdownSunriseEndBody(Object hours, Object minutes);
+
+  /// No description provided for @countdownTestCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Riyadh'**
+  String get countdownTestCity;
+
+  /// No description provided for @countdownTestCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi Arabia'**
+  String get countdownTestCountry;
+
+  /// No description provided for @countdownTestHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Riyadh - Countdown test'**
+  String get countdownTestHeader;
+
+  /// No description provided for @countdownTestPrayerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get countdownTestPrayerName;
+
+  /// No description provided for @countdownTestStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown started for two minutes'**
+  String get countdownTestStarted;
+
+  /// No description provided for @countdownTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get countdownTestTitle;
+
+  /// No description provided for @countdownToAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown to {prayerName} Adhan'**
+  String countdownToAdhan(Object prayerName);
+
+  /// No description provided for @countdownToIqamah.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqamah in - {prayerName}'**
+  String countdownToIqamah(Object prayerName);
+
+  /// No description provided for @countdownToSunriseEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise ends in'**
+  String get countdownToSunriseEnd;
+
   /// No description provided for @counterCircleMustBeGreaterThanZero.
   ///
   /// In en, this message translates to:
@@ -405,6 +786,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'This counter will be deleted.'**
   String get counterWillBeDeleted;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get currentLocation;
+
+  /// No description provided for @currentSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Current source'**
+  String get currentSource;
 
   /// No description provided for @currentVersion.
   ///
@@ -442,6 +835,30 @@ abstract class S {
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @detectByGPS.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect by GPS'**
+  String get detectByGPS;
+
+  /// No description provided for @detectByIP.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect by IP'**
+  String get detectByIP;
+
+  /// No description provided for @detectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Detect Location Automatically'**
+  String get detectLocation;
+
+  /// No description provided for @dhuhr.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhuhr'**
+  String get dhuhr;
+
   /// No description provided for @digitalCopyOfElmoslemPro.
   ///
   /// In en, this message translates to:
@@ -460,6 +877,18 @@ abstract class S {
   /// **'Dismiss'**
   String get dismiss;
 
+  /// No description provided for @displayModeReadLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Read less'**
+  String get displayModeReadLess;
+
+  /// No description provided for @displayModeReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get displayModeReadMore;
+
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
@@ -471,6 +900,30 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Don\'t ask again'**
   String get donnotAskAgain;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get downloaded;
+
+  /// No description provided for @downloadedSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded surahs'**
+  String get downloadedSurahs;
+
+  /// No description provided for @downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get downloading;
 
   /// No description provided for @drSaeedBinAliBinWahf.
   ///
@@ -508,6 +961,24 @@ abstract class S {
   /// **'Effect Control'**
   String get effectManager;
 
+  /// No description provided for @elmoslemPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Elmoslem Pro'**
+  String get elmoslemPro;
+
+  /// No description provided for @elmoslemProApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Elmoslem Pro App'**
+  String get elmoslemProApp;
+
+  /// No description provided for @elmoslemProAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Elmoslem Pro App Version'**
+  String get elmoslemProAppVersion;
+
   /// No description provided for @enableAzkarFilters.
   ///
   /// In en, this message translates to:
@@ -525,6 +996,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'End of Surah Ali \'Imran'**
   String get endSuraAliImran;
+
+  /// No description provided for @enterCityName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter city name'**
+  String get enterCityName;
 
   /// No description provided for @errorEmailAppOpen.
   ///
@@ -580,11 +1057,23 @@ abstract class S {
   /// **'Every Wednesday'**
   String get everyWednesday;
 
+  /// No description provided for @fajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fajr'**
+  String get fajr;
+
   /// No description provided for @fakeHadith.
   ///
   /// In en, this message translates to:
   /// **'Fake Hadith'**
   String get fakeHadith;
+
+  /// No description provided for @farooq_hadrawi.
+  ///
+  /// In en, this message translates to:
+  /// **'Farooq Hadrawi'**
+  String get farooq_hadrawi;
 
   /// No description provided for @fastingMondayReminder.
   ///
@@ -592,17 +1081,17 @@ abstract class S {
   /// **'Fasting tomorrow (Monday)'**
   String get fastingMondayReminder;
 
-  /// No description provided for @fastingThursdayReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting tomorrow (Thursday)'**
-  String get fastingThursdayReminder;
-
   /// No description provided for @fastingMondaysThursdaysReminder.
   ///
   /// In en, this message translates to:
   /// **'Fasting Mondays and Thursdays Reminder'**
   String get fastingMondaysThursdaysReminder;
+
+  /// No description provided for @fastingThursdayReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting tomorrow (Thursday)'**
+  String get fastingThursdayReminder;
 
   /// No description provided for @favoritesContent.
   ///
@@ -652,17 +1141,65 @@ abstract class S {
   /// **'Reset font size'**
   String get fontResetSize;
 
+  /// No description provided for @fontsDefaultText.
+  ///
+  /// In en, this message translates to:
+  /// **'Default font'**
+  String get fontsDefaultText;
+
+  /// No description provided for @fontsDialogNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'To make the Mushaf look like the Madinah Mushaf you can download its fonts'**
+  String get fontsDialogNotes;
+
+  /// No description provided for @fontsDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts'**
+  String get fontsDialogTitle;
+
+  /// No description provided for @fontsDownloadedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded fonts'**
+  String get fontsDownloadedText;
+
+  /// No description provided for @fontsDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get fontsDownloading;
+
   /// No description provided for @fontSettings.
   ///
   /// In en, this message translates to:
   /// **'Font Settings'**
   String get fontSettings;
 
+  /// No description provided for @fontsWithoutTajweed.
+  ///
+  /// In en, this message translates to:
+  /// **'Without tajweed'**
+  String get fontsWithoutTajweed;
+
+  /// No description provided for @fontsWithTajweed.
+  ///
+  /// In en, this message translates to:
+  /// **'With tajweed'**
+  String get fontsWithTajweed;
+
   /// No description provided for @fontType.
   ///
   /// In en, this message translates to:
   /// **'Font Type'**
   String get fontType;
+
+  /// No description provided for @footnotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Footnotes'**
+  String get footnotes;
 
   /// No description provided for @freeAdFreeAndOpenSourceApp.
   ///
@@ -694,11 +1231,23 @@ abstract class S {
   /// **'Weekly'**
   String get freqWeekly;
 
+  /// No description provided for @fullAdhanTestSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'All adhan sounds have been tested successfully and system validity confirmed.'**
+  String get fullAdhanTestSuccess;
+
   /// No description provided for @general.
   ///
   /// In en, this message translates to:
   /// **'General'**
   String get general;
+
+  /// No description provided for @getValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, fajr{Fajr} sunrise{Sunrise} sunrise_end{Sunrise End} dhuhr{Dhuhr} asr{Asr} maghrib{Maghrib} isha{Isha} siddiq_hamdoun{Siddiq Hamdoun} abdul_basit{Abdul Basit} farooq_hadrawi{Farooq Hadrawi} noreen_mohammed{Noreen Mohammed} wadie_alyamani{Wadie Al-Yamani} yasser_alhouri{Yasser Al-Houri} other{{key}}}'**
+  String getValue(String key);
 
   /// No description provided for @github.
   ///
@@ -706,11 +1255,29 @@ abstract class S {
   /// **'Github source code'**
   String get github;
 
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening 🌙'**
+  String get goodEvening;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning ☀️'**
+  String get goodMorning;
+
   /// No description provided for @goTo.
   ///
   /// In en, this message translates to:
   /// **'Go to'**
   String get goTo;
+
+  /// No description provided for @greenBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Green Bookmark'**
+  String get greenBookmark;
 
   /// No description provided for @haveBeenRead.
   ///
@@ -730,29 +1297,11 @@ abstract class S {
   /// **'You haven\'t read anything yet'**
   String get haveNotReadAnythingYet;
 
-  /// No description provided for @smartsite.
+  /// No description provided for @hizb.
   ///
   /// In en, this message translates to:
-  /// **'Smart Team'**
-  String get smartsite;
-
-  /// No description provided for @elmoslemPro.
-  ///
-  /// In en, this message translates to:
-  /// **'Elmoslem Pro'**
-  String get elmoslemPro;
-
-  /// No description provided for @elmoslemProApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Elmoslem Pro App'**
-  String get elmoslemProApp;
-
-  /// No description provided for @elmoslemProAppVersion.
-  ///
-  /// In en, this message translates to:
-  /// **'Elmoslem Pro App Version'**
-  String get elmoslemProAppVersion;
+  /// **'Hizb'**
+  String get hizb;
 
   /// No description provided for @hokmAthar.
   ///
@@ -784,18 +1333,6 @@ abstract class S {
   /// **'Authentic'**
   String get hokmSahih;
 
-  /// No description provided for @imageQuality.
-  ///
-  /// In en, this message translates to:
-  /// **'Image quality'**
-  String get imageQuality;
-
-  /// No description provided for @imageWidth.
-  ///
-  /// In en, this message translates to:
-  /// **'Image width'**
-  String get imageWidth;
-
   /// No description provided for @ignoreNotificationPermission.
   ///
   /// In en, this message translates to:
@@ -808,11 +1345,71 @@ abstract class S {
   /// **'Don\'t ask for notification permissions on app launch'**
   String get ignoreNotificationPermissionDesc;
 
+  /// No description provided for @imageQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Image quality'**
+  String get imageQuality;
+
+  /// No description provided for @imageSavedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved successfully'**
+  String get imageSavedSuccessfully;
+
+  /// No description provided for @imageWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Image width'**
+  String get imageWidth;
+
+  /// No description provided for @imsak.
+  ///
+  /// In en, this message translates to:
+  /// **'Imsak'**
+  String get imsak;
+
   /// No description provided for @index.
   ///
   /// In en, this message translates to:
   /// **'Index'**
   String get index;
+
+  /// No description provided for @iqamahCountdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iqamah {prayerName}'**
+  String iqamahCountdownTitle(Object prayerName);
+
+  /// No description provided for @isha.
+  ///
+  /// In en, this message translates to:
+  /// **'Isha'**
+  String get isha;
+
+  /// No description provided for @juz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz'**
+  String get juz;
+
+  /// No description provided for @juzz.
+  ///
+  /// In en, this message translates to:
+  /// **'Juzz'**
+  String get juzz;
+
+  /// No description provided for @lastListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last listened'**
+  String get lastListen;
+
+  /// No description provided for @lastThird.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Third'**
+  String get lastThird;
 
   /// No description provided for @later.
   ///
@@ -826,11 +1423,59 @@ abstract class S {
   /// **'I like about this app:'**
   String get likeAboutApp;
 
+  /// No description provided for @listenToSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Full surah recitation'**
+  String get listenToSurahs;
+
+  /// No description provided for @loadingQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the Mushaf…'**
+  String get loadingQuran;
+
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Location not found'**
+  String get locationNotFound;
+
+  /// No description provided for @locationPermissionExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'We need access to your location to accurately determine prayer times for your current city. This is optional, you can always enter your location manually via search.'**
+  String get locationPermissionExplanation;
+
+  /// No description provided for @locationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Required'**
+  String get locationRequired;
+
+  /// No description provided for @maghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'Maghrib'**
+  String get maghrib;
+
   /// No description provided for @message.
   ///
   /// In en, this message translates to:
   /// **'Message'**
   String get message;
+
+  /// No description provided for @midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get midnight;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get minutes;
 
   /// No description provided for @misspelled.
   ///
@@ -850,11 +1495,29 @@ abstract class S {
   /// **'New'**
   String get newText;
 
+  /// No description provided for @newUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'New update available'**
+  String get newUpdateAvailable;
+
+  /// No description provided for @newVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'New Version: {version}'**
+  String newVersion(Object version);
+
   /// No description provided for @next.
   ///
   /// In en, this message translates to:
   /// **'Next'**
   String get next;
+
+  /// No description provided for @nextPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Prayer'**
+  String get nextPrayer;
 
   /// No description provided for @no.
   ///
@@ -874,6 +1537,18 @@ abstract class S {
   /// **'No alarm has been set for any zikr If you want to set an alarm, click on the alarm sign next to the zikr title'**
   String get noAlarmSetForAnyZikr;
 
+  /// No description provided for @noBookmarksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet'**
+  String get noBookmarksYet;
+
+  /// No description provided for @noInternetConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get noInternetConnection;
+
   /// No description provided for @noMoreResults.
   ///
   /// In en, this message translates to:
@@ -885,6 +1560,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'None'**
   String get none;
+
+  /// No description provided for @noreen_mohammed.
+  ///
+  /// In en, this message translates to:
+  /// **'Noreen Mohammed'**
+  String get noreen_mohammed;
 
   /// No description provided for @noRemindersFound.
   ///
@@ -940,6 +1621,24 @@ abstract class S {
   /// **'Official Website'**
   String get officialWebsite;
 
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @onboardingUpdateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixing Adhan issues and text rendering.\nAdded French, Turkish, and English to display and Azkar.'**
+  String get onboardingUpdateDesc;
+
+  /// No description provided for @onboardingUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App Update'**
+  String get onboardingUpdateTitle;
+
   /// No description provided for @ourProducts.
   ///
   /// In en, this message translates to:
@@ -951,6 +1650,24 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Page Mode'**
   String get pageMode;
+
+  /// No description provided for @permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get permissionDenied;
+
+  /// No description provided for @permissionGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Granted'**
+  String get permissionGranted;
+
+  /// No description provided for @permissionsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions Required'**
+  String get permissionsRequired;
 
   /// No description provided for @phoneVibrationAtEveryPraise.
   ///
@@ -970,6 +1687,66 @@ abstract class S {
   /// **'Phone vibration when all zikr end'**
   String get phoneVibrationWhenAllZikrEnd;
 
+  /// No description provided for @playAdhanSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Adhan Sound'**
+  String get playAdhanSound;
+
+  /// No description provided for @playAdhanSoundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play full adhan sound when prayer time begins'**
+  String get playAdhanSoundDesc;
+
+  /// No description provided for @playAyahWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Play ayah words'**
+  String get playAyahWords;
+
+  /// No description provided for @playingAdhanFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing adhan for'**
+  String get playingAdhanFor;
+
+  /// No description provided for @playWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Play word'**
+  String get playWord;
+
+  /// No description provided for @prayerAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Adjustments'**
+  String get prayerAdjustments;
+
+  /// No description provided for @prayerNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Notifications'**
+  String get prayerNotifications;
+
+  /// No description provided for @prayerTimeReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s time for {prayerName}'**
+  String prayerTimeReminder(Object prayerName);
+
+  /// No description provided for @prayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Times'**
+  String get prayerTimes;
+
+  /// No description provided for @prayForUsAndParents.
+  ///
+  /// In en, this message translates to:
+  /// **'Pray for us and our parents.'**
+  String get prayForUsAndParents;
+
   /// No description provided for @preciseTiming.
   ///
   /// In en, this message translates to:
@@ -981,30 +1758,6 @@ abstract class S {
   /// In en, this message translates to:
   /// **'To ensure reminders arrive exactly on time (Android 13+).'**
   String get preciseTimingDesc;
-
-  /// No description provided for @permissionGranted.
-  ///
-  /// In en, this message translates to:
-  /// **'Granted'**
-  String get permissionGranted;
-
-  /// No description provided for @permissionDenied.
-  ///
-  /// In en, this message translates to:
-  /// **'Denied'**
-  String get permissionDenied;
-
-  /// No description provided for @permissionsRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Permissions Required'**
-  String get permissionsRequired;
-
-  /// No description provided for @prayForUsAndParents.
-  ///
-  /// In en, this message translates to:
-  /// **'Pray for us and our parents.'**
-  String get prayForUsAndParents;
 
   /// No description provided for @prefPraiseWithVolumeKeys.
   ///
@@ -1036,11 +1789,83 @@ abstract class S {
   /// **'The Prophet (may Allah’s peace and blessings be upon him) said: \"Whoever tells lies about me intentionally should take his seat in Hellfire.\"'**
   String get prophetSaidLiesIntentional;
 
+  /// No description provided for @quranAllowLandscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate screen in the Mushaf'**
+  String get quranAllowLandscape;
+
+  /// No description provided for @quranAllowLandscapeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow landscape only while reading the Quran'**
+  String get quranAllowLandscapeDesc;
+
+  /// No description provided for @quranDownloadsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir, translations, word data, tajweed and the Tasmee model'**
+  String get quranDownloadsDesc;
+
+  /// No description provided for @quranDownloadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf Downloads'**
+  String get quranDownloadsTitle;
+
+  /// No description provided for @quranInitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not initialise the Mushaf data'**
+  String get quranInitError;
+
   /// No description provided for @quranPagesFromAndroidQuran.
   ///
   /// In en, this message translates to:
   /// **'Quran pages are from android quran'**
   String get quranPagesFromAndroidQuran;
+
+  /// No description provided for @quranSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching results'**
+  String get quranSearchEmpty;
+
+  /// No description provided for @quranSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by page, ayah text or surah name…'**
+  String get quranSearchHint;
+
+  /// No description provided for @quranSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in the Quran'**
+  String get quranSearchTitle;
+
+  /// No description provided for @quranSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran Settings'**
+  String get quranSettingsTitle;
+
+  /// No description provided for @quranSourcesAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf text sources: KFGQPC and the Quranic Universal Library (QUL). Tasmee model: Quran-Lab (NPL-1.2 licence).'**
+  String get quranSourcesAttribution;
+
+  /// No description provided for @quranTasmee.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Recitation Checking (Tasmee)'**
+  String get quranTasmee;
+
+  /// No description provided for @quranTasmeeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the Tasmee button in the Quran top bar'**
+  String get quranTasmeeDesc;
 
   /// No description provided for @rateTheApp.
   ///
@@ -1053,6 +1878,24 @@ abstract class S {
   /// In en, this message translates to:
   /// **'You have read all content'**
   String get readAllContent;
+
+  /// No description provided for @readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Readers'**
+  String get readers;
+
+  /// No description provided for @redBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Bookmark'**
+  String get redBookmark;
+
+  /// No description provided for @redownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-download'**
+  String get redownload;
 
   /// No description provided for @reminderRemoved.
   ///
@@ -1071,6 +1914,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Reminders Control'**
   String get remindersManager;
+
+  /// No description provided for @repeatAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat Adhan'**
+  String get repeatAdhan;
+
+  /// No description provided for @repeatAdhanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the Adhan sound until manually stopped'**
+  String get repeatAdhanDesc;
 
   /// No description provided for @report.
   ///
@@ -1108,11 +1963,53 @@ abstract class S {
   /// **'Reset Zikr'**
   String get resetZikr;
 
+  /// No description provided for @restartShowcaseTour.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart Showcase Tour'**
+  String get restartShowcaseTour;
+
+  /// No description provided for @restoreData.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Data'**
+  String get restoreData;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Failed'**
+  String get restoreFailed;
+
+  /// No description provided for @restoreSuccessRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Success. Please restart app.'**
+  String get restoreSuccessRestart;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
   /// No description provided for @reviewIndexOfBook.
   ///
   /// In en, this message translates to:
   /// **'Please review the index of the book'**
   String get reviewIndexOfBook;
+
+  /// No description provided for @sajda.
+  ///
+  /// In en, this message translates to:
+  /// **'Sajda'**
+  String get sajda;
+
+  /// No description provided for @saveToGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Gallery'**
+  String get saveToGallery;
 
   /// No description provided for @search.
   ///
@@ -1120,11 +2017,29 @@ abstract class S {
   /// **'Search'**
   String get search;
 
+  /// No description provided for @searchCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for city name...'**
+  String get searchCityHint;
+
   /// No description provided for @searchFilters.
   ///
   /// In en, this message translates to:
   /// **'Search Filters'**
   String get searchFilters;
+
+  /// No description provided for @searchLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Location'**
+  String get searchLocation;
+
+  /// No description provided for @searchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Results'**
+  String get searchResults;
 
   /// No description provided for @select.
   ///
@@ -1144,11 +2059,35 @@ abstract class S {
   /// **'Select source of Azkar'**
   String get selectAzkarSource;
 
+  /// No description provided for @selectCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Select City'**
+  String get selectCity;
+
   /// No description provided for @selectColor.
   ///
   /// In en, this message translates to:
   /// **'Select color'**
   String get selectColor;
+
+  /// No description provided for @selectCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Country'**
+  String get selectCountry;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Location'**
+  String get selectLocation;
+
+  /// No description provided for @selectSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Select as current source'**
+  String get selectSource;
 
   /// No description provided for @sendEmail.
   ///
@@ -1180,6 +2119,24 @@ abstract class S {
   /// **'Share as image'**
   String get shareAsImage;
 
+  /// No description provided for @shareImageCount.
+  ///
+  /// In en, this message translates to:
+  /// **'🔢 Dhikr count: {count}'**
+  String shareImageCount(Object count);
+
+  /// No description provided for @shareImageFadl.
+  ///
+  /// In en, this message translates to:
+  /// **'🏆 Fadl: {value}'**
+  String shareImageFadl(Object value);
+
+  /// No description provided for @shareImageSource.
+  ///
+  /// In en, this message translates to:
+  /// **'📚 Source: {source}'**
+  String shareImageSource(Object source);
+
   /// No description provided for @shareZikr.
   ///
   /// In en, this message translates to:
@@ -1191,6 +2148,204 @@ abstract class S {
   /// In en, this message translates to:
   /// **'It should be:'**
   String get shouldBe;
+
+  /// No description provided for @showAudioBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Audio Bar'**
+  String get showAudioBar;
+
+  /// No description provided for @showAudioBarDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show/hide audio control bar in Zikr viewer page'**
+  String get showAudioBarDesc;
+
+  /// No description provided for @showcaseTourAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar (Remembrances)'**
+  String get showcaseTourAzkar;
+
+  /// No description provided for @showcaseTourAzkarDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse all daily remembrances from Hisn Al-Muslim with reading, audio, and tasbeeh capabilities'**
+  String get showcaseTourAzkarDesc;
+
+  /// No description provided for @showcaseTourDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get showcaseTourDone;
+
+  /// No description provided for @showcaseTourDrawerFakeHadithDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn about weak and fabricated hadiths circulating among people. This section helps you distinguish authentic hadiths from weak ones to protect your faith'**
+  String get showcaseTourDrawerFakeHadithDesc;
+
+  /// No description provided for @showcaseTourDrawerFakeHadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak & Fabricated Hadiths'**
+  String get showcaseTourDrawerFakeHadithTitle;
+
+  /// No description provided for @showcaseTourDrawerMoreDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the developer, discover other apps, and learn more about Elmoslem Pro and the development team'**
+  String get showcaseTourDrawerMoreDesc;
+
+  /// No description provided for @showcaseTourDrawerMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get showcaseTourDrawerMoreTitle;
+
+  /// No description provided for @showcaseTourDrawerQuranDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the complete Holy Quran in Uthmani script with audio from famous reciters, tafsir, and translation'**
+  String get showcaseTourDrawerQuranDesc;
+
+  /// No description provided for @showcaseTourDrawerQuranTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Quran'**
+  String get showcaseTourDrawerQuranTitle;
+
+  /// No description provided for @showcaseTourDrawerSettingsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Full app settings: customize azkar (sources, rulings), adjust fonts, themes and colors, manage alarms and reminders, backup and restore data, and multi-language support'**
+  String get showcaseTourDrawerSettingsDesc;
+
+  /// No description provided for @showcaseTourDrawerSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get showcaseTourDrawerSettingsTitle;
+
+  /// No description provided for @showcaseTourDrawerTallyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the digital tasbeeh from the side menu to glorify Allah easily with daily and weekly dhikr tracking'**
+  String get showcaseTourDrawerTallyDesc;
+
+  /// No description provided for @showcaseTourDrawerTallyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbeeh Counter'**
+  String get showcaseTourDrawerTallyTitle;
+
+  /// No description provided for @showcaseTourFavoritesTitles.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites - Azkar Titles'**
+  String get showcaseTourFavoritesTitles;
+
+  /// No description provided for @showcaseTourFavoritesTitlesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your favorite azkar titles for quick access. You can add any zikr to favorites using the star icon next to each title in the azkar list'**
+  String get showcaseTourFavoritesTitlesDesc;
+
+  /// No description provided for @showcaseTourFavoritesZikr.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites - Zikr Content'**
+  String get showcaseTourFavoritesZikr;
+
+  /// No description provided for @showcaseTourFavoritesZikrDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Review individual zikr content you\'ve bookmarked. This tab contains the content you saved while reading azkar, allowing you to return to it directly'**
+  String get showcaseTourFavoritesZikrDesc;
+
+  /// No description provided for @showcaseTourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get showcaseTourNext;
+
+  /// No description provided for @showcaseTourPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Times & Adhan'**
+  String get showcaseTourPrayer;
+
+  /// No description provided for @showcaseTourPrayerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'View accurate prayer times with the ability to hear the Adhan from famous muadhins and adjust prayer times'**
+  String get showcaseTourPrayerDesc;
+
+  /// No description provided for @showcaseTourQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Holy Quran'**
+  String get showcaseTourQuran;
+
+  /// No description provided for @showcaseTourQuranDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Holy Quran in Uthmani script with tafsir, listening to famous reciters, and search for verses'**
+  String get showcaseTourQuranDesc;
+
+  /// No description provided for @showcaseTourSearchDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Search across all app content: azkar titles and content, the Holy Quran and verses, and hadiths. Find what you need quickly with keyword search'**
+  String get showcaseTourSearchDesc;
+
+  /// No description provided for @showcaseTourSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get showcaseTourSearchTitle;
+
+  /// No description provided for @showcaseTourSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get showcaseTourSettings;
+
+  /// No description provided for @showcaseTourSettingsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'From here you can access settings to customize the app: themes, fonts, notifications and more'**
+  String get showcaseTourSettingsDesc;
+
+  /// No description provided for @showcaseTourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip Tour'**
+  String get showcaseTourSkip;
+
+  /// No description provided for @showcaseTourTallyFabDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Glorify Allah at the touch of a button! The digital tasbeeh lets you track Subhan Allah, Alhamdulillah, Allahu Akbar, and La ilaha illallah. Create multiple counters, set cycle counts, and share your daily dhikr achievements'**
+  String get showcaseTourTallyFabDesc;
+
+  /// No description provided for @showcaseTourTallyFabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbeeh Counter'**
+  String get showcaseTourTallyFabTitle;
+
+  /// No description provided for @showcaseTourWelcomeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let us take you on a quick tour of the main features of the app'**
+  String get showcaseTourWelcomeDesc;
+
+  /// No description provided for @showcaseTourWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Elmoslem Pro'**
+  String get showcaseTourWelcomeTitle;
 
   /// No description provided for @showDiacritics.
   ///
@@ -1234,11 +2389,23 @@ abstract class S {
   /// **'Shuffle Mode Deactivated'**
   String get shuffleModeDeactivated;
 
+  /// No description provided for @siddiq_hamdoun.
+  ///
+  /// In en, this message translates to:
+  /// **'Siddiq Hamdoun'**
+  String get siddiq_hamdoun;
+
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
   /// **'Skip'**
   String get skip;
+
+  /// No description provided for @smartsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Team'**
+  String get smartsite;
 
   /// No description provided for @soundEffectAtEveryPraise.
   ///
@@ -1366,6 +2533,18 @@ abstract class S {
   /// **'Start'**
   String get start;
 
+  /// No description provided for @startingFullAdhanTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting adhan test for all prayers...'**
+  String get startingFullAdhanTest;
+
+  /// No description provided for @stopAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Adhan'**
+  String get stopAdhan;
+
   /// No description provided for @subject.
   ///
   /// In en, this message translates to:
@@ -1377,6 +2556,36 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Subtitle color'**
   String get subtitleColor;
+
+  /// No description provided for @sunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get sunrise;
+
+  /// No description provided for @sunriseEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise End'**
+  String get sunriseEnd;
+
+  /// No description provided for @sunriseEndCountdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise End'**
+  String get sunriseEndCountdownTitle;
+
+  /// No description provided for @sunriseEndNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise time has ended now'**
+  String get sunriseEndNotificationBody;
+
+  /// No description provided for @sunriseNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s sunrise time now'**
+  String get sunriseNotificationBody;
 
   /// No description provided for @suraAlKahf.
   ///
@@ -1402,6 +2611,72 @@ abstract class S {
   /// **'Surah As-Sajdah'**
   String get suraAsSajdah;
 
+  /// No description provided for @surahNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah Names'**
+  String get surahNames;
+
+  /// No description provided for @surahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get surahs;
+
+  /// No description provided for @tafsir.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get tafsir;
+
+  /// No description provided for @tafsirChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change tafsir'**
+  String get tafsirChangeTitle;
+
+  /// No description provided for @tafsirIsEmptyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'No tafsir available for this ayah'**
+  String get tafsirIsEmptyNote;
+
+  /// No description provided for @tajweedAyahData.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah tajweed rulings'**
+  String get tajweedAyahData;
+
+  /// No description provided for @tajweedDownloadText.
+  ///
+  /// In en, this message translates to:
+  /// **'Download tajweed rulings'**
+  String get tajweedDownloadText;
+
+  /// No description provided for @tajweedLoadErrorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tajweed data'**
+  String get tajweedLoadErrorText;
+
+  /// No description provided for @tajweedNoDataText.
+  ///
+  /// In en, this message translates to:
+  /// **'No tajweed data for this ayah'**
+  String get tajweedNoDataText;
+
+  /// No description provided for @tajweedRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed rules'**
+  String get tajweedRules;
+
+  /// No description provided for @tajweedUnavailableText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed data is currently unavailable'**
+  String get tajweedUnavailableText;
+
   /// No description provided for @tally.
   ///
   /// In en, this message translates to:
@@ -1419,6 +2694,192 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Tally Editor'**
   String get tallyEditor;
+
+  /// No description provided for @tasmeeActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Recited'**
+  String get tasmeeActual;
+
+  /// No description provided for @tasmeeCheckServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get tasmeeCheckServer;
+
+  /// No description provided for @tasmeeDisclaimerShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic checking can be wrong and does not replace a qualified teacher; accuracy is lower for children under 12.'**
+  String get tasmeeDisclaimerShort;
+
+  /// No description provided for @tasmeeEngineLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local model (offline)'**
+  String get tasmeeEngineLocal;
+
+  /// No description provided for @tasmeeEngineServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Muaalem server (checked after stopping)'**
+  String get tasmeeEngineServer;
+
+  /// No description provided for @tasmeeExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Tasmee mode'**
+  String get tasmeeExit;
+
+  /// No description provided for @tasmeeExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get tasmeeExpected;
+
+  /// No description provided for @tasmeeHideWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide words'**
+  String get tasmeeHideWords;
+
+  /// No description provided for @tasmeeModelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Tasmee model'**
+  String get tasmeeModelDownload;
+
+  /// No description provided for @tasmeeModelDownloadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A 73 MB model downloaded once; Tasmee then works offline.'**
+  String get tasmeeModelDownloadNote;
+
+  /// No description provided for @tasmeeModelDownloadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Tasmee model'**
+  String get tasmeeModelDownloadTitle;
+
+  /// No description provided for @tasmeeModelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasmee model is ready and works offline'**
+  String get tasmeeModelReady;
+
+  /// No description provided for @tasmeeModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasmee model (73 MB)'**
+  String get tasmeeModelTitle;
+
+  /// No description provided for @tasmeeNoErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! No errors'**
+  String get tasmeeNoErrors;
+
+  /// No description provided for @tasmeeNormalErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation'**
+  String get tasmeeNormalErrors;
+
+  /// No description provided for @tasmeeProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing your recitation…'**
+  String get tasmeeProcessing;
+
+  /// No description provided for @tasmeeRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciting…'**
+  String get tasmeeRecording;
+
+  /// No description provided for @tasmeeResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasmee result'**
+  String get tasmeeResultsTitle;
+
+  /// No description provided for @tasmeeResultsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Tasmee result'**
+  String get tasmeeResultsToggle;
+
+  /// No description provided for @tasmeeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry recitation'**
+  String get tasmeeRetry;
+
+  /// No description provided for @tasmeeServerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Server URL'**
+  String get tasmeeServerUrl;
+
+  /// No description provided for @tasmeeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasmee settings'**
+  String get tasmeeSettings;
+
+  /// No description provided for @tasmeeShowWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Show words'**
+  String get tasmeeShowWords;
+
+  /// No description provided for @tasmeeStartRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Start recitation'**
+  String get tasmeeStartRecording;
+
+  /// No description provided for @tasmeeStopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop & show result'**
+  String get tasmeeStopRecording;
+
+  /// No description provided for @tasmeeTajweedErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed'**
+  String get tasmeeTajweedErrors;
+
+  /// No description provided for @tasmeeTashkeelErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Tashkeel'**
+  String get tasmeeTashkeelErrors;
+
+  /// No description provided for @tasmeeTotalErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Total errors'**
+  String get tasmeeTotalErrors;
+
+  /// No description provided for @testCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Completed'**
+  String get testCompleted;
+
+  /// No description provided for @testCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Countdown Notification'**
+  String get testCountdown;
+
+  /// No description provided for @testFullAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Adhan Notification'**
+  String get testFullAdhan;
 
   /// No description provided for @text.
   ///
@@ -1456,29 +2917,11 @@ abstract class S {
   /// **'Theme Control'**
   String get themeManager;
 
-  /// No description provided for @themePresets.
-  ///
-  /// In en, this message translates to:
-  /// **'Color Presets'**
-  String get themePresets;
-
-  /// No description provided for @themeMigrationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New Theme Available!'**
-  String get themeMigrationTitle;
-
   /// No description provided for @themeMigrationDesc.
   ///
   /// In en, this message translates to:
   /// **'We\'ve added a new Rawh theme with a distinctive Islamic color palette. Would you like to try it?'**
   String get themeMigrationDesc;
-
-  /// No description provided for @themeMigrationTry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try New Theme'**
-  String get themeMigrationTry;
 
   /// No description provided for @themeMigrationKeep.
   ///
@@ -1486,29 +2929,17 @@ abstract class S {
   /// **'Keep Current'**
   String get themeMigrationKeep;
 
-  /// No description provided for @themeSelectionTitle.
+  /// No description provided for @themeMigrationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose Your Theme'**
-  String get themeSelectionTitle;
+  /// **'New Theme Available!'**
+  String get themeMigrationTitle;
 
-  /// No description provided for @themeSelectionSubtitle.
+  /// No description provided for @themeMigrationTry.
   ///
   /// In en, this message translates to:
-  /// **'Tap any theme to preview it instantly'**
-  String get themeSelectionSubtitle;
-
-  /// No description provided for @themeSelectionConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm Selection'**
-  String get themeSelectionConfirm;
-
-  /// No description provided for @themeSelectionTapToPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to switch'**
-  String get themeSelectionTapToPreview;
+  /// **'Try New Theme'**
+  String get themeMigrationTry;
 
   /// No description provided for @themeOverrideBackground.
   ///
@@ -1516,11 +2947,41 @@ abstract class S {
   /// **'Override Background'**
   String get themeOverrideBackground;
 
+  /// No description provided for @themePresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Presets'**
+  String get themePresets;
+
   /// No description provided for @themeSelectColor.
   ///
   /// In en, this message translates to:
   /// **'Select Color'**
   String get themeSelectColor;
+
+  /// No description provided for @themeSelectionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Selection'**
+  String get themeSelectionConfirm;
+
+  /// No description provided for @themeSelectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any theme to preview it instantly'**
+  String get themeSelectionSubtitle;
+
+  /// No description provided for @themeSelectionTapToPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to switch'**
+  String get themeSelectionTapToPreview;
+
+  /// No description provided for @themeSelectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Theme'**
+  String get themeSelectionTitle;
 
   /// No description provided for @themeUseMaterial3.
   ///
@@ -1552,11 +3013,11 @@ abstract class S {
   /// **'Title color'**
   String get titleColor;
 
-  /// No description provided for @trueBlackTheme.
+  /// No description provided for @translate.
   ///
   /// In en, this message translates to:
-  /// **'True black Theme'**
-  String get trueBlackTheme;
+  /// **'Translate'**
+  String get translate;
 
   /// No description provided for @translationLanguage.
   ///
@@ -1564,11 +3025,35 @@ abstract class S {
   /// **'Translation Language'**
   String get translationLanguage;
 
+  /// No description provided for @trueBlackTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'True black Theme'**
+  String get trueBlackTheme;
+
+  /// No description provided for @tryDifferentQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term'**
+  String get tryDifferentQuery;
+
   /// No description provided for @typical.
   ///
   /// In en, this message translates to:
   /// **'Typical'**
   String get typical;
+
+  /// No description provided for @unknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Location'**
+  String get unknownLocation;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNow;
 
   /// No description provided for @updatesHistory.
   ///
@@ -1594,6 +3079,84 @@ abstract class S {
   /// **'Version'**
   String get version;
 
+  /// No description provided for @vibrationDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration duration (ms)'**
+  String get vibrationDuration;
+
+  /// No description provided for @wadie_alyamani.
+  ///
+  /// In en, this message translates to:
+  /// **'Wadie Al-Yamani'**
+  String get wadie_alyamani;
+
+  /// No description provided for @wordInfoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Word info data'**
+  String get wordInfoData;
+
+  /// No description provided for @wordInfoEerab.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar (I\'rab)'**
+  String get wordInfoEerab;
+
+  /// No description provided for @wordInfoLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this word\'s data.'**
+  String get wordInfoLoadError;
+
+  /// No description provided for @wordInfoMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Word meanings'**
+  String get wordInfoMeaning;
+
+  /// No description provided for @wordInfoNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this word.'**
+  String get wordInfoNoData;
+
+  /// No description provided for @wordInfoRecitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten recitations'**
+  String get wordInfoRecitations;
+
+  /// No description provided for @wordInfoTasreef.
+  ///
+  /// In en, this message translates to:
+  /// **'Morphology'**
+  String get wordInfoTasreef;
+
+  /// No description provided for @wordInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this word'**
+  String get wordInfoTitle;
+
+  /// Word info unavailable template
+  ///
+  /// In en, this message translates to:
+  /// **'Data for {kind} is not downloaded on this device.'**
+  String wordInfoUnavailable(String kind);
+
+  /// No description provided for @yasser_alhouri.
+  ///
+  /// In en, this message translates to:
+  /// **'Yasser Al-Houri'**
+  String get yasser_alhouri;
+
+  /// No description provided for @yellowBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow Bookmark'**
+  String get yellowBookmark;
+
   /// No description provided for @yes.
   ///
   /// In en, this message translates to:
@@ -1612,1013 +3175,17 @@ abstract class S {
   /// **'Zikr Index'**
   String get zikrIndex;
 
-  /// No description provided for @zikrViewerRestoreSessionMsg.
-  ///
-  /// In en, this message translates to:
-  /// **'We found a previous session, would you like to restore it?'**
-  String get zikrViewerRestoreSessionMsg;
-
-  /// No description provided for @audioPlayerSpeed.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback Speed'**
-  String get audioPlayerSpeed;
-
-  /// No description provided for @audioPlayerVolume.
-  ///
-  /// In en, this message translates to:
-  /// **'Volume'**
-  String get audioPlayerVolume;
-
-  /// No description provided for @audioPlayerDelay.
-  ///
-  /// In en, this message translates to:
-  /// **'Delay Between Azkar'**
-  String get audioPlayerDelay;
-
-  /// No description provided for @audioPlayerDelayNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No Delay'**
-  String get audioPlayerDelayNone;
-
-  /// No description provided for @audioPlayerDelayByPrevious.
-  ///
-  /// In en, this message translates to:
-  /// **'Same as Previous Zikr'**
-  String get audioPlayerDelayByPrevious;
-
-  /// No description provided for @audioPlayerDelayFixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Fixed Time'**
-  String get audioPlayerDelayFixed;
-
-  /// No description provided for @audioPlayerDelaySeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'Seconds'**
-  String get audioPlayerDelaySeconds;
-
-  /// No description provided for @audioPlayerSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio Settings'**
-  String get audioPlayerSettings;
-
-  /// No description provided for @vibrationDuration.
-  ///
-  /// In en, this message translates to:
-  /// **'Vibration duration (ms)'**
-  String get vibrationDuration;
-
-  /// No description provided for @saveToGallery.
-  ///
-  /// In en, this message translates to:
-  /// **'Save to Gallery'**
-  String get saveToGallery;
-
-  /// No description provided for @imageSavedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Image saved successfully'**
-  String get imageSavedSuccessfully;
-
-  /// No description provided for @backupAndRestore.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup & Restore'**
-  String get backupAndRestore;
-
-  /// No description provided for @backupData.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup Data'**
-  String get backupData;
-
-  /// No description provided for @restoreData.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore Data'**
-  String get restoreData;
-
-  /// No description provided for @backupSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup Success'**
-  String get backupSuccess;
-
-  /// No description provided for @restoreSuccessRestart.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore Success. Please restart app.'**
-  String get restoreSuccessRestart;
-
-  /// No description provided for @backupFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Backup Failed'**
-  String get backupFailed;
-
-  /// No description provided for @restoreFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore Failed'**
-  String get restoreFailed;
-
-  /// No description provided for @showAudioBar.
-  ///
-  /// In en, this message translates to:
-  /// **'Show Audio Bar'**
-  String get showAudioBar;
-
-  /// No description provided for @showAudioBarDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Show/hide audio control bar in Zikr viewer page'**
-  String get showAudioBarDesc;
-
   /// No description provided for @zikrRestoreSession.
   ///
   /// In en, this message translates to:
   /// **'Zikr session restoration'**
   String get zikrRestoreSession;
 
-  /// No description provided for @prayerTimes.
+  /// No description provided for @zikrViewerRestoreSessionMsg.
   ///
   /// In en, this message translates to:
-  /// **'Prayer Times'**
-  String get prayerTimes;
-
-  /// No description provided for @fajr.
-  ///
-  /// In en, this message translates to:
-  /// **'Fajr'**
-  String get fajr;
-
-  /// No description provided for @sunrise.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise'**
-  String get sunrise;
-
-  /// No description provided for @dhuhr.
-  ///
-  /// In en, this message translates to:
-  /// **'Dhuhr'**
-  String get dhuhr;
-
-  /// No description provided for @asr.
-  ///
-  /// In en, this message translates to:
-  /// **'Asr'**
-  String get asr;
-
-  /// No description provided for @maghrib.
-  ///
-  /// In en, this message translates to:
-  /// **'Maghrib'**
-  String get maghrib;
-
-  /// No description provided for @isha.
-  ///
-  /// In en, this message translates to:
-  /// **'Isha'**
-  String get isha;
-
-  /// No description provided for @nextPrayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Next Prayer'**
-  String get nextPrayer;
-
-  /// No description provided for @prayerAdjustments.
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Adjustments'**
-  String get prayerAdjustments;
-
-  /// No description provided for @adjustmentMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'Adjustment Minutes'**
-  String get adjustmentMinutes;
-
-  /// No description provided for @selectCountry.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Country'**
-  String get selectCountry;
-
-  /// No description provided for @selectCity.
-  ///
-  /// In en, this message translates to:
-  /// **'Select City'**
-  String get selectCity;
-
-  /// No description provided for @calculationMethod.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculation Method'**
-  String get calculationMethod;
-
-  /// No description provided for @locationRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Location Required'**
-  String get locationRequired;
-
-  /// No description provided for @detectLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Detect Location Automatically'**
-  String get detectLocation;
-
-  /// No description provided for @minutes.
-  ///
-  /// In en, this message translates to:
-  /// **'Minutes'**
-  String get minutes;
-
-  /// No description provided for @imsak.
-  ///
-  /// In en, this message translates to:
-  /// **'Imsak'**
-  String get imsak;
-
-  /// No description provided for @midnight.
-  ///
-  /// In en, this message translates to:
-  /// **'Midnight'**
-  String get midnight;
-
-  /// No description provided for @lastThird.
-  ///
-  /// In en, this message translates to:
-  /// **'Last Third'**
-  String get lastThird;
-
-  /// No description provided for @unknownLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown Location'**
-  String get unknownLocation;
-
-  /// No description provided for @searchLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Search Location'**
-  String get searchLocation;
-
-  /// No description provided for @enterCityName.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter city name'**
-  String get enterCityName;
-
-  /// No description provided for @locationNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Location not found'**
-  String get locationNotFound;
-
-  /// No description provided for @prayerNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Notifications'**
-  String get prayerNotifications;
-
-  /// No description provided for @adhanAudioSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Adhan Audio Settings'**
-  String get adhanAudioSettings;
-
-  /// No description provided for @playAdhanSound.
-  ///
-  /// In en, this message translates to:
-  /// **'Play Adhan Sound'**
-  String get playAdhanSound;
-
-  /// No description provided for @playAdhanSoundDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Play full adhan sound when prayer time begins'**
-  String get playAdhanSoundDesc;
-
-  /// No description provided for @repeatAdhan.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat Adhan'**
-  String get repeatAdhan;
-
-  /// No description provided for @repeatAdhanDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat the Adhan sound until manually stopped'**
-  String get repeatAdhanDesc;
-
-  /// No description provided for @chooseMuadhin.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose Muadhin'**
-  String get chooseMuadhin;
-
-  /// No description provided for @siddiq_hamdoun.
-  ///
-  /// In en, this message translates to:
-  /// **'Siddiq Hamdoun'**
-  String get siddiq_hamdoun;
-
-  /// No description provided for @abdul_basit.
-  ///
-  /// In en, this message translates to:
-  /// **'Abdul Basit Abdul Samad'**
-  String get abdul_basit;
-
-  /// No description provided for @farooq_hadrawi.
-  ///
-  /// In en, this message translates to:
-  /// **'Farooq Hadrawi'**
-  String get farooq_hadrawi;
-
-  /// No description provided for @noreen_mohammed.
-  ///
-  /// In en, this message translates to:
-  /// **'Noreen Mohammed'**
-  String get noreen_mohammed;
-
-  /// No description provided for @wadie_alyamani.
-  ///
-  /// In en, this message translates to:
-  /// **'Wadie Al-Yamani'**
-  String get wadie_alyamani;
-
-  /// No description provided for @yasser_alhouri.
-  ///
-  /// In en, this message translates to:
-  /// **'Yasser Al-Houri'**
-  String get yasser_alhouri;
-
-  /// No description provided for @stopAdhan.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop Adhan'**
-  String get stopAdhan;
-
-  /// No description provided for @prayerTimeReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'It\'s time for {prayerName}'**
-  String prayerTimeReminder(Object prayerName);
-
-  /// No description provided for @sunriseNotificationBody.
-  ///
-  /// In en, this message translates to:
-  /// **'It\'s sunrise time now'**
-  String get sunriseNotificationBody;
-
-  /// No description provided for @sunriseEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise End'**
-  String get sunriseEnd;
-
-  /// No description provided for @sunriseEndNotificationBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise time has ended now'**
-  String get sunriseEndNotificationBody;
-
-  /// No description provided for @getValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{key, select, fajr{Fajr} sunrise{Sunrise} sunrise_end{Sunrise End} dhuhr{Dhuhr} asr{Asr} maghrib{Maghrib} isha{Isha} siddiq_hamdoun{Siddiq Hamdoun} abdul_basit{Abdul Basit} farooq_hadrawi{Farooq Hadrawi} noreen_mohammed{Noreen Mohammed} wadie_alyamani{Wadie Al-Yamani} yasser_alhouri{Yasser Al-Houri} other{{key}}}'**
-  String getValue(String key);
-
-  /// No description provided for @locationPermissionExplanation.
-  ///
-  /// In en, this message translates to:
-  /// **'We need access to your location to accurately determine prayer times for your current city. This is optional, you can always enter your location manually via search.'**
-  String get locationPermissionExplanation;
-
-  /// No description provided for @testFullAdhan.
-  ///
-  /// In en, this message translates to:
-  /// **'Test Adhan Notification'**
-  String get testFullAdhan;
-
-  /// No description provided for @testCountdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Test Countdown Notification'**
-  String get testCountdown;
-
-  /// No description provided for @startingFullAdhanTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Starting adhan test for all prayers...'**
-  String get startingFullAdhanTest;
-
-  /// No description provided for @playingAdhanFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Playing adhan for'**
-  String get playingAdhanFor;
-
-  /// No description provided for @testCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Test Completed'**
-  String get testCompleted;
-
-  /// No description provided for @fullAdhanTestSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'All adhan sounds have been tested successfully and system validity confirmed.'**
-  String get fullAdhanTestSuccess;
-
-  /// No description provided for @ok.
-  ///
-  /// In en, this message translates to:
-  /// **'OK'**
-  String get ok;
-
-  /// No description provided for @surahs.
-  ///
-  /// In en, this message translates to:
-  /// **'Surahs'**
-  String get surahs;
-
-  /// No description provided for @juzz.
-  ///
-  /// In en, this message translates to:
-  /// **'Juzz'**
-  String get juzz;
-
-  /// No description provided for @readers.
-  ///
-  /// In en, this message translates to:
-  /// **'Readers'**
-  String get readers;
-
-  /// No description provided for @greenBookmark.
-  ///
-  /// In en, this message translates to:
-  /// **'Green Bookmark'**
-  String get greenBookmark;
-
-  /// No description provided for @yellowBookmark.
-  ///
-  /// In en, this message translates to:
-  /// **'Yellow Bookmark'**
-  String get yellowBookmark;
-
-  /// No description provided for @redBookmark.
-  ///
-  /// In en, this message translates to:
-  /// **'Red Bookmark'**
-  String get redBookmark;
-
-  /// No description provided for @tafsir.
-  ///
-  /// In en, this message translates to:
-  /// **'Tafsir'**
-  String get tafsir;
-
-  /// No description provided for @translate.
-  ///
-  /// In en, this message translates to:
-  /// **'Translate'**
-  String get translate;
-
-  /// No description provided for @footnotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Footnotes'**
-  String get footnotes;
-
-  /// No description provided for @hizb.
-  ///
-  /// In en, this message translates to:
-  /// **'Hizb'**
-  String get hizb;
-
-  /// No description provided for @juz.
-  ///
-  /// In en, this message translates to:
-  /// **'Juz'**
-  String get juz;
-
-  /// No description provided for @sajda.
-  ///
-  /// In en, this message translates to:
-  /// **'Sajda'**
-  String get sajda;
-
-  /// No description provided for @surahNames.
-  ///
-  /// In en, this message translates to:
-  /// **'Surah Names'**
-  String get surahNames;
-
-  /// No description provided for @aboutSurah.
-  ///
-  /// In en, this message translates to:
-  /// **'About Surah'**
-  String get aboutSurah;
-
-  /// No description provided for @ayahCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Ayah copied'**
-  String get ayahCopied;
-
-  /// No description provided for @noBookmarksYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No bookmarks yet'**
-  String get noBookmarksYet;
-
-  /// No description provided for @ayaCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Ayahs count'**
-  String get ayaCount;
-
-  /// No description provided for @tafsirIsEmptyNote.
-  ///
-  /// In en, this message translates to:
-  /// **'No tafsir available for this ayah'**
-  String get tafsirIsEmptyNote;
-
-  /// No description provided for @countdownToAdhan.
-  ///
-  /// In en, this message translates to:
-  /// **'Countdown to {prayerName} Adhan'**
-  String countdownToAdhan(Object prayerName);
-
-  /// No description provided for @countdownToIqamah.
-  ///
-  /// In en, this message translates to:
-  /// **'Iqamah in - {prayerName}'**
-  String countdownToIqamah(Object prayerName);
-
-  /// No description provided for @countdownToSunriseEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise ends in'**
-  String get countdownToSunriseEnd;
-
-  /// No description provided for @countdownMinutesToAdhanBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{prayerName} adhan in {hours}h {minutes}m'**
-  String countdownMinutesToAdhanBody(Object hours, Object minutes, Object prayerName);
-
-  /// No description provided for @countdownMinutesToAdhanBodyFinal.
-  ///
-  /// In en, this message translates to:
-  /// **'{prayerName} adhan in just {minutes} minutes!'**
-  String countdownMinutesToAdhanBodyFinal(Object minutes, Object prayerName);
-
-  /// No description provided for @countdownMinutesToIqamahBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{prayerName} iqamah in {hours}h {minutes}m'**
-  String countdownMinutesToIqamahBody(Object hours, Object minutes, Object prayerName);
-
-  /// No description provided for @countdownSunriseEndBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise ends in {hours}h {minutes}m'**
-  String countdownSunriseEndBody(Object hours, Object minutes);
-
-  /// No description provided for @searchCityHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search for city name...'**
-  String get searchCityHint;
-
-  /// No description provided for @searchResults.
-  ///
-  /// In en, this message translates to:
-  /// **'Search Results'**
-  String get searchResults;
-
-  /// No description provided for @detectByIP.
-  ///
-  /// In en, this message translates to:
-  /// **'Detect by IP'**
-  String get detectByIP;
-
-  /// No description provided for @detectByGPS.
-  ///
-  /// In en, this message translates to:
-  /// **'Detect by GPS'**
-  String get detectByGPS;
-
-  /// No description provided for @selectLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Location'**
-  String get selectLocation;
-
-  /// No description provided for @currentLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Current Location'**
-  String get currentLocation;
-
-  /// No description provided for @tryDifferentQuery.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a different search term'**
-  String get tryDifferentQuery;
-
-  /// No description provided for @adhanCountdownTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Adhan {prayerName}'**
-  String adhanCountdownTitle(Object prayerName);
-
-  /// No description provided for @iqamahCountdownTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Iqamah {prayerName}'**
-  String iqamahCountdownTitle(Object prayerName);
-
-  /// No description provided for @sunriseEndCountdownTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sunrise End'**
-  String get sunriseEndCountdownTitle;
-
-  /// No description provided for @countdownRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining'**
-  String get countdownRemaining;
-
-  /// No description provided for @showcaseTourNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get showcaseTourNext;
-
-  /// No description provided for @showcaseTourSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip Tour'**
-  String get showcaseTourSkip;
-
-  /// No description provided for @showcaseTourDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get showcaseTourDone;
-
-  /// No description provided for @showcaseTourWelcomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to Elmoslem Pro'**
-  String get showcaseTourWelcomeTitle;
-
-  /// No description provided for @showcaseTourWelcomeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Let us take you on a quick tour of the main features of the app'**
-  String get showcaseTourWelcomeDesc;
-
-  /// No description provided for @showcaseTourAzkar.
-  ///
-  /// In en, this message translates to:
-  /// **'Azkar (Remembrances)'**
-  String get showcaseTourAzkar;
-
-  /// No description provided for @showcaseTourAzkarDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse all daily remembrances from Hisn Al-Muslim with reading, audio, and tasbeeh capabilities'**
-  String get showcaseTourAzkarDesc;
-
-  /// No description provided for @showcaseTourQuran.
-  ///
-  /// In en, this message translates to:
-  /// **'Holy Quran'**
-  String get showcaseTourQuran;
-
-  /// No description provided for @showcaseTourQuranDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the Holy Quran in Uthmani script with tafsir, listening to famous reciters, and search for verses'**
-  String get showcaseTourQuranDesc;
-
-  /// No description provided for @showcaseTourPrayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Prayer Times & Adhan'**
-  String get showcaseTourPrayer;
-
-  /// No description provided for @showcaseTourPrayerDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'View accurate prayer times with the ability to hear the Adhan from famous muadhins and adjust prayer times'**
-  String get showcaseTourPrayerDesc;
-
-  /// No description provided for @showcaseTourSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get showcaseTourSettings;
-
-  /// No description provided for @showcaseTourSettingsDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'From here you can access settings to customize the app: themes, fonts, notifications and more'**
-  String get showcaseTourSettingsDesc;
-
-  /// No description provided for @showcaseTourSearchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get showcaseTourSearchTitle;
-
-  /// No description provided for @showcaseTourSearchDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Search across all app content: azkar titles and content, the Holy Quran and verses, and hadiths. Find what you need quickly with keyword search'**
-  String get showcaseTourSearchDesc;
-
-  /// No description provided for @showcaseTourFavoritesTitles.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites - Azkar Titles'**
-  String get showcaseTourFavoritesTitles;
-
-  /// No description provided for @showcaseTourFavoritesTitlesDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Save your favorite azkar titles for quick access. You can add any zikr to favorites using the star icon next to each title in the azkar list'**
-  String get showcaseTourFavoritesTitlesDesc;
-
-  /// No description provided for @showcaseTourFavoritesZikr.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites - Zikr Content'**
-  String get showcaseTourFavoritesZikr;
-
-  /// No description provided for @showcaseTourFavoritesZikrDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Review individual zikr content you\'ve bookmarked. This tab contains the content you saved while reading azkar, allowing you to return to it directly'**
-  String get showcaseTourFavoritesZikrDesc;
-
-  /// No description provided for @showcaseTourTallyFabTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tasbeeh Counter'**
-  String get showcaseTourTallyFabTitle;
-
-  /// No description provided for @showcaseTourTallyFabDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Glorify Allah at the touch of a button! The digital tasbeeh lets you track Subhan Allah, Alhamdulillah, Allahu Akbar, and La ilaha illallah. Create multiple counters, set cycle counts, and share your daily dhikr achievements'**
-  String get showcaseTourTallyFabDesc;
-
-  /// No description provided for @showcaseTourDrawerTallyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tasbeeh Counter'**
-  String get showcaseTourDrawerTallyTitle;
-
-  /// No description provided for @showcaseTourDrawerTallyDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the digital tasbeeh from the side menu to glorify Allah easily with daily and weekly dhikr tracking'**
-  String get showcaseTourDrawerTallyDesc;
-
-  /// No description provided for @showcaseTourDrawerQuranTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Holy Quran'**
-  String get showcaseTourDrawerQuranTitle;
-
-  /// No description provided for @showcaseTourDrawerQuranDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the complete Holy Quran in Uthmani script with audio from famous reciters, tafsir, and translation'**
-  String get showcaseTourDrawerQuranDesc;
-
-  /// No description provided for @showcaseTourDrawerFakeHadithTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Weak & Fabricated Hadiths'**
-  String get showcaseTourDrawerFakeHadithTitle;
-
-  /// No description provided for @showcaseTourDrawerFakeHadithDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn about weak and fabricated hadiths circulating among people. This section helps you distinguish authentic hadiths from weak ones to protect your faith'**
-  String get showcaseTourDrawerFakeHadithDesc;
-
-  /// No description provided for @showcaseTourDrawerSettingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get showcaseTourDrawerSettingsTitle;
-
-  /// No description provided for @showcaseTourDrawerSettingsDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Full app settings: customize azkar (sources, rulings), adjust fonts, themes and colors, manage alarms and reminders, backup and restore data, and multi-language support'**
-  String get showcaseTourDrawerSettingsDesc;
-
-  /// No description provided for @showcaseTourDrawerMoreTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get showcaseTourDrawerMoreTitle;
-
-  /// No description provided for @showcaseTourDrawerMoreDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact the developer, discover other apps, and learn more about Elmoslem Pro and the development team'**
-  String get showcaseTourDrawerMoreDesc;
-
-  /// No description provided for @restartShowcaseTour.
-  ///
-  /// In en, this message translates to:
-  /// **'Restart Showcase Tour'**
-  String get restartShowcaseTour;
-
-  /// No description provided for @goodMorning.
-  ///
-  /// In en, this message translates to:
-  /// **'Good Morning ☀️'**
-  String get goodMorning;
-
-  /// No description provided for @goodEvening.
-  ///
-  /// In en, this message translates to:
-  /// **'Good Evening 🌙'**
-  String get goodEvening;
-
-  /// No description provided for @newUpdateAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'New update available'**
-  String get newUpdateAvailable;
-
-  /// No description provided for @newVersion.
-  ///
-  /// In en, this message translates to:
-  /// **'New Version: {version}'**
-  String newVersion(Object version);
-
-  /// No description provided for @updateNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Update Now'**
-  String get updateNow;
-
-  /// No description provided for @onboardingUpdateTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'App Update'**
-  String get onboardingUpdateTitle;
-
-  /// No description provided for @onboardingUpdateDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Fixing Adhan issues and text rendering.\nAdded French, Turkish, and English to display and Azkar.'**
-  String get onboardingUpdateDesc;
-
-  /// No description provided for @calcMethod_muslim_world_league.
-  ///
-  /// In en, this message translates to:
-  /// **'Muslim World League'**
-  String get calcMethod_muslim_world_league;
-
-  /// No description provided for @calcMethod_egyptian.
-  ///
-  /// In en, this message translates to:
-  /// **'Egyptian General Authority of Survey'**
-  String get calcMethod_egyptian;
-
-  /// No description provided for @calcMethod_karachi.
-  ///
-  /// In en, this message translates to:
-  /// **'University of Islamic Sciences, Karachi'**
-  String get calcMethod_karachi;
-
-  /// No description provided for @calcMethod_umm_al_qura.
-  ///
-  /// In en, this message translates to:
-  /// **'Umm al-Qura University, Makkah'**
-  String get calcMethod_umm_al_qura;
-
-  /// No description provided for @calcMethod_dubai.
-  ///
-  /// In en, this message translates to:
-  /// **'Dubai'**
-  String get calcMethod_dubai;
-
-  /// No description provided for @calcMethod_moon_sighting_committee.
-  ///
-  /// In en, this message translates to:
-  /// **'Moon Sighting Committee'**
-  String get calcMethod_moon_sighting_committee;
-
-  /// No description provided for @calcMethod_north_america.
-  ///
-  /// In en, this message translates to:
-  /// **'ISNA'**
-  String get calcMethod_north_america;
-
-  /// No description provided for @calcMethod_kuwait.
-  ///
-  /// In en, this message translates to:
-  /// **'Kuwait'**
-  String get calcMethod_kuwait;
-
-  /// No description provided for @calcMethod_qatar.
-  ///
-  /// In en, this message translates to:
-  /// **'Qatar'**
-  String get calcMethod_qatar;
-
-  /// No description provided for @calcMethod_singapore.
-  ///
-  /// In en, this message translates to:
-  /// **'Singapore'**
-  String get calcMethod_singapore;
-
-  /// No description provided for @calcMethod_tehran.
-  ///
-  /// In en, this message translates to:
-  /// **'Institute of Geophysics, University of Tehran'**
-  String get calcMethod_tehran;
-
-  /// No description provided for @calcMethod_turkey.
-  ///
-  /// In en, this message translates to:
-  /// **'Turkey'**
-  String get calcMethod_turkey;
-
-  /// No description provided for @countdownTestStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'Countdown started for two minutes'**
-  String get countdownTestStarted;
-
-  /// No description provided for @countdownTestPrayerName.
-  ///
-  /// In en, this message translates to:
-  /// **'Test'**
-  String get countdownTestPrayerName;
-
-  /// No description provided for @countdownTestTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Countdown'**
-  String get countdownTestTitle;
-
-  /// No description provided for @countdownTestCity.
-  ///
-  /// In en, this message translates to:
-  /// **'Riyadh'**
-  String get countdownTestCity;
-
-  /// No description provided for @countdownTestCountry.
-  ///
-  /// In en, this message translates to:
-  /// **'Saudi Arabia'**
-  String get countdownTestCountry;
-
-  /// No description provided for @countdownTestHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'Riyadh - Countdown test'**
-  String get countdownTestHeader;
-
-  /// No description provided for @shareImageFadl.
-  ///
-  /// In en, this message translates to:
-  /// **'🏆 Fadl: {value}'**
-  String shareImageFadl(Object value);
-
-  /// No description provided for @shareImageSource.
-  ///
-  /// In en, this message translates to:
-  /// **'📚 Source: {source}'**
-  String shareImageSource(Object source);
-
-  /// No description provided for @shareImageCount.
-  ///
-  /// In en, this message translates to:
-  /// **'🔢 Dhikr count: {count}'**
-  String shareImageCount(Object count);
+  /// **'We found a previous session, would you like to restore it?'**
+  String get zikrViewerRestoreSessionMsg;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/app.dart';
 import 'package:muslim/error_screen.dart';
 import 'package:muslim/init_services.dart';

@@ -63,6 +63,23 @@ class BackupRestoreRepo {
 
       archive.addFile(ArchiveFile('preferences.json', prefsBytes.length, prefsBytes));
 
+      // Quran library bookmarks live in the library's own (default)
+      // GetStorage container under the `bookmarks` key. On desktop the app
+      // box is a different container, so export them explicitly; on mobile
+      // they are already inside preferences.json and this is a harmless
+      // duplicate that import de-duplicates by simply rewriting the key.
+      try {
+        final quranBookmarks = GetStorage().read('bookmarks');
+        if (quranBookmarks != null) {
+          final bookmarksBytes = utf8.encode(jsonEncode(quranBookmarks));
+          archive.addFile(
+            ArchiveFile('quran_bookmarks.json', bookmarksBytes.length, bookmarksBytes),
+          );
+        }
+      } catch (e) {
+        hisnPrint("Quran bookmarks export skipped: $e");
+      }
+
       // Gather Databases
       final dbPaths = await _getDbPaths();
       for (final path in dbPaths) {
@@ -140,7 +157,14 @@ class BackupRestoreRepo {
           final data = file.content as List<int>;
           final fileName = file.name;
 
-          if (fileName == 'preferences.json') {
+          if (fileName == 'quran_bookmarks.json') {
+            try {
+              final decoded = jsonDecode(utf8.decode(data));
+              await GetStorage().write('bookmarks', decoded);
+            } catch (e) {
+              hisnPrint("Quran bookmarks restore skipped: $e");
+            }
+          } else if (fileName == 'preferences.json') {
             final jsonStr = utf8.decode(data);
             final Map<String, dynamic> prefsMap = jsonDecode(jsonStr) as Map<String, dynamic>;
             for (final entry in prefsMap.entries) {

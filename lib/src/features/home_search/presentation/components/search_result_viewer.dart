@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/features/home_search/presentation/components/no_items_found_indicator_builder.dart';
 import 'package:muslim/src/features/home_search/presentation/components/no_more_items_indicator_builder.dart';
 import 'package:muslim/src/features/home_search/presentation/controller/cubit/search_cubit.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/features/ui/data/repository/local_repo.dart';
 import 'package:muslim/src/features/ui/presentation/components/windows_app_bar.dart';

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -7,6 +8,12 @@ import 'app_localizations.dart';
 /// The translations for English (`en`).
 class SEn extends S {
   SEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get abdul_basit => 'Abdul Basit Abdul Samad';
+
+  @override
+  String get aboutSurah => 'About Surah';
 
   @override
   String get aboutUs => 'About Us';
@@ -32,6 +39,17 @@ class SEn extends S {
 
   @override
   String get addReminder => 'Add reminder';
+
+  @override
+  String get adhanAudioSettings => 'Adhan Audio Settings';
+
+  @override
+  String adhanCountdownTitle(Object prayerName) {
+    return 'Adhan $prayerName';
+  }
+
+  @override
+  String get adjustmentMinutes => 'Adjustment Minutes';
 
   @override
   String get alarmEditor => 'Alarm Editor';
@@ -64,10 +82,100 @@ class SEn extends S {
   String get areYouSure => 'Are you sure?';
 
   @override
+  String get asr => 'Asr';
+
+  @override
+  String get audioPlayerDelay => 'Delay Between Azkar';
+
+  @override
+  String get audioPlayerDelayByPrevious => 'Same as Previous Zikr';
+
+  @override
+  String get audioPlayerDelayFixed => 'Fixed Time';
+
+  @override
+  String get audioPlayerDelayNone => 'No Delay';
+
+  @override
+  String get audioPlayerDelaySeconds => 'Seconds';
+
+  @override
+  String get audioPlayerSettings => 'Audio Settings';
+
+  @override
+  String get audioPlayerSpeed => 'Playback Speed';
+
+  @override
+  String get audioPlayerVolume => 'Volume';
+
+  @override
+  String get autoScrollFast => 'Fast';
+
+  @override
+  String get autoScrollManual => 'Manual only';
+
+  @override
+  String get autoScrollNextHizb => 'Next hizb';
+
+  @override
+  String get autoScrollNextJuz => 'Next juz';
+
+  @override
+  String get autoScrollNotes => 'Notes';
+
+  @override
+  String get autoScrollNotesText => 'Adjust auto-scroll speed and stop condition';
+
+  @override
+  String get autoScrollPageCount => 'Page count:';
+
+  @override
+  String get autoScrollPageCountCond => 'After a set number of pages';
+
+  @override
+  String get autoScrollSlow => 'Slow';
+
+  @override
+  String get autoScrollSpeed => 'Speed:';
+
+  @override
+  String get autoScrollStopAt => 'Stop at:';
+
+  @override
+  String get autoScrollTitle => 'Auto-scroll';
+
+  @override
+  String get ayaCount => 'Ayahs count';
+
+  @override
+  String get ayahCopied => 'Ayah copied';
+
+  @override
+  String get ayahDownloadManagerTitle => 'Surah ayah download manager';
+
+  @override
+  String get ayahPlural => 'ayat';
+
+  @override
+  String get ayahSingular => 'ayah';
+
+  @override
   String get azkarFilters => 'Azkar Filters';
 
   @override
   String get backgroundColor => 'Background color';
+
+  @override
+  String get backupAndRestore => 'Backup & Restore';
+
+  @override
+  String get backupData => 'Backup Data';
+
+  @override
+  String get backupFailed => 'Backup Failed';
+
+  @override
+  String get backupSuccess => 'Backup Success';
 
   @override
   String get bookmark => 'Bookmark';
@@ -82,10 +190,52 @@ class SEn extends S {
   String get brightnessSystem => 'System';
 
   @override
+  String get calcMethod_dubai => 'Dubai';
+
+  @override
+  String get calcMethod_egyptian => 'Egyptian General Authority of Survey';
+
+  @override
+  String get calcMethod_karachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get calcMethod_kuwait => 'Kuwait';
+
+  @override
+  String get calcMethod_moon_sighting_committee => 'Moon Sighting Committee';
+
+  @override
+  String get calcMethod_muslim_world_league => 'Muslim World League';
+
+  @override
+  String get calcMethod_north_america => 'ISNA';
+
+  @override
+  String get calcMethod_qatar => 'Qatar';
+
+  @override
+  String get calcMethod_singapore => 'Singapore';
+
+  @override
+  String get calcMethod_tehran => 'Institute of Geophysics, University of Tehran';
+
+  @override
+  String get calcMethod_turkey => 'Turkey';
+
+  @override
+  String get calcMethod_umm_al_qura => 'Umm al-Qura University, Makkah';
+
+  @override
+  String get calculationMethod => 'Calculation Method';
+
+  @override
   String get cardIndex => 'Card index';
 
   @override
   String get cardMode => 'Card Mode';
+
+  @override
+  String get changeReciter => 'Change reciter';
 
   @override
   String get channelInAppName => 'In App Notification';
@@ -101,6 +251,9 @@ class SEn extends S {
 
   @override
   String get chat => 'Elmoslem Pro App | Chat';
+
+  @override
+  String get chooseMuadhin => 'Choose Muadhin';
 
   @override
   String get chooseTimeForReminder => 'Please choose time for the reminder';
@@ -148,6 +301,60 @@ class SEn extends S {
   String get count => 'Count';
 
   @override
+  String countdownMinutesToAdhanBody(Object hours, Object minutes, Object prayerName) {
+    return '$prayerName adhan in ${hours}h ${minutes}m';
+  }
+
+  @override
+  String countdownMinutesToAdhanBodyFinal(Object minutes, Object prayerName) {
+    return '$prayerName adhan in just $minutes minutes!';
+  }
+
+  @override
+  String countdownMinutesToIqamahBody(Object hours, Object minutes, Object prayerName) {
+    return '$prayerName iqamah in ${hours}h ${minutes}m';
+  }
+
+  @override
+  String get countdownRemaining => 'Remaining';
+
+  @override
+  String countdownSunriseEndBody(Object hours, Object minutes) {
+    return 'Sunrise ends in ${hours}h ${minutes}m';
+  }
+
+  @override
+  String get countdownTestCity => 'Riyadh';
+
+  @override
+  String get countdownTestCountry => 'Saudi Arabia';
+
+  @override
+  String get countdownTestHeader => 'Riyadh - Countdown test';
+
+  @override
+  String get countdownTestPrayerName => 'Test';
+
+  @override
+  String get countdownTestStarted => 'Countdown started for two minutes';
+
+  @override
+  String get countdownTestTitle => 'Countdown';
+
+  @override
+  String countdownToAdhan(Object prayerName) {
+    return 'Countdown to $prayerName Adhan';
+  }
+
+  @override
+  String countdownToIqamah(Object prayerName) {
+    return 'Iqamah in - $prayerName';
+  }
+
+  @override
+  String get countdownToSunriseEnd => 'Sunrise ends in';
+
+  @override
   String get counterCircleMustBeGreaterThanZero => 'Counter circle must be higher than zero';
 
   @override
@@ -161,6 +368,12 @@ class SEn extends S {
 
   @override
   String get counterWillBeDeleted => 'This counter will be deleted.';
+
+  @override
+  String get currentLocation => 'Current Location';
+
+  @override
+  String get currentSource => 'Current source';
 
   @override
   String get currentVersion => 'Current version';
@@ -181,6 +394,18 @@ class SEn extends S {
   String get delete => 'Delete';
 
   @override
+  String get detectByGPS => 'Detect by GPS';
+
+  @override
+  String get detectByIP => 'Detect by IP';
+
+  @override
+  String get detectLocation => 'Detect Location Automatically';
+
+  @override
+  String get dhuhr => 'Dhuhr';
+
+  @override
   String get digitalCopyOfElmoslemPro =>
       'A digital copy of Elmoslem Pro was used from the Aloka Network.';
 
@@ -191,10 +416,28 @@ class SEn extends S {
   String get dismiss => 'Dismiss';
 
   @override
+  String get displayModeReadLess => 'Read less';
+
+  @override
+  String get displayModeReadMore => 'Read more';
+
+  @override
   String get done => 'Done';
 
   @override
   String get donnotAskAgain => 'Don\'t ask again';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get downloaded => 'Downloaded';
+
+  @override
+  String get downloadedSurahs => 'Downloaded surahs';
+
+  @override
+  String get downloading => 'Downloading…';
 
   @override
   String get drSaeedBinAliBinWahf => 'Dr. Saeed bin Ali bin Wahf Al-Qahtani';
@@ -215,6 +458,15 @@ class SEn extends S {
   String get effectManager => 'Effect Control';
 
   @override
+  String get elmoslemPro => 'Elmoslem Pro';
+
+  @override
+  String get elmoslemProApp => 'Elmoslem Pro App';
+
+  @override
+  String get elmoslemProAppVersion => 'Elmoslem Pro App Version';
+
+  @override
   String get enableAzkarFilters => 'Enable Azkar filters';
 
   @override
@@ -222,6 +474,9 @@ class SEn extends S {
 
   @override
   String get endSuraAliImran => 'End of Surah Ali \'Imran';
+
+  @override
+  String get enterCityName => 'Enter city name';
 
   @override
   String get errorEmailAppOpen => 'Unable to open mail app';
@@ -251,16 +506,22 @@ class SEn extends S {
   String get everyWednesday => 'Every Wednesday';
 
   @override
+  String get fajr => 'Fajr';
+
+  @override
   String get fakeHadith => 'Fake Hadith';
+
+  @override
+  String get farooq_hadrawi => 'Farooq Hadrawi';
 
   @override
   String get fastingMondayReminder => 'Fasting tomorrow (Monday)';
 
   @override
-  String get fastingThursdayReminder => 'Fasting tomorrow (Thursday)';
+  String get fastingMondaysThursdaysReminder => 'Fasting Mondays and Thursdays Reminder';
 
   @override
-  String get fastingMondaysThursdaysReminder => 'Fasting Mondays and Thursdays Reminder';
+  String get fastingThursdayReminder => 'Fasting tomorrow (Thursday)';
 
   @override
   String get favoritesContent => 'favorites';
@@ -287,10 +548,35 @@ class SEn extends S {
   String get fontResetSize => 'Reset font size';
 
   @override
+  String get fontsDefaultText => 'Default font';
+
+  @override
+  String get fontsDialogNotes =>
+      'To make the Mushaf look like the Madinah Mushaf you can download its fonts';
+
+  @override
+  String get fontsDialogTitle => 'Fonts';
+
+  @override
+  String get fontsDownloadedText => 'Downloaded fonts';
+
+  @override
+  String get fontsDownloading => 'Downloading';
+
+  @override
   String get fontSettings => 'Font Settings';
 
   @override
+  String get fontsWithoutTajweed => 'Without tajweed';
+
+  @override
+  String get fontsWithTajweed => 'With tajweed';
+
+  @override
   String get fontType => 'Font Type';
+
+  @override
+  String get footnotes => 'Footnotes';
 
   @override
   String get freeAdFreeAndOpenSourceApp => 'Free, ad-free and open source app';
@@ -308,13 +594,50 @@ class SEn extends S {
   String get freqWeekly => 'Weekly';
 
   @override
+  String get fullAdhanTestSuccess =>
+      'All adhan sounds have been tested successfully and system validity confirmed.';
+
+  @override
   String get general => 'General';
+
+  @override
+  String getValue(String key) {
+    String _temp0 = intl.Intl.selectLogic(
+      key,
+      {
+        'fajr': 'Fajr',
+        'sunrise': 'Sunrise',
+        'sunrise_end': 'Sunrise End',
+        'dhuhr': 'Dhuhr',
+        'asr': 'Asr',
+        'maghrib': 'Maghrib',
+        'isha': 'Isha',
+        'siddiq_hamdoun': 'Siddiq Hamdoun',
+        'abdul_basit': 'Abdul Basit',
+        'farooq_hadrawi': 'Farooq Hadrawi',
+        'noreen_mohammed': 'Noreen Mohammed',
+        'wadie_alyamani': 'Wadie Al-Yamani',
+        'yasser_alhouri': 'Yasser Al-Houri',
+        'other': '$key',
+      },
+    );
+    return '$_temp0';
+  }
 
   @override
   String get github => 'Github source code';
 
   @override
+  String get goodEvening => 'Good Evening 🌙';
+
+  @override
+  String get goodMorning => 'Good Morning ☀️';
+
+  @override
   String get goTo => 'Go to';
+
+  @override
+  String get greenBookmark => 'Green Bookmark';
 
   @override
   String get haveBeenRead => 'Read';
@@ -326,16 +649,7 @@ class SEn extends S {
   String get haveNotReadAnythingYet => 'You haven\'t read anything yet';
 
   @override
-  String get smartsite => 'Smart Team';
-
-  @override
-  String get elmoslemPro => 'Elmoslem Pro';
-
-  @override
-  String get elmoslemProApp => 'Elmoslem Pro App';
-
-  @override
-  String get elmoslemProAppVersion => 'Elmoslem Pro App Version';
+  String get hizb => 'Hizb';
 
   @override
   String get hokmAthar => 'Athar';
@@ -353,12 +667,6 @@ class SEn extends S {
   String get hokmSahih => 'Authentic';
 
   @override
-  String get imageQuality => 'Image quality';
-
-  @override
-  String get imageWidth => 'Image width';
-
-  @override
   String get ignoreNotificationPermission => 'Ignore Notification Permission';
 
   @override
@@ -366,7 +674,39 @@ class SEn extends S {
       'Don\'t ask for notification permissions on app launch';
 
   @override
+  String get imageQuality => 'Image quality';
+
+  @override
+  String get imageSavedSuccessfully => 'Image saved successfully';
+
+  @override
+  String get imageWidth => 'Image width';
+
+  @override
+  String get imsak => 'Imsak';
+
+  @override
   String get index => 'Index';
+
+  @override
+  String iqamahCountdownTitle(Object prayerName) {
+    return 'Iqamah $prayerName';
+  }
+
+  @override
+  String get isha => 'Isha';
+
+  @override
+  String get juz => 'Juz';
+
+  @override
+  String get juzz => 'Juzz';
+
+  @override
+  String get lastListen => 'Last listened';
+
+  @override
+  String get lastThird => 'Last Third';
 
   @override
   String get later => 'Later';
@@ -375,7 +715,32 @@ class SEn extends S {
   String get likeAboutApp => 'I like about this app:';
 
   @override
+  String get listenToSurahs => 'Full surah recitation';
+
+  @override
+  String get loadingQuran => 'Loading the Mushaf…';
+
+  @override
+  String get locationNotFound => 'Location not found';
+
+  @override
+  String get locationPermissionExplanation =>
+      'We need access to your location to accurately determine prayer times for your current city. This is optional, you can always enter your location manually via search.';
+
+  @override
+  String get locationRequired => 'Location Required';
+
+  @override
+  String get maghrib => 'Maghrib';
+
+  @override
   String get message => 'Message';
+
+  @override
+  String get midnight => 'Midnight';
+
+  @override
+  String get minutes => 'Minutes';
 
   @override
   String get misspelled => 'Misspelled';
@@ -387,7 +752,18 @@ class SEn extends S {
   String get newText => 'New';
 
   @override
+  String get newUpdateAvailable => 'New update available';
+
+  @override
+  String newVersion(Object version) {
+    return 'New Version: $version';
+  }
+
+  @override
   String get next => 'Next';
+
+  @override
+  String get nextPrayer => 'Next Prayer';
 
   @override
   String get no => 'No';
@@ -400,10 +776,19 @@ class SEn extends S {
       'No alarm has been set for any zikr If you want to set an alarm, click on the alarm sign next to the zikr title';
 
   @override
+  String get noBookmarksYet => 'No bookmarks yet';
+
+  @override
+  String get noInternetConnection => 'No internet connection';
+
+  @override
   String get noMoreResults => 'No more results';
 
   @override
   String get none => 'None';
+
+  @override
+  String get noreen_mohammed => 'Noreen Mohammed';
 
   @override
   String get noRemindersFound => 'No reminders found';
@@ -436,10 +821,29 @@ class SEn extends S {
   String get officialWebsite => 'Official Website';
 
   @override
+  String get ok => 'OK';
+
+  @override
+  String get onboardingUpdateDesc =>
+      'Fixing Adhan issues and text rendering.\nAdded French, Turkish, and English to display and Azkar.';
+
+  @override
+  String get onboardingUpdateTitle => 'App Update';
+
+  @override
   String get ourProducts => 'Our Products';
 
   @override
   String get pageMode => 'Page Mode';
+
+  @override
+  String get permissionDenied => 'Denied';
+
+  @override
+  String get permissionGranted => 'Granted';
+
+  @override
+  String get permissionsRequired => 'Permissions Required';
 
   @override
   String get phoneVibrationAtEveryPraise => 'Phone vibration at every praise';
@@ -451,22 +855,42 @@ class SEn extends S {
   String get phoneVibrationWhenAllZikrEnd => 'Phone vibration when all zikr end';
 
   @override
+  String get playAdhanSound => 'Play Adhan Sound';
+
+  @override
+  String get playAdhanSoundDesc => 'Play full adhan sound when prayer time begins';
+
+  @override
+  String get playAyahWords => 'Play ayah words';
+
+  @override
+  String get playingAdhanFor => 'Playing adhan for';
+
+  @override
+  String get playWord => 'Play word';
+
+  @override
+  String get prayerAdjustments => 'Prayer Adjustments';
+
+  @override
+  String get prayerNotifications => 'Prayer Notifications';
+
+  @override
+  String prayerTimeReminder(Object prayerName) {
+    return 'It\'s time for $prayerName';
+  }
+
+  @override
+  String get prayerTimes => 'Prayer Times';
+
+  @override
+  String get prayForUsAndParents => 'Pray for us and our parents.';
+
+  @override
   String get preciseTiming => 'Precise Timing';
 
   @override
   String get preciseTimingDesc => 'To ensure reminders arrive exactly on time (Android 13+).';
-
-  @override
-  String get permissionGranted => 'Granted';
-
-  @override
-  String get permissionDenied => 'Denied';
-
-  @override
-  String get permissionsRequired => 'Permissions Required';
-
-  @override
-  String get prayForUsAndParents => 'Pray for us and our parents.';
 
   @override
   String get prefPraiseWithVolumeKeys => 'Praise with volume keys';
@@ -485,13 +909,59 @@ class SEn extends S {
       'The Prophet (may Allah’s peace and blessings be upon him) said: \"Whoever tells lies about me intentionally should take his seat in Hellfire.\"';
 
   @override
+  String get quranAllowLandscape => 'Rotate screen in the Mushaf';
+
+  @override
+  String get quranAllowLandscapeDesc => 'Allow landscape only while reading the Quran';
+
+  @override
+  String get quranDownloadsDesc => 'Tafsir, translations, word data, tajweed and the Tasmee model';
+
+  @override
+  String get quranDownloadsTitle => 'Mushaf Downloads';
+
+  @override
+  String get quranInitError => 'Could not initialise the Mushaf data';
+
+  @override
   String get quranPagesFromAndroidQuran => 'Quran pages are from android quran';
+
+  @override
+  String get quranSearchEmpty => 'No matching results';
+
+  @override
+  String get quranSearchHint => 'Search by page, ayah text or surah name…';
+
+  @override
+  String get quranSearchTitle => 'Search in the Quran';
+
+  @override
+  String get quranSettingsTitle => 'Quran Settings';
+
+  @override
+  String get quranSourcesAttribution =>
+      'Mushaf text sources: KFGQPC and the Quranic Universal Library (QUL). Tasmee model: Quran-Lab (NPL-1.2 licence).';
+
+  @override
+  String get quranTasmee => 'AI Recitation Checking (Tasmee)';
+
+  @override
+  String get quranTasmeeDesc => 'Show the Tasmee button in the Quran top bar';
 
   @override
   String get rateTheApp => 'Elmoslem Pro App | Rate the app';
 
   @override
   String get readAllContent => 'You have read all content';
+
+  @override
+  String get readers => 'Readers';
+
+  @override
+  String get redBookmark => 'Red Bookmark';
+
+  @override
+  String get redownload => 'Re-download';
 
   @override
   String get reminderRemoved => 'Reminder Removed';
@@ -501,6 +971,12 @@ class SEn extends S {
 
   @override
   String get remindersManager => 'Reminders Control';
+
+  @override
+  String get repeatAdhan => 'Repeat Adhan';
+
+  @override
+  String get repeatAdhanDesc => 'Repeat the Adhan sound until manually stopped';
 
   @override
   String get report => 'Report';
@@ -521,13 +997,43 @@ class SEn extends S {
   String get resetZikr => 'Reset Zikr';
 
   @override
+  String get restartShowcaseTour => 'Restart Showcase Tour';
+
+  @override
+  String get restoreData => 'Restore Data';
+
+  @override
+  String get restoreFailed => 'Restore Failed';
+
+  @override
+  String get restoreSuccessRestart => 'Restore Success. Please restart app.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
   String get reviewIndexOfBook => 'Please review the index of the book';
+
+  @override
+  String get sajda => 'Sajda';
+
+  @override
+  String get saveToGallery => 'Save to Gallery';
 
   @override
   String get search => 'Search';
 
   @override
+  String get searchCityHint => 'Search for city name...';
+
+  @override
   String get searchFilters => 'Search Filters';
+
+  @override
+  String get searchLocation => 'Search Location';
+
+  @override
+  String get searchResults => 'Search Results';
 
   @override
   String get select => 'Select';
@@ -539,7 +1045,19 @@ class SEn extends S {
   String get selectAzkarSource => 'Select source of Azkar';
 
   @override
+  String get selectCity => 'Select City';
+
+  @override
   String get selectColor => 'Select color';
+
+  @override
+  String get selectCountry => 'Select Country';
+
+  @override
+  String get selectLocation => 'Select Location';
+
+  @override
+  String get selectSource => 'Select as current source';
 
   @override
   String get sendEmail => 'Send Email';
@@ -557,10 +1075,138 @@ class SEn extends S {
   String get shareAsImage => 'Share as image';
 
   @override
+  String shareImageCount(Object count) {
+    return '🔢 Dhikr count: $count';
+  }
+
+  @override
+  String shareImageFadl(Object value) {
+    return '🏆 Fadl: $value';
+  }
+
+  @override
+  String shareImageSource(Object source) {
+    return '📚 Source: $source';
+  }
+
+  @override
   String get shareZikr => 'Share Zikr';
 
   @override
   String get shouldBe => 'It should be:';
+
+  @override
+  String get showAudioBar => 'Show Audio Bar';
+
+  @override
+  String get showAudioBarDesc => 'Show/hide audio control bar in Zikr viewer page';
+
+  @override
+  String get showcaseTourAzkar => 'Azkar (Remembrances)';
+
+  @override
+  String get showcaseTourAzkarDesc =>
+      'Browse all daily remembrances from Hisn Al-Muslim with reading, audio, and tasbeeh capabilities';
+
+  @override
+  String get showcaseTourDone => 'Done';
+
+  @override
+  String get showcaseTourDrawerFakeHadithDesc =>
+      'Learn about weak and fabricated hadiths circulating among people. This section helps you distinguish authentic hadiths from weak ones to protect your faith';
+
+  @override
+  String get showcaseTourDrawerFakeHadithTitle => 'Weak & Fabricated Hadiths';
+
+  @override
+  String get showcaseTourDrawerMoreDesc =>
+      'Contact the developer, discover other apps, and learn more about Elmoslem Pro and the development team';
+
+  @override
+  String get showcaseTourDrawerMoreTitle => 'More';
+
+  @override
+  String get showcaseTourDrawerQuranDesc =>
+      'Read the complete Holy Quran in Uthmani script with audio from famous reciters, tafsir, and translation';
+
+  @override
+  String get showcaseTourDrawerQuranTitle => 'Holy Quran';
+
+  @override
+  String get showcaseTourDrawerSettingsDesc =>
+      'Full app settings: customize azkar (sources, rulings), adjust fonts, themes and colors, manage alarms and reminders, backup and restore data, and multi-language support';
+
+  @override
+  String get showcaseTourDrawerSettingsTitle => 'Settings';
+
+  @override
+  String get showcaseTourDrawerTallyDesc =>
+      'Open the digital tasbeeh from the side menu to glorify Allah easily with daily and weekly dhikr tracking';
+
+  @override
+  String get showcaseTourDrawerTallyTitle => 'Tasbeeh Counter';
+
+  @override
+  String get showcaseTourFavoritesTitles => 'Favorites - Azkar Titles';
+
+  @override
+  String get showcaseTourFavoritesTitlesDesc =>
+      'Save your favorite azkar titles for quick access. You can add any zikr to favorites using the star icon next to each title in the azkar list';
+
+  @override
+  String get showcaseTourFavoritesZikr => 'Favorites - Zikr Content';
+
+  @override
+  String get showcaseTourFavoritesZikrDesc =>
+      'Review individual zikr content you\'ve bookmarked. This tab contains the content you saved while reading azkar, allowing you to return to it directly';
+
+  @override
+  String get showcaseTourNext => 'Next';
+
+  @override
+  String get showcaseTourPrayer => 'Prayer Times & Adhan';
+
+  @override
+  String get showcaseTourPrayerDesc =>
+      'View accurate prayer times with the ability to hear the Adhan from famous muadhins and adjust prayer times';
+
+  @override
+  String get showcaseTourQuran => 'Holy Quran';
+
+  @override
+  String get showcaseTourQuranDesc =>
+      'Read the Holy Quran in Uthmani script with tafsir, listening to famous reciters, and search for verses';
+
+  @override
+  String get showcaseTourSearchDesc =>
+      'Search across all app content: azkar titles and content, the Holy Quran and verses, and hadiths. Find what you need quickly with keyword search';
+
+  @override
+  String get showcaseTourSearchTitle => 'Search';
+
+  @override
+  String get showcaseTourSettings => 'Settings';
+
+  @override
+  String get showcaseTourSettingsDesc =>
+      'From here you can access settings to customize the app: themes, fonts, notifications and more';
+
+  @override
+  String get showcaseTourSkip => 'Skip Tour';
+
+  @override
+  String get showcaseTourTallyFabDesc =>
+      'Glorify Allah at the touch of a button! The digital tasbeeh lets you track Subhan Allah, Alhamdulillah, Allahu Akbar, and La ilaha illallah. Create multiple counters, set cycle counts, and share your daily dhikr achievements';
+
+  @override
+  String get showcaseTourTallyFabTitle => 'Tasbeeh Counter';
+
+  @override
+  String get showcaseTourWelcomeDesc =>
+      'Let us take you on a quick tour of the main features of the app';
+
+  @override
+  String get showcaseTourWelcomeTitle => 'Welcome to Elmoslem Pro';
 
   @override
   String get showDiacritics => 'Show Diacritics';
@@ -584,7 +1230,13 @@ class SEn extends S {
   String get shuffleModeDeactivated => 'Shuffle Mode Deactivated';
 
   @override
+  String get siddiq_hamdoun => 'Siddiq Hamdoun';
+
+  @override
   String get skip => 'Skip';
+
+  @override
+  String get smartsite => 'Smart Team';
 
   @override
   String get soundEffectAtEveryPraise => 'Sound effect at every praise';
@@ -650,10 +1302,31 @@ class SEn extends S {
   String get start => 'Start';
 
   @override
+  String get startingFullAdhanTest => 'Starting adhan test for all prayers...';
+
+  @override
+  String get stopAdhan => 'Stop Adhan';
+
+  @override
   String get subject => 'Subject';
 
   @override
   String get subtitleColor => 'Subtitle color';
+
+  @override
+  String get sunrise => 'Sunrise';
+
+  @override
+  String get sunriseEnd => 'Sunrise End';
+
+  @override
+  String get sunriseEndCountdownTitle => 'Sunrise End';
+
+  @override
+  String get sunriseEndNotificationBody => 'Sunrise time has ended now';
+
+  @override
+  String get sunriseNotificationBody => 'It\'s sunrise time now';
 
   @override
   String get suraAlKahf => 'Surah Al-Kahf';
@@ -668,6 +1341,39 @@ class SEn extends S {
   String get suraAsSajdah => 'Surah As-Sajdah';
 
   @override
+  String get surahNames => 'Surah Names';
+
+  @override
+  String get surahs => 'Surahs';
+
+  @override
+  String get tafsir => 'Tafsir';
+
+  @override
+  String get tafsirChangeTitle => 'Change tafsir';
+
+  @override
+  String get tafsirIsEmptyNote => 'No tafsir available for this ayah';
+
+  @override
+  String get tajweedAyahData => 'Ayah tajweed rulings';
+
+  @override
+  String get tajweedDownloadText => 'Download tajweed rulings';
+
+  @override
+  String get tajweedLoadErrorText => 'Could not load tajweed data';
+
+  @override
+  String get tajweedNoDataText => 'No tajweed data for this ayah';
+
+  @override
+  String get tajweedRules => 'Tajweed rules';
+
+  @override
+  String get tajweedUnavailableText => 'Tajweed data is currently unavailable';
+
+  @override
   String get tally => 'Tally';
 
   @override
@@ -675,6 +1381,100 @@ class SEn extends S {
 
   @override
   String get tallyEditor => 'Tally Editor';
+
+  @override
+  String get tasmeeActual => 'Recited';
+
+  @override
+  String get tasmeeCheckServer => 'Test connection';
+
+  @override
+  String get tasmeeDisclaimerShort =>
+      'Automatic checking can be wrong and does not replace a qualified teacher; accuracy is lower for children under 12.';
+
+  @override
+  String get tasmeeEngineLocal => 'Local model (offline)';
+
+  @override
+  String get tasmeeEngineServer => 'Muaalem server (checked after stopping)';
+
+  @override
+  String get tasmeeExit => 'Exit Tasmee mode';
+
+  @override
+  String get tasmeeExpected => 'Expected';
+
+  @override
+  String get tasmeeHideWords => 'Hide words';
+
+  @override
+  String get tasmeeModelDownload => 'Download the Tasmee model';
+
+  @override
+  String get tasmeeModelDownloadNote => 'A 73 MB model downloaded once; Tasmee then works offline.';
+
+  @override
+  String get tasmeeModelDownloadTitle => 'Download Tasmee model';
+
+  @override
+  String get tasmeeModelReady => 'Tasmee model is ready and works offline';
+
+  @override
+  String get tasmeeModelTitle => 'Tasmee model (73 MB)';
+
+  @override
+  String get tasmeeNoErrors => 'Well done! No errors';
+
+  @override
+  String get tasmeeNormalErrors => 'Pronunciation';
+
+  @override
+  String get tasmeeProcessing => 'Analysing your recitation…';
+
+  @override
+  String get tasmeeRecording => 'Reciting…';
+
+  @override
+  String get tasmeeResultsTitle => 'Tasmee result';
+
+  @override
+  String get tasmeeResultsToggle => 'Show Tasmee result';
+
+  @override
+  String get tasmeeRetry => 'Retry recitation';
+
+  @override
+  String get tasmeeServerUrl => 'Server URL';
+
+  @override
+  String get tasmeeSettings => 'Tasmee settings';
+
+  @override
+  String get tasmeeShowWords => 'Show words';
+
+  @override
+  String get tasmeeStartRecording => 'Start recitation';
+
+  @override
+  String get tasmeeStopRecording => 'Stop & show result';
+
+  @override
+  String get tasmeeTajweedErrors => 'Tajweed';
+
+  @override
+  String get tasmeeTashkeelErrors => 'Tashkeel';
+
+  @override
+  String get tasmeeTotalErrors => 'Total errors';
+
+  @override
+  String get testCompleted => 'Test Completed';
+
+  @override
+  String get testCountdown => 'Test Countdown Notification';
+
+  @override
+  String get testFullAdhan => 'Test Adhan Notification';
 
   @override
   String get text => 'Text';
@@ -695,38 +1495,38 @@ class SEn extends S {
   String get themeManager => 'Theme Control';
 
   @override
-  String get themePresets => 'Color Presets';
-
-  @override
-  String get themeMigrationTitle => 'New Theme Available!';
-
-  @override
   String get themeMigrationDesc =>
       'We\'ve added a new Rawh theme with a distinctive Islamic color palette. Would you like to try it?';
-
-  @override
-  String get themeMigrationTry => 'Try New Theme';
 
   @override
   String get themeMigrationKeep => 'Keep Current';
 
   @override
-  String get themeSelectionTitle => 'Choose Your Theme';
+  String get themeMigrationTitle => 'New Theme Available!';
 
   @override
-  String get themeSelectionSubtitle => 'Tap any theme to preview it instantly';
-
-  @override
-  String get themeSelectionConfirm => 'Confirm Selection';
-
-  @override
-  String get themeSelectionTapToPreview => 'Tap to switch';
+  String get themeMigrationTry => 'Try New Theme';
 
   @override
   String get themeOverrideBackground => 'Override Background';
 
   @override
+  String get themePresets => 'Color Presets';
+
+  @override
   String get themeSelectColor => 'Select Color';
+
+  @override
+  String get themeSelectionConfirm => 'Confirm Selection';
+
+  @override
+  String get themeSelectionSubtitle => 'Tap any theme to preview it instantly';
+
+  @override
+  String get themeSelectionTapToPreview => 'Tap to switch';
+
+  @override
+  String get themeSelectionTitle => 'Choose Your Theme';
 
   @override
   String get themeUseMaterial3 => 'Use Material3';
@@ -744,13 +1544,25 @@ class SEn extends S {
   String get titleColor => 'Title color';
 
   @override
-  String get trueBlackTheme => 'True black Theme';
+  String get translate => 'Translate';
 
   @override
   String get translationLanguage => 'Translation Language';
 
   @override
+  String get trueBlackTheme => 'True black Theme';
+
+  @override
+  String get tryDifferentQuery => 'Try a different search term';
+
+  @override
   String get typical => 'Typical';
+
+  @override
+  String get unknownLocation => 'Unknown Location';
+
+  @override
+  String get updateNow => 'Update Now';
 
   @override
   String get updatesHistory => 'Updates History';
@@ -765,6 +1577,47 @@ class SEn extends S {
   String get version => 'Version';
 
   @override
+  String get vibrationDuration => 'Vibration duration (ms)';
+
+  @override
+  String get wadie_alyamani => 'Wadie Al-Yamani';
+
+  @override
+  String get wordInfoData => 'Word info data';
+
+  @override
+  String get wordInfoEerab => 'Grammar (I\'rab)';
+
+  @override
+  String get wordInfoLoadError => 'Could not load this word\'s data.';
+
+  @override
+  String get wordInfoMeaning => 'Word meanings';
+
+  @override
+  String get wordInfoNoData => 'No data for this word.';
+
+  @override
+  String get wordInfoRecitations => 'Ten recitations';
+
+  @override
+  String get wordInfoTasreef => 'Morphology';
+
+  @override
+  String get wordInfoTitle => 'About this word';
+
+  @override
+  String wordInfoUnavailable(String kind) {
+    return 'Data for $kind is not downloaded on this device.';
+  }
+
+  @override
+  String get yasser_alhouri => 'Yasser Al-Houri';
+
+  @override
+  String get yellowBookmark => 'Yellow Bookmark';
+
+  @override
   String get yes => 'Yes';
 
   @override
@@ -774,571 +1627,9 @@ class SEn extends S {
   String get zikrIndex => 'Zikr Index';
 
   @override
-  String get zikrViewerRestoreSessionMsg =>
-      'We found a previous session, would you like to restore it?';
-
-  @override
-  String get audioPlayerSpeed => 'Playback Speed';
-
-  @override
-  String get audioPlayerVolume => 'Volume';
-
-  @override
-  String get audioPlayerDelay => 'Delay Between Azkar';
-
-  @override
-  String get audioPlayerDelayNone => 'No Delay';
-
-  @override
-  String get audioPlayerDelayByPrevious => 'Same as Previous Zikr';
-
-  @override
-  String get audioPlayerDelayFixed => 'Fixed Time';
-
-  @override
-  String get audioPlayerDelaySeconds => 'Seconds';
-
-  @override
-  String get audioPlayerSettings => 'Audio Settings';
-
-  @override
-  String get vibrationDuration => 'Vibration duration (ms)';
-
-  @override
-  String get saveToGallery => 'Save to Gallery';
-
-  @override
-  String get imageSavedSuccessfully => 'Image saved successfully';
-
-  @override
-  String get backupAndRestore => 'Backup & Restore';
-
-  @override
-  String get backupData => 'Backup Data';
-
-  @override
-  String get restoreData => 'Restore Data';
-
-  @override
-  String get backupSuccess => 'Backup Success';
-
-  @override
-  String get restoreSuccessRestart => 'Restore Success. Please restart app.';
-
-  @override
-  String get backupFailed => 'Backup Failed';
-
-  @override
-  String get restoreFailed => 'Restore Failed';
-
-  @override
-  String get showAudioBar => 'Show Audio Bar';
-
-  @override
-  String get showAudioBarDesc => 'Show/hide audio control bar in Zikr viewer page';
-
-  @override
   String get zikrRestoreSession => 'Zikr session restoration';
 
   @override
-  String get prayerTimes => 'Prayer Times';
-
-  @override
-  String get fajr => 'Fajr';
-
-  @override
-  String get sunrise => 'Sunrise';
-
-  @override
-  String get dhuhr => 'Dhuhr';
-
-  @override
-  String get asr => 'Asr';
-
-  @override
-  String get maghrib => 'Maghrib';
-
-  @override
-  String get isha => 'Isha';
-
-  @override
-  String get nextPrayer => 'Next Prayer';
-
-  @override
-  String get prayerAdjustments => 'Prayer Adjustments';
-
-  @override
-  String get adjustmentMinutes => 'Adjustment Minutes';
-
-  @override
-  String get selectCountry => 'Select Country';
-
-  @override
-  String get selectCity => 'Select City';
-
-  @override
-  String get calculationMethod => 'Calculation Method';
-
-  @override
-  String get locationRequired => 'Location Required';
-
-  @override
-  String get detectLocation => 'Detect Location Automatically';
-
-  @override
-  String get minutes => 'Minutes';
-
-  @override
-  String get imsak => 'Imsak';
-
-  @override
-  String get midnight => 'Midnight';
-
-  @override
-  String get lastThird => 'Last Third';
-
-  @override
-  String get unknownLocation => 'Unknown Location';
-
-  @override
-  String get searchLocation => 'Search Location';
-
-  @override
-  String get enterCityName => 'Enter city name';
-
-  @override
-  String get locationNotFound => 'Location not found';
-
-  @override
-  String get prayerNotifications => 'Prayer Notifications';
-
-  @override
-  String get adhanAudioSettings => 'Adhan Audio Settings';
-
-  @override
-  String get playAdhanSound => 'Play Adhan Sound';
-
-  @override
-  String get playAdhanSoundDesc => 'Play full adhan sound when prayer time begins';
-
-  @override
-  String get repeatAdhan => 'Repeat Adhan';
-
-  @override
-  String get repeatAdhanDesc => 'Repeat the Adhan sound until manually stopped';
-
-  @override
-  String get chooseMuadhin => 'Choose Muadhin';
-
-  @override
-  String get siddiq_hamdoun => 'Siddiq Hamdoun';
-
-  @override
-  String get abdul_basit => 'Abdul Basit Abdul Samad';
-
-  @override
-  String get farooq_hadrawi => 'Farooq Hadrawi';
-
-  @override
-  String get noreen_mohammed => 'Noreen Mohammed';
-
-  @override
-  String get wadie_alyamani => 'Wadie Al-Yamani';
-
-  @override
-  String get yasser_alhouri => 'Yasser Al-Houri';
-
-  @override
-  String get stopAdhan => 'Stop Adhan';
-
-  @override
-  String prayerTimeReminder(Object prayerName) {
-    return 'It\'s time for $prayerName';
-  }
-
-  @override
-  String get sunriseNotificationBody => 'It\'s sunrise time now';
-
-  @override
-  String get sunriseEnd => 'Sunrise End';
-
-  @override
-  String get sunriseEndNotificationBody => 'Sunrise time has ended now';
-
-  @override
-  String getValue(String key) {
-    String _temp0 = intl.Intl.selectLogic(
-      key,
-      {
-        'fajr': 'Fajr',
-        'sunrise': 'Sunrise',
-        'sunrise_end': 'Sunrise End',
-        'dhuhr': 'Dhuhr',
-        'asr': 'Asr',
-        'maghrib': 'Maghrib',
-        'isha': 'Isha',
-        'siddiq_hamdoun': 'Siddiq Hamdoun',
-        'abdul_basit': 'Abdul Basit',
-        'farooq_hadrawi': 'Farooq Hadrawi',
-        'noreen_mohammed': 'Noreen Mohammed',
-        'wadie_alyamani': 'Wadie Al-Yamani',
-        'yasser_alhouri': 'Yasser Al-Houri',
-        'other': '$key',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get locationPermissionExplanation =>
-      'We need access to your location to accurately determine prayer times for your current city. This is optional, you can always enter your location manually via search.';
-
-  @override
-  String get testFullAdhan => 'Test Adhan Notification';
-
-  @override
-  String get testCountdown => 'Test Countdown Notification';
-
-  @override
-  String get startingFullAdhanTest => 'Starting adhan test for all prayers...';
-
-  @override
-  String get playingAdhanFor => 'Playing adhan for';
-
-  @override
-  String get testCompleted => 'Test Completed';
-
-  @override
-  String get fullAdhanTestSuccess =>
-      'All adhan sounds have been tested successfully and system validity confirmed.';
-
-  @override
-  String get ok => 'OK';
-
-  @override
-  String get surahs => 'Surahs';
-
-  @override
-  String get juzz => 'Juzz';
-
-  @override
-  String get readers => 'Readers';
-
-  @override
-  String get greenBookmark => 'Green Bookmark';
-
-  @override
-  String get yellowBookmark => 'Yellow Bookmark';
-
-  @override
-  String get redBookmark => 'Red Bookmark';
-
-  @override
-  String get tafsir => 'Tafsir';
-
-  @override
-  String get translate => 'Translate';
-
-  @override
-  String get footnotes => 'Footnotes';
-
-  @override
-  String get hizb => 'Hizb';
-
-  @override
-  String get juz => 'Juz';
-
-  @override
-  String get sajda => 'Sajda';
-
-  @override
-  String get surahNames => 'Surah Names';
-
-  @override
-  String get aboutSurah => 'About Surah';
-
-  @override
-  String get ayahCopied => 'Ayah copied';
-
-  @override
-  String get noBookmarksYet => 'No bookmarks yet';
-
-  @override
-  String get ayaCount => 'Ayahs count';
-
-  @override
-  String get tafsirIsEmptyNote => 'No tafsir available for this ayah';
-
-  @override
-  String countdownToAdhan(Object prayerName) {
-    return 'Countdown to $prayerName Adhan';
-  }
-
-  @override
-  String countdownToIqamah(Object prayerName) {
-    return 'Iqamah in - $prayerName';
-  }
-
-  @override
-  String get countdownToSunriseEnd => 'Sunrise ends in';
-
-  @override
-  String countdownMinutesToAdhanBody(Object hours, Object minutes, Object prayerName) {
-    return '$prayerName adhan in ${hours}h ${minutes}m';
-  }
-
-  @override
-  String countdownMinutesToAdhanBodyFinal(Object minutes, Object prayerName) {
-    return '$prayerName adhan in just $minutes minutes!';
-  }
-
-  @override
-  String countdownMinutesToIqamahBody(Object hours, Object minutes, Object prayerName) {
-    return '$prayerName iqamah in ${hours}h ${minutes}m';
-  }
-
-  @override
-  String countdownSunriseEndBody(Object hours, Object minutes) {
-    return 'Sunrise ends in ${hours}h ${minutes}m';
-  }
-
-  @override
-  String get searchCityHint => 'Search for city name...';
-
-  @override
-  String get searchResults => 'Search Results';
-
-  @override
-  String get detectByIP => 'Detect by IP';
-
-  @override
-  String get detectByGPS => 'Detect by GPS';
-
-  @override
-  String get selectLocation => 'Select Location';
-
-  @override
-  String get currentLocation => 'Current Location';
-
-  @override
-  String get tryDifferentQuery => 'Try a different search term';
-
-  @override
-  String adhanCountdownTitle(Object prayerName) {
-    return 'Adhan $prayerName';
-  }
-
-  @override
-  String iqamahCountdownTitle(Object prayerName) {
-    return 'Iqamah $prayerName';
-  }
-
-  @override
-  String get sunriseEndCountdownTitle => 'Sunrise End';
-
-  @override
-  String get countdownRemaining => 'Remaining';
-
-  @override
-  String get showcaseTourNext => 'Next';
-
-  @override
-  String get showcaseTourSkip => 'Skip Tour';
-
-  @override
-  String get showcaseTourDone => 'Done';
-
-  @override
-  String get showcaseTourWelcomeTitle => 'Welcome to Elmoslem Pro';
-
-  @override
-  String get showcaseTourWelcomeDesc =>
-      'Let us take you on a quick tour of the main features of the app';
-
-  @override
-  String get showcaseTourAzkar => 'Azkar (Remembrances)';
-
-  @override
-  String get showcaseTourAzkarDesc =>
-      'Browse all daily remembrances from Hisn Al-Muslim with reading, audio, and tasbeeh capabilities';
-
-  @override
-  String get showcaseTourQuran => 'Holy Quran';
-
-  @override
-  String get showcaseTourQuranDesc =>
-      'Read the Holy Quran in Uthmani script with tafsir, listening to famous reciters, and search for verses';
-
-  @override
-  String get showcaseTourPrayer => 'Prayer Times & Adhan';
-
-  @override
-  String get showcaseTourPrayerDesc =>
-      'View accurate prayer times with the ability to hear the Adhan from famous muadhins and adjust prayer times';
-
-  @override
-  String get showcaseTourSettings => 'Settings';
-
-  @override
-  String get showcaseTourSettingsDesc =>
-      'From here you can access settings to customize the app: themes, fonts, notifications and more';
-
-  @override
-  String get showcaseTourSearchTitle => 'Search';
-
-  @override
-  String get showcaseTourSearchDesc =>
-      'Search across all app content: azkar titles and content, the Holy Quran and verses, and hadiths. Find what you need quickly with keyword search';
-
-  @override
-  String get showcaseTourFavoritesTitles => 'Favorites - Azkar Titles';
-
-  @override
-  String get showcaseTourFavoritesTitlesDesc =>
-      'Save your favorite azkar titles for quick access. You can add any zikr to favorites using the star icon next to each title in the azkar list';
-
-  @override
-  String get showcaseTourFavoritesZikr => 'Favorites - Zikr Content';
-
-  @override
-  String get showcaseTourFavoritesZikrDesc =>
-      'Review individual zikr content you\'ve bookmarked. This tab contains the content you saved while reading azkar, allowing you to return to it directly';
-
-  @override
-  String get showcaseTourTallyFabTitle => 'Tasbeeh Counter';
-
-  @override
-  String get showcaseTourTallyFabDesc =>
-      'Glorify Allah at the touch of a button! The digital tasbeeh lets you track Subhan Allah, Alhamdulillah, Allahu Akbar, and La ilaha illallah. Create multiple counters, set cycle counts, and share your daily dhikr achievements';
-
-  @override
-  String get showcaseTourDrawerTallyTitle => 'Tasbeeh Counter';
-
-  @override
-  String get showcaseTourDrawerTallyDesc =>
-      'Open the digital tasbeeh from the side menu to glorify Allah easily with daily and weekly dhikr tracking';
-
-  @override
-  String get showcaseTourDrawerQuranTitle => 'Holy Quran';
-
-  @override
-  String get showcaseTourDrawerQuranDesc =>
-      'Read the complete Holy Quran in Uthmani script with audio from famous reciters, tafsir, and translation';
-
-  @override
-  String get showcaseTourDrawerFakeHadithTitle => 'Weak & Fabricated Hadiths';
-
-  @override
-  String get showcaseTourDrawerFakeHadithDesc =>
-      'Learn about weak and fabricated hadiths circulating among people. This section helps you distinguish authentic hadiths from weak ones to protect your faith';
-
-  @override
-  String get showcaseTourDrawerSettingsTitle => 'Settings';
-
-  @override
-  String get showcaseTourDrawerSettingsDesc =>
-      'Full app settings: customize azkar (sources, rulings), adjust fonts, themes and colors, manage alarms and reminders, backup and restore data, and multi-language support';
-
-  @override
-  String get showcaseTourDrawerMoreTitle => 'More';
-
-  @override
-  String get showcaseTourDrawerMoreDesc =>
-      'Contact the developer, discover other apps, and learn more about Elmoslem Pro and the development team';
-
-  @override
-  String get restartShowcaseTour => 'Restart Showcase Tour';
-
-  @override
-  String get goodMorning => 'Good Morning ☀️';
-
-  @override
-  String get goodEvening => 'Good Evening 🌙';
-
-  @override
-  String get newUpdateAvailable => 'New update available';
-
-  @override
-  String newVersion(Object version) {
-    return 'New Version: $version';
-  }
-
-  @override
-  String get updateNow => 'Update Now';
-
-  @override
-  String get onboardingUpdateTitle => 'App Update';
-
-  @override
-  String get onboardingUpdateDesc =>
-      'Fixing Adhan issues and text rendering.\nAdded French, Turkish, and English to display and Azkar.';
-
-  @override
-  String get calcMethod_muslim_world_league => 'Muslim World League';
-
-  @override
-  String get calcMethod_egyptian => 'Egyptian General Authority of Survey';
-
-  @override
-  String get calcMethod_karachi => 'University of Islamic Sciences, Karachi';
-
-  @override
-  String get calcMethod_umm_al_qura => 'Umm al-Qura University, Makkah';
-
-  @override
-  String get calcMethod_dubai => 'Dubai';
-
-  @override
-  String get calcMethod_moon_sighting_committee => 'Moon Sighting Committee';
-
-  @override
-  String get calcMethod_north_america => 'ISNA';
-
-  @override
-  String get calcMethod_kuwait => 'Kuwait';
-
-  @override
-  String get calcMethod_qatar => 'Qatar';
-
-  @override
-  String get calcMethod_singapore => 'Singapore';
-
-  @override
-  String get calcMethod_tehran => 'Institute of Geophysics, University of Tehran';
-
-  @override
-  String get calcMethod_turkey => 'Turkey';
-
-  @override
-  String get countdownTestStarted => 'Countdown started for two minutes';
-
-  @override
-  String get countdownTestPrayerName => 'Test';
-
-  @override
-  String get countdownTestTitle => 'Countdown';
-
-  @override
-  String get countdownTestCity => 'Riyadh';
-
-  @override
-  String get countdownTestCountry => 'Saudi Arabia';
-
-  @override
-  String get countdownTestHeader => 'Riyadh - Countdown test';
-
-  @override
-  String shareImageFadl(Object value) {
-    return '🏆 Fadl: $value';
-  }
-
-  @override
-  String shareImageSource(Object source) {
-    return '📚 Source: $source';
-  }
-
-  @override
-  String shareImageCount(Object count) {
-    return '🔢 Dhikr count: $count';
-  }
+  String get zikrViewerRestoreSessionMsg =>
+      'We found a previous session, would you like to restore it?';
 }
