@@ -14,6 +14,13 @@ class AppComponent {
 
   final IconData icon;
   final IconData inactiveIcon;
+
+  /// Optional SVG artwork overriding [icon]/[inactiveIcon] when present
+  /// (e.g. the downloaded dua-hands icon for the duas tab). Rendered via
+  /// `buildTabIcon`.
+  final String? svgIconAsset;
+  final String? svgInactiveIconAsset;
+
   final Widget widget;
 
   const AppComponent({
@@ -22,6 +29,8 @@ class AppComponent {
     this.shortTitle,
     required this.icon,
     required this.inactiveIcon,
+    this.svgIconAsset,
+    this.svgInactiveIconAsset,
     required this.widget,
   });
 }

@@ -13,6 +13,7 @@ import 'package:muslim/src/features/home/presentation/components/home_appbar.dar
 import 'package:muslim/src/features/home/presentation/components/muslim_bottom_nav_bar.dart';
 import 'package:muslim/src/features/home/presentation/components/pages/titles_screen.dart';
 import 'package:muslim/src/features/home/presentation/components/side_menu/side_menu.dart';
+import 'package:muslim/src/features/home/presentation/components/tab_icon.dart';
 import 'package:muslim/src/features/home/presentation/controller/bloc/home_bloc.dart';
 import 'package:muslim/src/features/home_search/presentation/screens/search_screen.dart';
 import 'package:muslim/src/features/prayer_times/presentation/screens/prayer_times_screen.dart';
@@ -233,8 +234,8 @@ class _DashboardScreenState extends State<DashboardScreen>
         item: ItemConfig(
           // Icon + label follow the tab's own identity (component), never
           // its position — reordering tabs must carry icon and title along.
-          icon: Icon(component.icon),
-          inactiveIcon: Icon(component.inactiveIcon),
+          icon: buildTabIcon(context, component, active: true),
+          inactiveIcon: buildTabIcon(context, component, active: false),
           title: (component.shortTitle ?? component.title)(context),
           textStyle: TextStyle(
             fontSize: 12,

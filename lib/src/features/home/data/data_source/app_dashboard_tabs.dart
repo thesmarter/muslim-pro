@@ -4,6 +4,7 @@ import 'package:muslim/src/features/bookmark/presentation/screens/azkar_bookmark
 import 'package:muslim/src/features/bookmark/presentation/screens/titles_bookmarks_screen.dart';
 import 'package:muslim/src/features/duas/presentation/screens/duas_screen.dart';
 import 'package:muslim/src/features/home/presentation/components/pages/titles_screen.dart';
+import 'package:muslim/src/features/home/presentation/components/tab_icon.dart';
 import 'package:muslim/src/features/prayer_times/presentation/screens/prayer_times_screen.dart';
 import 'package:muslim/src/features/quran/presentation/screens/quran_read_screen.dart';
 import 'package:muslim/src/features/settings/data/models/app_component.dart';
@@ -54,8 +55,11 @@ final List<AppComponent> appDashboardTabs = [
   AppComponent(
     id: 'duas',
     title: (context) => S.of(context).duas,
+    // Fallback Material icons; the downloaded dua-hands SVG artwork wins.
     icon: Icons.front_hand,
     inactiveIcon: Icons.front_hand_outlined,
+    svgIconAsset: kDuaHandsFillAsset,
+    svgInactiveIconAsset: kDuaHandsOutlineAsset,
     widget: const DuasScreen(),
   ),
 ];

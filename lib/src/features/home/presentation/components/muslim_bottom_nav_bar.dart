@@ -31,15 +31,17 @@ class MuslimBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final navTheme = theme.bottomNavigationBarTheme;
     final brightness = theme.brightness;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     final surfaceAlpha = brightness == Brightness.dark ? 0.85 : 0.92;
-    final selectedColor = navTheme.selectedItemColor ?? colorScheme.primary;
-    final unselectedColor =
-        navTheme.unselectedItemColor ??
-        colorScheme.onSurfaceVariant.withValues(alpha: 0.75);
+    // Derive both colors from the color scheme, which is contrast-paired
+    // with `surface` in every design system. The legacy
+    // BottomNavigationBarTheme colors are NOT safe here: e.g. Alheek's
+    // light theme sets unselectedItemColor to onPrimary at 60% opacity
+    // (near-white) on a near-white surface, making inactive icons vanish.
+    final selectedColor = colorScheme.primary;
+    final unselectedColor = colorScheme.onSurfaceVariant;
 
     return DecoratedNavBar(
       decoration: NavBarDecoration(
@@ -149,7 +151,9 @@ class _NavBarItem extends StatelessWidget {
                     child: IconTheme(
                       key: ValueKey<bool>(isSelected),
                       data: IconThemeData(
-                        size: isSelected ? 24 : 22,
+                        // Same size for both states (M3): smaller inactive
+                        // outline icons fade into the surface.
+                        size: 24,
                         color: labelColor,
                       ),
                       child: isSelected ? item.icon : item.inactiveIcon,

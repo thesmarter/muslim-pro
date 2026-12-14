@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/shared/widgets/loading.dart';
 import 'package:muslim/src/features/home/data/data_source/app_dashboard_tabs.dart';
+import 'package:muslim/src/features/home/presentation/components/tab_icon.dart';
 import 'package:muslim/src/features/home/presentation/controller/bloc/home_bloc.dart';
 
 class RearrangeDashboardPage extends StatelessWidget {
@@ -32,7 +33,7 @@ class RearrangeDashboardPage extends StatelessWidget {
                 // Key by stable tab id (not position) so Flutter tracks the
                 // row correctly while dragging/reordering.
                 key: ValueKey(component.id),
-                leading: Icon(component.icon),
+                leading: buildTabIcon(context, component, active: true),
                 title: Text(component.title(context)),
                 trailing: const Icon(Icons.drag_handle),
               );

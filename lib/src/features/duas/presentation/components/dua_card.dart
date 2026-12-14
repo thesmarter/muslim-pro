@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
@@ -9,6 +10,7 @@ import 'package:muslim/src/features/duas/data/models/dua_item.dart';
 import 'package:muslim/src/features/duas/presentation/components/dua_editor.dart';
 import 'package:muslim/src/features/duas/presentation/controller/cubit/duas_cubit.dart';
 import 'package:muslim/src/features/duas/presentation/screens/dua_viewer_screen.dart';
+import 'package:muslim/src/features/home/presentation/components/tab_icon.dart';
 
 /// List tile for one dua. User duas get swipe actions (edit/delete);
 /// default (remote) duas are read-only.
@@ -101,11 +103,21 @@ class _DuaCardBody extends StatelessWidget {
                     color: colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    dua.isUser ? Icons.person_outline : Icons.front_hand_outlined,
-                    color: colorScheme.onPrimaryContainer,
-                    size: 24,
-                  ),
+                  child: dua.isUser
+                      ? Icon(
+                          Icons.person_outline,
+                          color: colorScheme.onPrimaryContainer,
+                          size: 24,
+                        )
+                      : SvgPicture.asset(
+                          kDuaHandsOutlineAsset,
+                          width: 24,
+                          height: 24,
+                          colorFilter: ColorFilter.mode(
+                            colorScheme.onPrimaryContainer,
+                            BlendMode.srcIn,
+                          ),
+                        ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

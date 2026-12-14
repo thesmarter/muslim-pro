@@ -28,7 +28,6 @@ class DuasRepo {
   /// Loads the bundled catalog JSON. Injectable for tests.
   final Future<String> Function() _loadBundledCatalog;
 
-  static const Duration _syncMinInterval = Duration(hours: 24);
   static const Duration _httpTimeout = Duration(seconds: 10);
 
   DuasRepo(
@@ -78,20 +77,18 @@ class DuasRepo {
     }
   }
 
-  /// Checks the remote catalog and applies it when newer.
+  /// Checks the remote catalog (`kDuasRemoteUrl` on GitHub `main`) and
+  /// applies it when its version is newer than the locally stored one, so
+  /// any update pushed to `main` reaches the device automatically.
+  ///
+  /// Called automatically in the background when the duas tab is first
+  /// opened in a session; [force] is accepted for API compatibility
+  /// (pull-to-refresh passes it, but every call checks). The catalog file
+  /// is tiny, so checking is cheap; any network/parse failure keeps the
+  /// local data untouched.
   ///
   /// Returns `true` when local default duas were actually updated.
-  /// Silent/throttled by default: skipped when the last successful sync was
-  /// less than [_syncMinInterval] ago, unless [force] is set (pull-to-
-  /// refresh). Any network/parse failure keeps the local data untouched.
   Future<bool> syncFromRemote({bool force = false}) async {
-    if (!force) {
-      final lastSync = _appSettingsRepo.duasLastSyncAt;
-      if (lastSync != null &&
-          DateTime.now().difference(lastSync) < _syncMinInterval) {
-        return false;
-      }
-    }
 
     try {
       final response = await _httpClient
@@ -110,7 +107,7 @@ class DuasRepo {
             _appSettingsRepo.duasCatalogVersion,
           ) <=
           0) {
-        // Already up to date — still record the check time for throttling.
+        // Already up to date — just record when we last checked.
         await _appSettingsRepo.changeDuasLastSyncAt(value: DateTime.now());
         return false;
       }

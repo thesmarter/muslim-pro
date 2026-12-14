@@ -36,6 +36,7 @@ dependencies:
     sdk: flutter
   flutter_native_splash: ^2.4.8
   flutter_slidable: ^5.2.0
+  flutter_svg: ^2.6.0
   flutter_timezone: ^5.1.1
   flutter_zoom_drawer: ^3.2.0
   fluttertoast: ^10.0.3
@@ -109,6 +110,7 @@ flutter:
     - assets/sounds/azhan/
     - assets/db/
     - assets/duas/
+    - assets/icons/
 
   fonts:
     - family: Uthmanic
