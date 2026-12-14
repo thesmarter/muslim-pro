@@ -83,11 +83,20 @@ dev_dependencies:
   lint: ^2.8.0
   mocktail: ^1.0.4
 
+# NOTE: the day/night splash backgrounds (light = model B, night = model A,
+# see tools/splash/) are wired manually in
+# android/app/src/main/res/drawable{,-night}/background.png and the iOS
+# LaunchImage set. Re-running flutter_native_splash:create with a single
+# image would overwrite them with one design for both modes.
 flutter_native_splash:
   android: true
   ios: true
   web: true
-  color: "#303030"
+  color: "#081E26"
+  image: tools/splash/splash_icon.png
+  android_12:
+    color: "#081E26"
+    image: tools/splash/splash_icon.png
 
 flutter:
   uses-material-design: true

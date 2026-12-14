@@ -23,19 +23,33 @@ import 'package:muslim/src/features/zikr_audio_player/presentation/controller/cu
 import 'package:package_info_plus/package_info_plus.dart';
 
 class MockSettingsCubit extends Mock implements SettingsCubit {}
+
 class MockThemeCubit extends Mock implements ThemeCubit {}
+
 class MockAzkarFiltersCubit extends Mock implements AzkarFiltersCubit {}
+
 class MockAlarmsBloc extends Mock implements AlarmsBloc {}
+
 class MockBookmarkBloc extends Mock implements BookmarkBloc {}
+
 class MockHomeBloc extends Mock implements HomeBloc {}
+
 class MockSearchCubit extends Mock implements SearchCubit {}
+
 class MockZikrAudioPlayerCubit extends Mock implements ZikrAudioPlayerCubit {}
+
 class MockBackupRestoreCubit extends Mock implements BackupRestoreCubit {}
+
 class MockUpdateCubit extends Mock implements UpdateCubit {}
+
 class MockPrayerTimesBloc extends Mock implements PrayerTimesBloc {}
+
 class MockGetStorage extends Mock implements GetStorage {}
+
 class MockAppSettingsRepo extends Mock implements AppSettingsRepo {}
+
 class MockPackageInfo extends Mock implements PackageInfo {}
+
 class MockLocalNotificationManager extends Mock implements LocalNotificationManager {}
 
 void main() {
@@ -66,17 +80,19 @@ void main() {
     final mockPackageInfo = MockPackageInfo();
     final mockNotifications = MockLocalNotificationManager();
 
-    when(() => mockTheme.state).thenReturn(const ThemeState(
-      color: Colors.green,
-      deviceBrightness: Brightness.light,
-      useMaterial3: true,
-      backgroundColor: Colors.white,
-      overrideBackgroundColor: false,
-      useOldTheme: false,
-      fontFamily: 'Roboto',
-      locale: Locale('en'),
-      themeBrightnessMode: ThemeBrightnessModeEnum.system,
-    ));
+    when(() => mockTheme.state).thenReturn(
+      const ThemeState(
+        color: Colors.green,
+        deviceBrightness: Brightness.light,
+        useMaterial3: true,
+        backgroundColor: Colors.white,
+        overrideBackgroundColor: false,
+        useOldTheme: false,
+        fontFamily: 'Roboto',
+        locale: Locale('en'),
+        themeBrightnessMode: ThemeBrightnessModeEnum.system,
+      ),
+    );
     when(() => mockTheme.stream).thenAnswer((_) => const Stream.empty());
     when(() => mockTheme.shouldShowThemeSelection).thenReturn(false);
 
@@ -95,36 +111,40 @@ void main() {
     when(() => mockBackup.close()).thenAnswer((_) async {});
     when(() => mockPrayer.close()).thenAnswer((_) async {});
 
-    when(() => mockSettings.state).thenReturn(const SettingsState(
-      zikrEffects: ZikrEffects(
-        soundEffectVolume: 1.0,
-        soundEveryPraise: false,
-        soundEveryZikr: false,
-        soundEveryTitle: false,
-        vibrateEveryPraise: false,
-        vibrateEveryZikr: false,
-        vibrateEveryTitle: false,
-        vibrateEveryPraiseDuration: 0,
-        vibrateEveryZikrDuration: 0,
-        vibrateEveryTitleDuration: 0,
+    when(() => mockSettings.state).thenReturn(
+      const SettingsState(
+        zikrEffects: ZikrEffects(
+          soundEffectVolume: 1.0,
+          soundEveryPraise: false,
+          soundEveryZikr: false,
+          soundEveryTitle: false,
+          vibrateEveryPraise: false,
+          vibrateEveryZikr: false,
+          vibrateEveryTitle: false,
+          vibrateEveryPraiseDuration: 0,
+          vibrateEveryZikrDuration: 0,
+          vibrateEveryTitleDuration: 0,
+        ),
+        isCardReadMode: false,
+        enableWakeLock: false,
+        useHindiDigits: false,
+        fontSize: 16,
+        showDiacritics: true,
+        praiseWithVolumeKeys: false,
+        allowZikrSessionRestoration: false,
+        ignoreNotificationPermission: true,
+        showAudioBar: false,
       ),
-      isCardReadMode: false,
-      enableWakeLock: false,
-      useHindiDigits: false,
-      fontSize: 16,
-      showDiacritics: true,
-      praiseWithVolumeKeys: false,
-      allowZikrSessionRestoration: false,
-      ignoreNotificationPermission: true,
-      showAudioBar: false,
-    ));
+    );
     when(() => mockSettings.stream).thenAnswer((_) => const Stream.empty());
 
-    when(() => mockFilters.state).thenReturn(const AzkarFiltersState(
-      filters: [],
-      enableFilters: false,
-      enableHokmFilters: false,
-    ));
+    when(() => mockFilters.state).thenReturn(
+      const AzkarFiltersState(
+        filters: [],
+        enableFilters: false,
+        enableHokmFilters: false,
+      ),
+    );
     when(() => mockFilters.stream).thenAnswer((_) => const Stream.empty());
 
     when(() => mockAlarms.state).thenReturn(AlarmsLoadingState());
@@ -180,11 +200,12 @@ void main() {
     await GetIt.instance.reset();
   });
 
-  testWidgets('App smoke test builds MaterialApp with mocked blocs',
-      (WidgetTester tester) async {
+  testWidgets('App smoke test builds MaterialApp with mocked blocs', (WidgetTester tester) async {
     await tester.pumpWidget(const App());
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    // Let the start splash (1.4s) finish and fadeswitch to the first screen.
+    await tester.pump(const Duration(milliseconds: 1600));
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.byType(MaterialApp), findsOneWidget);
     // LanguageSelectionScreen is the light home when `isLanguageChosen` false.

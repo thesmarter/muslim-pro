@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,11 +16,13 @@ import 'package:muslim/src/features/bookmark/presentation/controller/bloc/bookma
 import 'package:muslim/src/features/home/presentation/controller/bloc/home_bloc.dart';
 import 'package:muslim/src/features/home/presentation/screens/home_screen.dart';
 import 'package:muslim/src/features/home_search/presentation/controller/cubit/search_cubit.dart';
+import 'package:muslim/src/features/onboarding/presentation/components/splash_screen.dart';
 import 'package:muslim/src/features/onboarding/presentation/screens/language_selection_screen.dart';
 import 'package:muslim/src/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:muslim/src/features/prayer_times/presentation/controller/prayer_times_bloc.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
 import 'package:muslim/src/features/settings/presentation/controller/cubit/settings_cubit.dart';
+import 'package:muslim/src/features/themes/data/models/theme_brightness_mode_enum.dart';
 import 'package:muslim/src/features/themes/presentation/components/theme_selection_dialog.dart';
 import 'package:muslim/src/features/themes/presentation/controller/cubit/theme_cubit.dart';
 import 'package:muslim/src/features/ui/presentation/components/desktop_window_wrapper.dart';
@@ -38,16 +42,39 @@ class App extends StatefulWidget {
 
 class AppState extends State<App> {
   bool _migrationDialogShown = false;
+  bool _showSplash = true;
+  Timer? _splashTimer;
+
+  static const Duration _splashDuration = Duration(milliseconds: 1400);
 
   @override
   void initState() {
     super.initState();
     _initNotifications();
+    _splashTimer = Timer(_splashDuration, () {
+      if (mounted) {
+        setState(() => _showSplash = false);
+      }
+    });
     Future.delayed(const Duration(seconds: 6), () {
       try {
         App.navigatorKey.currentContext?.read<UpdateCubit>().checkForUpdate();
       } catch (_) {}
     });
+  }
+
+  @override
+  void dispose() {
+    _splashTimer?.cancel();
+    super.dispose();
+  }
+
+  SplashBrightnessMode _splashBrightnessMode(ThemeBrightnessModeEnum mode) {
+    return switch (mode) {
+      ThemeBrightnessModeEnum.light => SplashBrightnessMode.light,
+      ThemeBrightnessModeEnum.dark => SplashBrightnessMode.dark,
+      ThemeBrightnessModeEnum.system => SplashBrightnessMode.system,
+    };
   }
 
   Future<void> _initNotifications() async {
@@ -166,11 +193,24 @@ class AppState extends State<App> {
                 ),
               );
             },
-            home: !sl<AppSettingsRepo>().isLanguageChosen
-                ? const LanguageSelectionScreen()
-                : sl<AppSettingsRepo>().currentVersion != sl<PackageInfo>().version
-                ? const OnBoardingScreen()
-                : const HomeScreen(),
+            home: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 450),
+              child: _showSplash
+                  ? KeyedSubtree(
+                      key: const ValueKey('splash'),
+                      child: AutoSplashScreen(
+                        brightnessMode: _splashBrightnessMode(state.themeBrightnessMode),
+                      ),
+                    )
+                  : KeyedSubtree(
+                      key: const ValueKey('home'),
+                      child: !sl<AppSettingsRepo>().isLanguageChosen
+                          ? const LanguageSelectionScreen()
+                          : sl<AppSettingsRepo>().currentVersion != sl<PackageInfo>().version
+                          ? const OnBoardingScreen()
+                          : const HomeScreen(),
+                    ),
+            ),
           );
         },
       ),
