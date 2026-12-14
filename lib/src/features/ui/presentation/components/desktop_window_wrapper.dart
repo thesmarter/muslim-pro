@@ -15,23 +15,40 @@ class DesktopWindowWrapper extends StatefulWidget {
   State<DesktopWindowWrapper> createState() => _DesktopWindowWrapperState();
 }
 
-class _DesktopWindowWrapperState extends State<DesktopWindowWrapper> with WindowListener {
+class _DesktopWindowWrapperState extends State<DesktopWindowWrapper> {
+  Window? _window;
+  ListenerId? _listenerId;
+
   @override
   void initState() {
     super.initState();
-    windowManager.addListener(this);
+    // Native FFI is unavailable under `flutter test`; never crash the UI
+    // just because the window listener could not be attached.
+    try {
+      _window = WindowManager.instance.getCurrent();
+      _listenerId = _window?.addListener(_onWindowEvent);
+    } catch (_) {
+      _window = null;
+      _listenerId = null;
+    }
+  }
+
+  void _onWindowEvent(WindowEvent event) {
+    if (event is WindowResizedEvent && mounted) {
+      sl<UIRepo>().changeDesktopWindowSize(MediaQuery.of(context).size);
+    }
   }
 
   @override
   void dispose() {
-    windowManager.removeListener(this);
+    final window = _window;
+    final listenerId = _listenerId;
+    if (window != null && listenerId != null) {
+      try {
+        window.removeListener(listenerId);
+      } catch (_) {}
+    }
     super.dispose();
-  }
-
-  @override
-  void onWindowResize() {
-    super.onWindowResize();
-    sl<UIRepo>().changeDesktopWindowSize(MediaQuery.of(context).size);
   }
 
   @override

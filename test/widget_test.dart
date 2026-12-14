@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:get_storage/get_storage.dart';
@@ -50,15 +49,6 @@ void main() {
     await GetIt.instance.reset();
     final sl = GetIt.instance;
     sl.allowReassignment = true;
-
-    // Headless: window_manager has no native side in `flutter test`.
-    // No-op the channel so DesktopWindowWrapper initState doesn't throw
-    // MissingPluginException on desktop hosts (Platform.isWindows is true).
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-      const MethodChannel('window_manager'),
-      (MethodCall call) async => null,
-    );
 
     final mockSettings = MockSettingsCubit();
     final mockTheme = MockThemeCubit();

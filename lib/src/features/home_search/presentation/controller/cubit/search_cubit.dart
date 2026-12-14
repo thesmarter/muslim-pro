@@ -39,13 +39,13 @@ class SearchCubit extends Cubit<SearchState> {
 
     titlePagingController = PagingController<int, DbTitle>(
       getNextPageKey: (state) {
-        if (state.keys == null) return 0;
+        if (state.keys.isEmpty) return 0;
         final loadedState = this.state;
         final limit = loadedState is SearchLoadedState ? loadedState.pageSize : 10;
-        if (state.pages != null && state.pages!.isNotEmpty && state.pages!.last.length < limit) {
+        if (state.pages.isNotEmpty && state.pages.last.length < limit) {
           return null;
         }
-        return state.keys!.last + state.pages!.last.length;
+        return state.keys.last + state.pages.last.length;
       },
       fetchPage: (pageKey) async {
         final state = this.state;
@@ -65,13 +65,13 @@ class SearchCubit extends Cubit<SearchState> {
 
     contentPagingController = PagingController<int, DbContent>(
       getNextPageKey: (state) {
-        if (state.keys == null) return 0;
+        if (state.keys.isEmpty) return 0;
         final loadedState = this.state;
         final limit = loadedState is SearchLoadedState ? loadedState.pageSize : 10;
-        if (state.pages != null && state.pages!.isNotEmpty && state.pages!.last.length < limit) {
+        if (state.pages.isNotEmpty && state.pages.last.length < limit) {
           return null;
         }
-        return state.keys!.last + state.pages!.last.length;
+        return state.keys.last + state.pages.last.length;
       },
       fetchPage: (pageKey) async {
         final state = this.state;

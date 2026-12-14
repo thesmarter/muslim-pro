@@ -3,8 +3,10 @@ part of 'onboard_cubit.dart';
 sealed class OnboardState extends Equatable {
   const OnboardState();
 
+  // equatable >= 3 no longer compares runtimeType, so include it to keep
+  // empty-prop subtypes (Loading vs Done) unequal.
   @override
-  List<Object> get props => [];
+  List<Object> get props => [runtimeType];
 }
 
 final class OnboardLoadingState extends OnboardState {}

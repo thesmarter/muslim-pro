@@ -86,8 +86,9 @@ class BackupRestoreRepo {
           dialogTitle: 'Save Backup',
           fileName: defaultFileName,
           bytes: zipBytes as Uint8List,
-          type: FileType.custom,
-          allowedExtensions: ['hisn'],
+          darwinOptions: const DarwinOptions(saveExtensions: ['hisn']),
+          windowsOptions: const WindowsOptions(saveExtensions: ['hisn']),
+          linuxOptions: const LinuxOptions(saveExtensions: ['hisn']),
         );
         return result != null;
       } else {

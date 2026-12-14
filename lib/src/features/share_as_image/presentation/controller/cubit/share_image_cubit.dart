@@ -352,11 +352,12 @@ class ShareImageCubit extends Cubit<ShareImageState> {
   }
 
   Future _saveDesktop(List<ByteData> filesData, {required List<String> fileName}) async {
-    final String? dir = await FilePicker.getDirectoryPath(
+    final Uri? dirUri = await FilePicker.pickDirectory(
       dialogTitle: 'Please select an output file:',
     );
 
-    if (dir == null) return;
+    if (dirUri == null) return;
+    final String dir = dirUri.toFilePath();
 
     for (var i = 0; i < filesData.length; i++) {
       final Uint8List uint8List = filesData[i].buffer.asUint8List();
@@ -412,9 +413,9 @@ class ShareImageCubit extends Cubit<ShareImageState> {
 
       final uint8List = byteData.buffer.asUint8List();
 
-      final hasAccess = await Gal.hasAccess();
-      if (!hasAccess) {
-        await Gal.requestAccess();
+      final hasPermission = await Gal.hasPermission();
+      if (!hasPermission) {
+        await Gal.requestPermission();
       }
 
       final tempDir = await getTemporaryDirectory();

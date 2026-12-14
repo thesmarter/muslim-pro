@@ -4,7 +4,7 @@ abstract class BackupRestoreState extends Equatable {
   const BackupRestoreState();
 
   @override
-  List<Object> get props => [];
+  List<Object> get props => [runtimeType];
 }
 
 class BackupRestoreInitial extends BackupRestoreState {}
@@ -17,7 +17,7 @@ class BackupRestoreSuccess extends BackupRestoreState {
   const BackupRestoreSuccess({required this.isExport});
 
   @override
-  List<Object> get props => [isExport];
+  List<Object> get props => [runtimeType, isExport];
 }
 
 class BackupRestoreFailure extends BackupRestoreState {
@@ -26,5 +26,5 @@ class BackupRestoreFailure extends BackupRestoreState {
   const BackupRestoreFailure({required this.isExport});
 
   @override
-  List<Object> get props => [isExport];
+  List<Object> get props => [runtimeType, isExport];
 }

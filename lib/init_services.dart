@@ -231,20 +231,18 @@ Future phoneDeviceBars() async {
 Future initWindowsManager() async {
   if (!PlatformExtension.isDesktop) return;
 
-  await windowManager.ensureInitialized();
+  final window = WindowManager.instance.getCurrent();
+  if (window == null) return;
 
-  final WindowOptions windowOptions = WindowOptions(
-    size: sl<UIRepo>().desktopWindowSize,
-    center: true,
-  );
-  await windowManager.waitUntilReadyToShow(windowOptions, () async {
-    await windowManager.setTitleBarStyle(
-      TitleBarStyle.hidden,
-      windowButtonVisibility: false,
-    );
-    await windowManager.show();
-    await windowManager.focus();
-  });
+  final size = sl<UIRepo>().desktopWindowSize;
+  if (size != null) {
+    window.setSize(size.toNative(), false);
+  }
+  window.center();
+  window.titleBarStyle = TitleBarStyle.hidden;
+  window.isWindowControlButtonsVisible = false;
+  window.show();
+  window.focus();
 }
 
 // ignore: unreachable_member
