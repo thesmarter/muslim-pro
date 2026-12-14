@@ -20,7 +20,12 @@ class AboutScreen extends StatelessWidget {
         children: [
           const SizedBox(height: 15),
           ListTile(
-            leading: Image.asset('assets/images/app_icon.png', scale: 3),
+            leading: Image.asset(
+              'assets/images/app_icon.png',
+              width: 40,
+              height: 40,
+              fit: BoxFit.contain,
+            ),
             title: Text(
               "${S.of(context).elmoslemProAppVersion} ${appVersionWithBuild()}",
             ),

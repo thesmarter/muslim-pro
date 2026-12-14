@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/bookmark/data/models/zikr_content_favourite.dart';
 import 'package:muslim/src/features/bookmark/data/models/zikr_title_favourite.dart';
+import 'package:muslim/src/features/duas/data/repository/duas_database_helper.dart';
 import 'package:muslim/src/features/fake_hadith/data/models/fake_hadith_read.dart';
 import 'package:muslim/src/features/fake_hadith/data/models/fake_haith.dart';
 import 'package:muslim/src/features/zikr_viewer/data/models/zikr_content.dart';
@@ -15,7 +16,9 @@ class UserDataDBHelper {
   /* ************* Variables ************* */
 
   static const String dbName = "data.db";
-  static const int dbVersion = 1;
+  // v2: added the `duas` table (default catalog + user-created duas).
+  // v3: added hadith_grade / reference_number / source_type columns to `duas`.
+  static const int dbVersion = 3;
 
   /* ************* Singleton Constructor ************* */
 
@@ -108,6 +111,9 @@ class UserDataDBHelper {
     (98, 1),    -- دخول السوق
     (107, 1);   -- فضل السلام على النبي
     ''');
+
+    /// Duas table (v2): default catalog + user-created duas.
+    await DuasDatabaseHelper.createTable(db);
   }
 
   /// On upgrade database version
@@ -115,7 +121,13 @@ class UserDataDBHelper {
     Database db,
     int oldVersion,
     int newVersion,
-  ) async {}
+  ) async {
+    if (oldVersion < 2) {
+      await DuasDatabaseHelper.createTable(db);
+    } else if (oldVersion < 3) {
+      await DuasDatabaseHelper.upgradeTable(db, oldVersion);
+    }
+  }
 
   /// On downgrade database version
   Future<void> _onDowngradeDatabase(

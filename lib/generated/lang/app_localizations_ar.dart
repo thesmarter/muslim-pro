@@ -1630,4 +1630,118 @@ class SAr extends S {
 
   @override
   String get zikrViewerRestoreSessionMsg => 'تم العثور على جلسة سابقة، هل تود استعادتها؟';
+
+  @override
+  String get duas => 'الأدعية';
+
+  @override
+  String get duasAll => 'الكل';
+
+  @override
+  String get duasAllCategories => 'كل التصنيفات';
+
+  @override
+  String duasCount(int count) {
+    return 'عدد الأدعية: $count';
+  }
+
+  @override
+  String get duasUpdated => 'تم تحديث الأدعية الافتراضية';
+
+  @override
+  String get searchInDuas => 'ابحث في الأدعية...';
+
+  @override
+  String get authenticDuas => 'أدعية مأثورة';
+
+  @override
+  String get myDuas => 'أدعيتي';
+
+  @override
+  String get addDua => 'إضافة دعاء';
+
+  @override
+  String get editDua => 'تعديل الدعاء';
+
+  @override
+  String get duaTitle => 'عنوان الدعاء';
+
+  @override
+  String get duaTitleHint => 'مثال: دعاء قضاء الحاجة';
+
+  @override
+  String get duaText => 'نص الدعاء';
+
+  @override
+  String get duaTextHint => 'اكتب نص الدعاء هنا...';
+
+  @override
+  String get duaCategory => 'التصنيف';
+
+  @override
+  String get duaCategoryGeneral => 'عام';
+
+  @override
+  String get duaCategoryAnxiety => 'الهم والحزن';
+
+  @override
+  String get duaCategoryProvision => 'الرزق وقضاء الدين';
+
+  @override
+  String get duaCategoryHealth => 'الصحة والشفاء';
+
+  @override
+  String get duaCategoryTravel => 'السفر';
+
+  @override
+  String get duaCategoryParents => 'الوالدان';
+
+  @override
+  String get duaCategoryForgiveness => 'الاستغفار والتوبة';
+
+  @override
+  String get duaFadl => 'فضل الدعاء';
+
+  @override
+  String get duaSource => 'المصدر';
+
+  @override
+  String get deleteDuaConfirm => 'هل تريد حذف هذا الدعاء نهائياً؟';
+
+  @override
+  String get noUserDuas => 'لا توجد أدعية خاصة بك بعد';
+
+  @override
+  String get noUserDuasDesc =>
+      'أضف أدعيتك الخاصة وستجدها هنا دائماً، حتى بعد تحديث الأدعية الافتراضية';
+
+  @override
+  String get noDuasFound => 'لا توجد نتائج مطابقة';
+
+  @override
+  String get noDuasFoundDesc => 'جرّب تغيير كلمة البحث أو التصنيف';
+
+  @override
+  String get shortFavoritesZikr => 'أذكاري';
+
+  @override
+  String get shortPrayerTimes => 'الصلاة';
+
+  @override
+  String get duaHadithGrade => 'درجة الحديث';
+
+  @override
+  String get duaReferenceNumber => 'رقم المرجع';
+
+  @override
+  String get duaSourceType => 'نوع المصدر';
+
+  @override
+  String get duaSourceTypeQuran => 'قرآن';
+
+  @override
+  String get duaSourceTypeHadith => 'حديث';
+
+  @override
+  String get duaSourceTypePersonal => 'دعاء شخصي';
 }

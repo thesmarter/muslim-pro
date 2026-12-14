@@ -3186,6 +3186,228 @@ abstract class S {
   /// In en, this message translates to:
   /// **'We found a previous session, would you like to restore it?'**
   String get zikrViewerRestoreSessionMsg;
+
+  /// No description provided for @duas.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas'**
+  String get duas;
+
+  /// No description provided for @duasAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get duasAll;
+
+  /// No description provided for @duasAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get duasAllCategories;
+
+  /// No description provided for @duasCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas count: {count}'**
+  String duasCount(int count);
+
+  /// No description provided for @duasUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Default duas updated'**
+  String get duasUpdated;
+
+  /// No description provided for @searchInDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Search duas...'**
+  String get searchInDuas;
+
+  /// No description provided for @authenticDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentic Duas'**
+  String get authenticDuas;
+
+  /// No description provided for @myDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'My Duas'**
+  String get myDuas;
+
+  /// No description provided for @addDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Dua'**
+  String get addDua;
+
+  /// No description provided for @editDua.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Dua'**
+  String get editDua;
+
+  /// No description provided for @duaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua title'**
+  String get duaTitle;
+
+  /// No description provided for @duaTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Dua for relief'**
+  String get duaTitleHint;
+
+  /// No description provided for @duaText.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua text'**
+  String get duaText;
+
+  /// No description provided for @duaTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the dua text here...'**
+  String get duaTextHint;
+
+  /// No description provided for @duaCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get duaCategory;
+
+  /// No description provided for @duaCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get duaCategoryGeneral;
+
+  /// No description provided for @duaCategoryAnxiety.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxiety & Sadness'**
+  String get duaCategoryAnxiety;
+
+  /// No description provided for @duaCategoryProvision.
+  ///
+  /// In en, this message translates to:
+  /// **'Provision & Debt'**
+  String get duaCategoryProvision;
+
+  /// No description provided for @duaCategoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health & Healing'**
+  String get duaCategoryHealth;
+
+  /// No description provided for @duaCategoryTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get duaCategoryTravel;
+
+  /// No description provided for @duaCategoryParents.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents'**
+  String get duaCategoryParents;
+
+  /// No description provided for @duaCategoryForgiveness.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgiveness'**
+  String get duaCategoryForgiveness;
+
+  /// No description provided for @duaFadl.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtue of the Dua'**
+  String get duaFadl;
+
+  /// No description provided for @duaSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get duaSource;
+
+  /// No description provided for @deleteDuaConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this dua permanently?'**
+  String get deleteDuaConfirm;
+
+  /// No description provided for @noUserDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal duas yet'**
+  String get noUserDuas;
+
+  /// No description provided for @noUserDuasDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own duas and they will stay here always, even after default duas updates'**
+  String get noUserDuasDesc;
+
+  /// No description provided for @noDuasFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching results'**
+  String get noDuasFound;
+
+  /// No description provided for @noDuasFoundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different keyword or category'**
+  String get noDuasFoundDesc;
+
+  /// No description provided for @shortFavoritesZikr.
+  ///
+  /// In en, this message translates to:
+  /// **'My Zikr'**
+  String get shortFavoritesZikr;
+
+  /// No description provided for @shortPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer'**
+  String get shortPrayerTimes;
+
+  /// No description provided for @duaHadithGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith grade'**
+  String get duaHadithGrade;
+
+  /// No description provided for @duaReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference number'**
+  String get duaReferenceNumber;
+
+  /// No description provided for @duaSourceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Source type'**
+  String get duaSourceType;
+
+  /// No description provided for @duaSourceTypeQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get duaSourceTypeQuran;
+
+  /// No description provided for @duaSourceTypeHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get duaSourceTypeHadith;
+
+  /// No description provided for @duaSourceTypePersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal dua'**
+  String get duaSourceTypePersonal;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

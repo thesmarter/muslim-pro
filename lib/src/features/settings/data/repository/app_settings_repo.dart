@@ -254,4 +254,32 @@ class AppSettingsRepo {
 
   Future<void> changeQuranAllowLandscape({required bool value}) =>
       box.write(_quranAllowLandscapeKey, value);
+
+  ///MARK:Duas Catalog Sync
+  /* ******* Duas catalog (remote defaults) sync state ******* */
+
+  static const String _duasCatalogVersionKey = "duasCatalogVersion";
+  static const String _duasLastSyncAtKey = "duasLastSyncAt";
+
+  /// Version of the default-duas catalog currently stored locally
+  /// (`'0'` = nothing synced/seeded yet). Stored as a dotted string
+  /// (`'1'`, `'1.1'`, …); values written by older builds as ints are
+  /// read back transparently.
+  String get duasCatalogVersion {
+    final dynamic raw = box.read(_duasCatalogVersionKey);
+    if (raw == null) return '0';
+    return raw.toString();
+  }
+
+  Future<void> changeDuasCatalogVersion({required String value}) =>
+      box.write(_duasCatalogVersionKey, value);
+
+  /// Last successful remote sync time (null = never synced).
+  DateTime? get duasLastSyncAt {
+    final String? raw = box.read(_duasLastSyncAtKey);
+    return raw == null ? null : DateTime.tryParse(raw);
+  }
+
+  Future<void> changeDuasLastSyncAt({required DateTime value}) =>
+      box.write(_duasLastSyncAtKey, value.toIso8601String());
 }

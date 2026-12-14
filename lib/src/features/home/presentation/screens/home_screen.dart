@@ -194,8 +194,16 @@ class _DashboardScreenState extends State<DashboardScreen>
     SystemNavigator.pop();
   }
 
+  List<int>? _previousArrangement;
+
   List<PersistentTabConfig> _cachedTabs(List<int> arrangement) {
-    final key = arrangement.join(',');
+    // The cache key must include everything captured by _buildTabs:
+    // arrangement, locale (tab titles) and theme colors.
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context);
+    final key =
+        '${arrangement.join(',')}|${locale.languageCode}'
+        '|${theme.brightness.name}|${theme.colorScheme.primary.toARGB32()}';
     if (_tabsCache == null || _tabsCacheKey != key) {
       _tabsCache = _buildTabs(arrangement);
       _tabsCacheKey = key;
@@ -205,22 +213,6 @@ class _DashboardScreenState extends State<DashboardScreen>
 
   List<PersistentTabConfig> _buildTabs(List<int> arrangement) {
     final colorScheme = Theme.of(context).colorScheme;
-
-    final icons = [
-      Icons.menu_book_rounded,
-      Icons.favorite_rounded,
-      Icons.star_rounded,
-      Icons.auto_stories_rounded,
-      Icons.access_time_rounded,
-    ];
-
-    final inactiveIcons = [
-      Icons.menu_book_outlined,
-      Icons.favorite_outline_rounded,
-      Icons.star_outline_rounded,
-      Icons.auto_stories_outlined,
-      Icons.access_time_outlined,
-    ];
 
     return List.generate(appDashboardTabs.length, (index) {
       final component = appDashboardTabs[arrangement[index]];
@@ -239,9 +231,11 @@ class _DashboardScreenState extends State<DashboardScreen>
       return PersistentTabConfig(
         screen: screen,
         item: ItemConfig(
-          icon: Icon(icons[index]),
-          inactiveIcon: Icon(inactiveIcons[index]),
-          title: component.title(context),
+          // Icon + label follow the tab's own identity (component), never
+          // its position — reordering tabs must carry icon and title along.
+          icon: Icon(component.icon),
+          inactiveIcon: Icon(component.inactiveIcon),
+          title: (component.shortTitle ?? component.title)(context),
           textStyle: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -313,6 +307,25 @@ class _DashboardScreenState extends State<DashboardScreen>
             if (mainTabIndex < 0) {
               return const Loading();
             }
+            // Keep the selected tab selected (by identity) when the user
+            // reorders tabs: the controller index refers to positions, so
+            // translate the previously selected component to its new index.
+            final previousArrangement = _previousArrangement;
+            if (previousArrangement != null &&
+                previousArrangement.join(',') != arrangement.join(',')) {
+              final selectedIndex = _navController.index;
+              if (selectedIndex >= 0 &&
+                  selectedIndex < previousArrangement.length) {
+                final selectedComponent = previousArrangement[selectedIndex];
+                final newIndex = arrangement.indexOf(selectedComponent);
+                if (newIndex >= 0 && newIndex != selectedIndex) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) _navController.jumpToTab(newIndex);
+                  });
+                }
+              }
+            }
+            _previousArrangement = List<int>.of(arrangement);
             return PopScope(
               canPop: false,
               onPopInvokedWithResult: (didPop, _) {

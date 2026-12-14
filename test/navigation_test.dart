@@ -175,4 +175,89 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(FloatingActionButton), findsOneWidget);
   });
+
+  WidgetDashboardHarness dashboardHarness({Locale locale = const Locale('en')}) {
+    return WidgetDashboardHarness(
+      mockHomeBloc: mockHomeBloc,
+      mockAlarmsBloc: mockAlarmsBloc,
+      mockThemeCubit: mockThemeCubit,
+      mockPrayerTimesBloc: mockPrayerTimesBloc,
+      locale: locale,
+    );
+  }
+
+  testWidgets(
+      'Reordering tabs: icon follows the tab, not its position',
+      (tester) async {
+    // Swap the first two tabs: favorites_content moves to position 0.
+    when(() => mockHomeBloc.state).thenReturn(HomeLoadedState(
+      titles: const [],
+      bookmarkedContents: const [],
+      isSearching: false,
+      dashboardArrangement: const [1, 0, 2, 3, 4, 5],
+      freqFilters: const [],
+      bookmarkedTitlesIds: const [],
+    ));
+
+    await tester.pumpWidget(dashboardHarness().build());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Position 0 now hosts favorites_content: its ACTIVE icon (favorite)
+    // and its label must show. With the old position-based bug, position 0
+    // kept the menu_book icon while showing the favorites label/screen.
+    expect(find.byIcon(Icons.favorite_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.menu_book_rounded), findsNothing);
+    expect(find.text('favorites'), findsOneWidget);
+  });
+
+  testWidgets('Tab labels update when the locale changes', (tester) async {
+    await tester.pumpWidget(dashboardHarness().build());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Index'), findsOneWidget);
+
+    // Same widget tree/state, new locale: cached tab titles must refresh.
+    await tester.pumpWidget(
+      dashboardHarness(locale: const Locale('ar')).build(),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('الفهرس'), findsOneWidget);
+    expect(find.text('Index'), findsNothing);
+  });
+}
+
+class WidgetDashboardHarness {
+  final MockHomeBloc mockHomeBloc;
+  final MockAlarmsBloc mockAlarmsBloc;
+  final MockThemeCubit mockThemeCubit;
+  final MockPrayerTimesBloc mockPrayerTimesBloc;
+  final Locale locale;
+
+  const WidgetDashboardHarness({
+    required this.mockHomeBloc,
+    required this.mockAlarmsBloc,
+    required this.mockThemeCubit,
+    required this.mockPrayerTimesBloc,
+    required this.locale,
+  });
+
+  Widget build() {
+    return MaterialApp(
+      localizationsDelegates: S.localizationsDelegates,
+      supportedLocales: S.supportedLocales,
+      locale: locale,
+      home: MultiBlocProvider(
+        providers: [
+          BlocProvider<HomeBloc>.value(value: mockHomeBloc),
+          BlocProvider<AlarmsBloc>.value(value: mockAlarmsBloc),
+          BlocProvider<ThemeCubit>.value(value: mockThemeCubit),
+          BlocProvider<PrayerTimesBloc>.value(value: mockPrayerTimesBloc),
+        ],
+        child: const DashboardScreen(),
+      ),
+    );
+  }
 }

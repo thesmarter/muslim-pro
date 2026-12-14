@@ -25,9 +25,7 @@ class HomeAppBar extends StatelessWidget {
           flexibleSpace: FlexibleSpaceBar(
             titlePadding: const EdgeInsetsDirectional.only(start: 102, bottom: 68),
             title: Text(
-              DateTime.now().hour < 12
-                  ? S.of(context).goodMorning
-                  : S.of(context).goodEvening,
+              DateTime.now().hour < 12 ? S.of(context).goodMorning : S.of(context).goodEvening,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
@@ -69,11 +67,14 @@ class HomeAppBar extends StatelessWidget {
                   title: S.of(context).showcaseTourWelcomeTitle,
                   description: S.of(context).showcaseTourWelcomeDesc,
                   targetShapeBorder: const CircleBorder(),
-                  child: Padding(
-                    padding: const EdgeInsets.all(7),
-                    child: Image.asset(
-                      'assets/images/app_icon.png',
-                      fit: BoxFit.cover,
+                  child: Center(
+                    child: SizedBox(
+                      width: 42,
+                      height: 42,
+                      child: Image.asset(
+                        'assets/images/app_icon.png',
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 )

@@ -43,7 +43,12 @@ class _UIAppBarState extends State<UIAppBar> {
                         alignment: AlignmentDirectional.centerStart,
                         child: Padding(
                           padding: const EdgeInsets.all(10),
-                          child: Image.asset("assets/images/app_icon.png"),
+                          child: Image.asset(
+                            "assets/images/app_icon.png",
+                            width: 32,
+                            height: 32,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                       ),
                       Align(

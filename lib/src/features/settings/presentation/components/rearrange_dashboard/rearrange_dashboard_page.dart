@@ -26,14 +26,15 @@ class RearrangeDashboardPage extends StatelessWidget {
           ),
           body: ReorderableListView.builder(
             itemBuilder: (context, index) {
+              final component =
+                  appDashboardTabs[state.dashboardArrangement[index]];
               return ListTile(
-                key: Key("$index"),
-                title: Text(
-                  appDashboardTabs[state.dashboardArrangement[index]].title(
-                    context,
-                  ),
-                ),
-                trailing: const Icon(Icons.horizontal_rule),
+                // Key by stable tab id (not position) so Flutter tracks the
+                // row correctly while dragging/reordering.
+                key: ValueKey(component.id),
+                leading: Icon(component.icon),
+                title: Text(component.title(context)),
+                trailing: const Icon(Icons.drag_handle),
               );
             },
             itemCount: state.dashboardArrangement.length,

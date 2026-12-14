@@ -79,4 +79,14 @@ const String kOrgEmail = "elteyab@smart.sd";
 const String kOrgGithub = "https://github.com/thesmarter/muslim-pro";
 const String kOrgWebsite = "https://muslimpro.smart.sd/";
 
+/// Remote catalog of the default (authentic) duas, hosted on the project's
+/// public GitHub repository. The bundled copy in [kDuasBundledAsset] is the
+/// offline fallback; the remote file wins whenever its `version` is newer.
+const String kDuasRemoteUrl =
+    "https://raw.githubusercontent.com/thesmarter/muslim-pro/main/duas/default_duas.json";
+
+/// Bundled seed of the default duas shipped with the app (works offline on
+/// first launch, before any remote sync happens).
+const String kDuasBundledAsset = "assets/duas/default_duas.json";
+
 const String kDateTimeHumanFormat = "EEEE,  d MMMM y  h:mm a";

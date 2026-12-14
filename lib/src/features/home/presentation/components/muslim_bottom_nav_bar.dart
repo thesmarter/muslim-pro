@@ -1,8 +1,18 @@
 import 'dart:ui';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
+/// Custom bottom navigation bar.
+///
+/// Design rules (M3-aligned, built for up to 6 tabs):
+/// - Every item gets an equal share of the width (`Expanded`), so selecting
+///   a tab never pushes its neighbours around.
+/// - Icon + label are always visible (11sp, one line); the selected item is
+///   highlighted with an animated pill, its icon and a bold label.
+/// - Items are real buttons: ripple feedback, tooltip, accessibility
+///   semantics (`button` + `selected` + label) and a light haptic tick.
 class MuslimBottomNavBar extends StatelessWidget {
   const MuslimBottomNavBar({
     required this.navBarConfig,
@@ -21,15 +31,28 @@ class MuslimBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final navTheme = theme.bottomNavigationBarTheme;
     final brightness = theme.brightness;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     final surfaceAlpha = brightness == Brightness.dark ? 0.85 : 0.92;
+    final selectedColor = navTheme.selectedItemColor ?? colorScheme.primary;
+    final unselectedColor =
+        navTheme.unselectedItemColor ??
+        colorScheme.onSurfaceVariant.withValues(alpha: 0.75);
 
     return DecoratedNavBar(
       decoration: NavBarDecoration(
+        // DecoratedNavBar adds its own padding (default 5) which would
+        // squeeze the icon+label column inside the fixed bar height.
+        padding: EdgeInsets.zero,
         color: colorScheme.surface.withValues(alpha: surfaceAlpha),
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(24),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        border: Border(
+          top: BorderSide(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+            width: 0.5,
+          ),
         ),
         boxShadow: [
           BoxShadow(
@@ -42,21 +65,30 @@ class MuslimBottomNavBar extends StatelessWidget {
         ],
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
       ),
-      height: height,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: List.generate(navBarConfig.items.length, (index) {
-            final isSelected = navBarConfig.selectedIndex == index;
-            return _NavBarItem(
-              item: navBarConfig.items[index],
-              isSelected: isSelected,
-              colorScheme: colorScheme,
-              animationProperties: itemAnimationProperties,
-              onTap: () => navBarConfig.onItemSelected(index),
-            );
-          }),
+      // Keep a constant content height and grow for the gesture-bar inset.
+      height: height + bottomInset,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: Row(
+            children: List.generate(navBarConfig.items.length, (index) {
+              final isSelected = navBarConfig.selectedIndex == index;
+              return Expanded(
+                child: _NavBarItem(
+                  item: navBarConfig.items[index],
+                  isSelected: isSelected,
+                  selectedColor: selectedColor,
+                  unselectedColor: unselectedColor,
+                  animationProperties: itemAnimationProperties,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    navBarConfig.onItemSelected(index);
+                  },
+                ),
+              );
+            }),
+          ),
         ),
       ),
     );
@@ -67,65 +99,82 @@ class _NavBarItem extends StatelessWidget {
   const _NavBarItem({
     required this.item,
     required this.isSelected,
-    required this.colorScheme,
+    required this.selectedColor,
+    required this.unselectedColor,
     required this.animationProperties,
     required this.onTap,
   });
 
   final ItemConfig item;
   final bool isSelected;
-  final ColorScheme colorScheme;
+  final Color selectedColor;
+  final Color unselectedColor;
   final ItemAnimation animationProperties;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
-        duration: animationProperties.duration,
-        curve: animationProperties.curve,
-        padding: EdgeInsets.symmetric(
-          horizontal: isSelected ? 16 : 12,
-          vertical: 8,
-        ),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? colorScheme.primary.withValues(alpha: 0.12)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              child: IconTheme(
-                key: ValueKey<bool>(isSelected),
-                data: IconThemeData(
-                  size: isSelected ? 26 : 24,
-                  color: isSelected
-                      ? colorScheme.primary
-                      : colorScheme.onSurface.withValues(alpha: 0.55),
-                ),
-                child: isSelected ? item.icon : item.inactiveIcon,
+    final title = item.title;
+    final labelColor = isSelected ? selectedColor : unselectedColor;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Tooltip(
+        message: title ?? '',
+        child: Semantics(
+          button: true,
+          selected: isSelected,
+          label: title,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(18),
+            child: AnimatedContainer(
+              duration: animationProperties.duration,
+              curve: animationProperties.curve,
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? selectedColor.withValues(alpha: 0.14)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    transitionBuilder: (child, animation) =>
+                        ScaleTransition(scale: animation, child: child),
+                    child: IconTheme(
+                      key: ValueKey<bool>(isSelected),
+                      data: IconThemeData(
+                        size: isSelected ? 24 : 22,
+                        color: labelColor,
+                      ),
+                      child: isSelected ? item.icon : item.inactiveIcon,
+                    ),
+                  ),
+                  if (title != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      title,
+                      style: item.textStyle.copyWith(
+                        fontSize: 11,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: labelColor,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ],
               ),
             ),
-            if (isSelected && item.title != null) ...[
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  item.title!,
-                  style: item.textStyle.apply(
-                    color: colorScheme.primary,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );

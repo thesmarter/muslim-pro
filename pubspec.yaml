@@ -108,6 +108,7 @@ flutter:
     - assets/sounds/azkar/
     - assets/sounds/azhan/
     - assets/db/
+    - assets/duas/
 
   fonts:
     - family: Uthmanic

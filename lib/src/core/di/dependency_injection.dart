@@ -13,6 +13,8 @@ import 'package:muslim/src/features/azkar_filters/presentation/controller/cubit/
 import 'package:muslim/src/features/backup_restore/data/repository/backup_restore_repo.dart';
 import 'package:muslim/src/features/backup_restore/presentation/controller/cubit/backup_restore_cubit.dart';
 import 'package:muslim/src/features/bookmark/presentation/controller/bloc/bookmark_bloc.dart';
+import 'package:muslim/src/features/duas/data/repository/duas_repo.dart';
+import 'package:muslim/src/features/duas/presentation/controller/cubit/duas_cubit.dart';
 import 'package:muslim/src/features/effects_manager/data/repository/effects_manager_repo.dart';
 import 'package:muslim/src/features/effects_manager/presentation/controller/effects_manager.dart';
 import 'package:muslim/src/features/fake_hadith/data/repository/fake_hadith_database_helper.dart';
@@ -71,6 +73,7 @@ Future<void> initSL() async {
   sl.registerLazySingleton(() => SearchRepo(sl()));
   sl.registerLazySingleton(() => ZikrAudioPlayerRepo(sl()));
   sl.registerLazySingleton(() => UpdateRepo());
+  sl.registerLazySingleton(() => DuasRepo(sl(), sl()));
   sl.registerLazySingleton(() => PrayerTimesRepo());
   sl.registerLazySingleton(() => AdhanAudioService());
   sl.registerLazySingleton(() => CountdownNotificationService());
@@ -121,6 +124,7 @@ Future<void> initSL() async {
   sl.registerLazySingleton(() => PrayerTimesBloc(sl()));
   sl.registerLazySingleton(() => BackupRestoreCubit(repo: sl()));
   sl.registerLazySingleton(() => UpdateCubit(sl(), sl()));
+  sl.registerLazySingleton(() => DuasCubit(sl()));
 
   /// Factory BLoC
   sl.registerFactory(() => OnboardCubit(sl(), sl()));

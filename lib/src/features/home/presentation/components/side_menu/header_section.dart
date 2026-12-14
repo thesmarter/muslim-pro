@@ -38,7 +38,7 @@ class HeaderSection extends StatelessWidget {
                 children: [
                   Image.asset(
                     'assets/images/app_icon.png',
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                     width: 50,
                     height: 50,
                   ),

@@ -1643,4 +1643,118 @@ class SFr extends S {
   @override
   String get zikrViewerRestoreSessionMsg =>
       'Nous avons trouvé une session précédente, souhaitez-vous la restaurer ?';
+
+  @override
+  String get duas => 'Invocations';
+
+  @override
+  String get duasAll => 'Tout';
+
+  @override
+  String get duasAllCategories => 'Toutes les catégories';
+
+  @override
+  String duasCount(int count) {
+    return 'Nombre d\'invocations : $count';
+  }
+
+  @override
+  String get duasUpdated => 'Invocations par défaut mises à jour';
+
+  @override
+  String get searchInDuas => 'Rechercher dans les invocations...';
+
+  @override
+  String get authenticDuas => 'Invocations authentiques';
+
+  @override
+  String get myDuas => 'Mes invocations';
+
+  @override
+  String get addDua => 'Ajouter une invocation';
+
+  @override
+  String get editDua => 'Modifier l\'invocation';
+
+  @override
+  String get duaTitle => 'Titre de l\'invocation';
+
+  @override
+  String get duaTitleHint => 'ex. Invocation pour les dettes';
+
+  @override
+  String get duaText => 'Texte de l\'invocation';
+
+  @override
+  String get duaTextHint => 'Écrivez le texte de l\'invocation ici...';
+
+  @override
+  String get duaCategory => 'Catégorie';
+
+  @override
+  String get duaCategoryGeneral => 'Général';
+
+  @override
+  String get duaCategoryAnxiety => 'Anxiété et tristesse';
+
+  @override
+  String get duaCategoryProvision => 'Subsistance et dettes';
+
+  @override
+  String get duaCategoryHealth => 'Santé et guérison';
+
+  @override
+  String get duaCategoryTravel => 'Voyage';
+
+  @override
+  String get duaCategoryParents => 'Parents';
+
+  @override
+  String get duaCategoryForgiveness => 'Pardon';
+
+  @override
+  String get duaFadl => 'Mérite de l\'invocation';
+
+  @override
+  String get duaSource => 'Source';
+
+  @override
+  String get deleteDuaConfirm => 'Supprimer définitivement cette invocation ?';
+
+  @override
+  String get noUserDuas => 'Aucune invocation personnelle pour le moment';
+
+  @override
+  String get noUserDuasDesc =>
+      'Ajoutez vos propres invocations, elles resteront ici même après la mise à jour des invocations par défaut';
+
+  @override
+  String get noDuasFound => 'Aucun résultat correspondant';
+
+  @override
+  String get noDuasFoundDesc => 'Essayez un autre mot-clé ou une autre catégorie';
+
+  @override
+  String get shortFavoritesZikr => 'Mon Zikr';
+
+  @override
+  String get shortPrayerTimes => 'Prière';
+
+  @override
+  String get duaHadithGrade => 'Degré du hadith';
+
+  @override
+  String get duaReferenceNumber => 'Numéro de référence';
+
+  @override
+  String get duaSourceType => 'Type de source';
+
+  @override
+  String get duaSourceTypeQuran => 'Coran';
+
+  @override
+  String get duaSourceTypeHadith => 'Hadith';
+
+  @override
+  String get duaSourceTypePersonal => 'Invocation personnelle';
 }

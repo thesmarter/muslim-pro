@@ -1634,4 +1634,118 @@ class STr extends S {
   @override
   String get zikrViewerRestoreSessionMsg =>
       'Önceki bir oturum bulundu, geri yüklemek ister misiniz?';
+
+  @override
+  String get duas => 'Dualar';
+
+  @override
+  String get duasAll => 'Tümü';
+
+  @override
+  String get duasAllCategories => 'Tüm kategoriler';
+
+  @override
+  String duasCount(int count) {
+    return 'Dua sayısı: $count';
+  }
+
+  @override
+  String get duasUpdated => 'Varsayılan dualar güncellendi';
+
+  @override
+  String get searchInDuas => 'Dualarda ara...';
+
+  @override
+  String get authenticDuas => 'Sahih Dualar';
+
+  @override
+  String get myDuas => 'Dualarım';
+
+  @override
+  String get addDua => 'Dua Ekle';
+
+  @override
+  String get editDua => 'Duayı Düzenle';
+
+  @override
+  String get duaTitle => 'Dua başlığı';
+
+  @override
+  String get duaTitleHint => 'örn. Borç için dua';
+
+  @override
+  String get duaText => 'Dua metni';
+
+  @override
+  String get duaTextHint => 'Dua metnini buraya yazın...';
+
+  @override
+  String get duaCategory => 'Kategori';
+
+  @override
+  String get duaCategoryGeneral => 'Genel';
+
+  @override
+  String get duaCategoryAnxiety => 'Kaygı ve Üzüntü';
+
+  @override
+  String get duaCategoryProvision => 'Rızık ve Borç';
+
+  @override
+  String get duaCategoryHealth => 'Sağlık ve Şifa';
+
+  @override
+  String get duaCategoryTravel => 'Yolculuk';
+
+  @override
+  String get duaCategoryParents => 'Anne Baba';
+
+  @override
+  String get duaCategoryForgiveness => 'Bağışlanma';
+
+  @override
+  String get duaFadl => 'Duanın Fazileti';
+
+  @override
+  String get duaSource => 'Kaynak';
+
+  @override
+  String get deleteDuaConfirm => 'Bu dua kalıcı olarak silinsin mi?';
+
+  @override
+  String get noUserDuas => 'Henüz kişisel duanız yok';
+
+  @override
+  String get noUserDuasDesc =>
+      'Kendi dualarınızı ekleyin; varsayılan dualar güncellense bile burada kalırlar';
+
+  @override
+  String get noDuasFound => 'Eşleşen sonuç yok';
+
+  @override
+  String get noDuasFoundDesc => 'Farklı bir kelime veya kategori deneyin';
+
+  @override
+  String get shortFavoritesZikr => 'Zikrim';
+
+  @override
+  String get shortPrayerTimes => 'Namaz';
+
+  @override
+  String get duaHadithGrade => 'Hadis derecesi';
+
+  @override
+  String get duaReferenceNumber => 'Referans numarası';
+
+  @override
+  String get duaSourceType => 'Kaynak türü';
+
+  @override
+  String get duaSourceTypeQuran => 'Kur\'an';
+
+  @override
+  String get duaSourceTypeHadith => 'Hadis';
+
+  @override
+  String get duaSourceTypePersonal => 'Kişisel dua';
 }

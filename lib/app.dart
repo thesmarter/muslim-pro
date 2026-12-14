@@ -13,6 +13,7 @@ import 'package:muslim/src/features/alarms_manager/presentation/controller/bloc/
 import 'package:muslim/src/features/azkar_filters/presentation/controller/cubit/azkar_filters_cubit.dart';
 import 'package:muslim/src/features/backup_restore/presentation/controller/cubit/backup_restore_cubit.dart';
 import 'package:muslim/src/features/bookmark/presentation/controller/bloc/bookmark_bloc.dart';
+import 'package:muslim/src/features/duas/presentation/controller/cubit/duas_cubit.dart';
 import 'package:muslim/src/features/home/presentation/controller/bloc/home_bloc.dart';
 import 'package:muslim/src/features/home/presentation/screens/home_screen.dart';
 import 'package:muslim/src/features/home_search/presentation/controller/cubit/search_cubit.dart';
@@ -125,6 +126,7 @@ class AppState extends State<App> {
         BlocProvider(create: (_) => sl<BackupRestoreCubit>()),
         BlocProvider(create: (_) => sl<UpdateCubit>()),
         BlocProvider(create: (_) => sl<PrayerTimesBloc>()),
+        BlocProvider(create: (_) => sl<DuasCubit>()),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, state) {

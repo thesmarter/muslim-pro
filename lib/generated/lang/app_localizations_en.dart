@@ -1632,4 +1632,118 @@ class SEn extends S {
   @override
   String get zikrViewerRestoreSessionMsg =>
       'We found a previous session, would you like to restore it?';
+
+  @override
+  String get duas => 'Duas';
+
+  @override
+  String get duasAll => 'All';
+
+  @override
+  String get duasAllCategories => 'All categories';
+
+  @override
+  String duasCount(int count) {
+    return 'Duas count: $count';
+  }
+
+  @override
+  String get duasUpdated => 'Default duas updated';
+
+  @override
+  String get searchInDuas => 'Search duas...';
+
+  @override
+  String get authenticDuas => 'Authentic Duas';
+
+  @override
+  String get myDuas => 'My Duas';
+
+  @override
+  String get addDua => 'Add Dua';
+
+  @override
+  String get editDua => 'Edit Dua';
+
+  @override
+  String get duaTitle => 'Dua title';
+
+  @override
+  String get duaTitleHint => 'e.g. Dua for relief';
+
+  @override
+  String get duaText => 'Dua text';
+
+  @override
+  String get duaTextHint => 'Write the dua text here...';
+
+  @override
+  String get duaCategory => 'Category';
+
+  @override
+  String get duaCategoryGeneral => 'General';
+
+  @override
+  String get duaCategoryAnxiety => 'Anxiety & Sadness';
+
+  @override
+  String get duaCategoryProvision => 'Provision & Debt';
+
+  @override
+  String get duaCategoryHealth => 'Health & Healing';
+
+  @override
+  String get duaCategoryTravel => 'Travel';
+
+  @override
+  String get duaCategoryParents => 'Parents';
+
+  @override
+  String get duaCategoryForgiveness => 'Forgiveness';
+
+  @override
+  String get duaFadl => 'Virtue of the Dua';
+
+  @override
+  String get duaSource => 'Source';
+
+  @override
+  String get deleteDuaConfirm => 'Delete this dua permanently?';
+
+  @override
+  String get noUserDuas => 'No personal duas yet';
+
+  @override
+  String get noUserDuasDesc =>
+      'Add your own duas and they will stay here always, even after default duas updates';
+
+  @override
+  String get noDuasFound => 'No matching results';
+
+  @override
+  String get noDuasFoundDesc => 'Try a different keyword or category';
+
+  @override
+  String get shortFavoritesZikr => 'My Zikr';
+
+  @override
+  String get shortPrayerTimes => 'Prayer';
+
+  @override
+  String get duaHadithGrade => 'Hadith grade';
+
+  @override
+  String get duaReferenceNumber => 'Reference number';
+
+  @override
+  String get duaSourceType => 'Source type';
+
+  @override
+  String get duaSourceTypeQuran => 'Quran';
+
+  @override
+  String get duaSourceTypeHadith => 'Hadith';
+
+  @override
+  String get duaSourceTypePersonal => 'Personal dua';
 }
