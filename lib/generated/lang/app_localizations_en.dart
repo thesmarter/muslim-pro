@@ -467,6 +467,9 @@ class SEn extends S {
   String get elmoslemProAppVersion => 'Elmoslem Pro App Version';
 
   @override
+  String get splashTagline => 'Your Athkar, Quran & Prayers';
+
+  @override
   String get enableAzkarFilters => 'Enable Azkar filters';
 
   @override

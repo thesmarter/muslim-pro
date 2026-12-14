@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,20 +44,34 @@ class App extends StatefulWidget {
 
 class AppState extends State<App> {
   bool _migrationDialogShown = false;
-  bool _showSplash = true;
   Timer? _splashTimer;
+  Timer? _splashSafetyTimer;
 
-  static const Duration _splashDuration = Duration(milliseconds: 1400);
+  /// True once the designed splash has been visible for its minimum time.
+  bool _splashElapsed = false;
+
+  /// True when the safety cap is hit: never trap the user behind the splash.
+  bool _splashSkipped = false;
+
+  /// How long the splash must stay on screen once it is actually painted.
+  ///
+  /// The timer is re-armed from the first *rasterized* frame: on a cold start
+  /// the engine can take seconds before presenting its first frame (shader
+  /// compilation, debug mode), so a timer started in [initState] expired
+  /// before the splash was ever visible — the splash appeared to be skipped.
+  static const Duration _splashMinVisible = Duration(milliseconds: 1500);
+
+  /// Hard cap so a slow or failed data load can never block the app.
+  static const Duration _splashMaxVisible = Duration(seconds: 8);
 
   @override
   void initState() {
     super.initState();
     _initNotifications();
-    _splashTimer = Timer(_splashDuration, () {
-      if (mounted) {
-        setState(() => _showSplash = false);
-      }
-    });
+    // Fallback (and widget-test) timer; re-armed on the first painted frame.
+    _splashTimer = Timer(_splashMinVisible, _markSplashElapsed);
+    _splashSafetyTimer = Timer(_splashMaxVisible, _skipSplash);
+    WidgetsBinding.instance.addTimingsCallback(_onFrameTimings);
     Future.delayed(const Duration(seconds: 6), () {
       try {
         App.navigatorKey.currentContext?.read<UpdateCubit>().checkForUpdate();
@@ -64,9 +79,36 @@ class AppState extends State<App> {
     });
   }
 
+  void _onFrameTimings(List<ui.FrameTiming> timings) {
+    final painted = timings.any(
+      (timing) => timing.timestampInMicroseconds(ui.FramePhase.rasterFinish) > 0,
+    );
+    if (!painted) return;
+    WidgetsBinding.instance.removeTimingsCallback(_onFrameTimings);
+    if (_splashElapsed) return;
+    // Restart the minimum visible time from the moment pixels reached screen.
+    _splashTimer?.cancel();
+    _splashTimer = Timer(_splashMinVisible, _markSplashElapsed);
+  }
+
+  void _markSplashElapsed() {
+    if (!mounted || _splashElapsed) return;
+    setState(() => _splashElapsed = true);
+  }
+
+  void _skipSplash() {
+    if (!mounted || _splashSkipped) return;
+    setState(() {
+      _splashElapsed = true;
+      _splashSkipped = true;
+    });
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeTimingsCallback(_onFrameTimings);
     _splashTimer?.cancel();
+    _splashSafetyTimer?.cancel();
     super.dispose();
   }
 
@@ -109,6 +151,22 @@ class AppState extends State<App> {
     }
   }
 
+  /// Whether the first screen after the splash needs the home dashboard data.
+  bool get _needsHomeData {
+    final settings = sl<AppSettingsRepo>();
+    return settings.isLanguageChosen && settings.currentVersion == sl<PackageInfo>().version;
+  }
+
+  /// The first real screen shown once the splash is gone.
+  Widget _firstScreen() {
+    final settings = sl<AppSettingsRepo>();
+    if (!settings.isLanguageChosen) return const LanguageSelectionScreen();
+    if (settings.currentVersion != sl<PackageInfo>().version) {
+      return const OnBoardingScreen();
+    }
+    return const HomeScreen();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -120,7 +178,12 @@ class AppState extends State<App> {
         BlocProvider(
           create: (_) => sl<BookmarkBloc>()..add(BookmarkStartEvent()),
         ),
-        BlocProvider(create: (_) => sl<HomeBloc>()..add(const HomeStartEvent())),
+        BlocProvider(
+          // Eager: load the dashboard while the splash is on screen so the
+          // splash hands over to a ready home instead of a bare spinner.
+          lazy: false,
+          create: (_) => sl<HomeBloc>()..add(const HomeStartEvent()),
+        ),
         BlocProvider(create: (context) => sl<SearchCubit>()..start()),
         BlocProvider(create: (_) => sl<ZikrAudioPlayerCubit>()),
         BlocProvider(create: (_) => sl<BackupRestoreCubit>()),
@@ -195,23 +258,34 @@ class AppState extends State<App> {
                 ),
               );
             },
-            home: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 450),
-              child: _showSplash
-                  ? KeyedSubtree(
-                      key: const ValueKey('splash'),
-                      child: AutoSplashScreen(
-                        brightnessMode: _splashBrightnessMode(state.themeBrightnessMode),
-                      ),
-                    )
-                  : KeyedSubtree(
-                      key: const ValueKey('home'),
-                      child: !sl<AppSettingsRepo>().isLanguageChosen
-                          ? const LanguageSelectionScreen()
-                          : sl<AppSettingsRepo>().currentVersion != sl<PackageInfo>().version
-                          ? const OnBoardingScreen()
-                          : const HomeScreen(),
-                    ),
+            home: BlocBuilder<HomeBloc, HomeState>(
+              builder: (context, homeState) {
+                // Keep the designed splash up until the first screen has its
+                // data, otherwise a plain loading spinner flashes right after
+                // it (cold start DB work).
+                final homeReady = !_needsHomeData || homeState is HomeLoadedState;
+                final showSplash = !_splashSkipped && (!_splashElapsed || !homeReady);
+
+                return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 450),
+                  child: showSplash
+                      ? KeyedSubtree(
+                          key: const ValueKey('splash'),
+                          // Builder: localizations only exist below MaterialApp.
+                          child: Builder(
+                            builder: (context) => AutoSplashScreen(
+                              brightnessMode: _splashBrightnessMode(state.themeBrightnessMode),
+                              appTitle: S.of(context).elmoslemPro,
+                              tagline: S.of(context).splashTagline,
+                            ),
+                          ),
+                        )
+                      : KeyedSubtree(
+                          key: const ValueKey('home'),
+                          child: _firstScreen(),
+                        ),
+                );
+              },
             ),
           );
         },

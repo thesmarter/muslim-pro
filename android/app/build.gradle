@@ -14,6 +14,7 @@ if (keystorePropertiesFile.exists()) {
 android {
     namespace "com.detatech.Azkar"
     compileSdkVersion flutter.compileSdkVersion
+//    compileSdkVersion 37
     // ndkVersion flutter.ndkVersion
     ndkVersion = "28.2.13676358"
 

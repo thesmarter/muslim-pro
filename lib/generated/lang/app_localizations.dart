@@ -979,6 +979,12 @@ abstract class S {
   /// **'Elmoslem Pro App Version'**
   String get elmoslemProAppVersion;
 
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Athkar, Quran & Prayers'**
+  String get splashTagline;
+
   /// No description provided for @enableAzkarFilters.
   ///
   /// In en, this message translates to:

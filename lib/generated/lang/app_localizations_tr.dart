@@ -468,6 +468,9 @@ class STr extends S {
   String get elmoslemProAppVersion => 'Hisnü\'l Müslim Uygulama Sürümü';
 
   @override
+  String get splashTagline => 'Zikirleriniz, Kur\'an\'ınız ve Dualarınız';
+
+  @override
   String get enableAzkarFilters => 'Zikir filtrelerini etkinleştir';
 
   @override

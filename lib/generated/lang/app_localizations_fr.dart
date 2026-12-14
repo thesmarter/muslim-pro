@@ -469,6 +469,9 @@ class SFr extends S {
   String get elmoslemProAppVersion => 'Version de l\'application Elmoslem Pro';
 
   @override
+  String get splashTagline => 'Vos invocations, Coran et Prières';
+
+  @override
   String get enableAzkarFilters => 'Activer les filtres Azkar';
 
   @override

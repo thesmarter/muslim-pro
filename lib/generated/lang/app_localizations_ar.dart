@@ -468,6 +468,9 @@ class SAr extends S {
   String get elmoslemProAppVersion => 'تطبيق المسلم برو الإصدار';
 
   @override
+  String get splashTagline => 'أذكارك، قرآنك، صلاتك';
+
+  @override
   String get enableAzkarFilters => 'تفعيل تصفية الأذكار';
 
   @override
