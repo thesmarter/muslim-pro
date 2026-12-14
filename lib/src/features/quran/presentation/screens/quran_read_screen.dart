@@ -152,7 +152,7 @@ class _QuranReadScreenState extends State<QuranReadScreen> {
       ayahTafsirInlineStyle: QuranLibraryStyles.ayahTafsirInline(context, isDark: isDark),
       topBottomQuranStyle: QuranLibraryStyles.topBottom(context, isDark: isDark),
       bannerStyle: QuranLibraryStyles.banner(isDark: isDark),
-      basmalaStyle: QuranLibraryStyles.basmala(context),
+      basmalaStyle: QuranLibraryStyles.basmala(context, isDark: isDark),
       snackBarStyle: QuranLibraryStyles.snackBar(context, isDark: isDark),
       downloadFontsDialogStyle: QuranLibraryStyles.downloadFontsDialog(context, isDark: isDark),
     );

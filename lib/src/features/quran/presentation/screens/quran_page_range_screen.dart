@@ -55,7 +55,7 @@ class QuranPageRangeScreen extends StatelessWidget {
         ayahIconColor: scheme.primary,
         appIconUrlForPlayAudioInBackground: 'assets/images/app_icon.png',
         bannerStyle: QuranLibraryStyles.banner(isDark: isDark),
-        basmalaStyle: QuranLibraryStyles.basmala(context),
+        basmalaStyle: QuranLibraryStyles.basmala(context, isDark: isDark),
         surahInfoStyle: QuranLibraryStyles.surahInfo(context, isDark: isDark),
         ayahStyle: QuranLibraryStyles.ayahAudio(context, isDark: isDark),
         surahStyle: QuranLibraryStyles.surahAudio(context, isDark: isDark),

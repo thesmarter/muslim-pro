@@ -216,9 +216,15 @@ abstract final class QuranLibraryStyles {
 
   static BannerStyle banner({required bool isDark}) => BannerStyle.defaults(isDark: isDark);
 
-  static BasmalaStyle basmala(BuildContext context) => BasmalaStyle(
-    basmalaColor: Theme.of(context).colorScheme.onSurface,
-  );
+  /// Basmala style must go through the library's own factory: passing a
+  /// hand-built `BasmalaStyle` with a null `basmalaFontSize` bypasses the
+  /// library's scaled defaults in `page_build` and falls back to a raw
+  /// 50px font (plus 24px vertical padding) in `bsmallah_widget`, which
+  /// blows up mid-page basmalas (e.g. Al-Kahf on p.293) and squeezes the
+  /// remaining verses. `downloadFonts` gives 20.sp portrait / 60.sp
+  /// landscape with 0 padding and a theme-aware colour.
+  static BasmalaStyle basmala(BuildContext context, {required bool isDark}) =>
+      BasmalaStyle.downloadFonts(isDark: isDark, context: context);
 
   static TopBottomQuranStyle topBottom(
     BuildContext context, {
