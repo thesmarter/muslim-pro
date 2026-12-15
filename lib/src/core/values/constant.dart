@@ -75,9 +75,16 @@ final List<double> kShareImageQualityList = [1.0, 1.5, 2.0, 2.5, 3];
 
 const String kEstaaza = "أَعُوذُ بِاَللَّهِ مِنْ الشَّيْطَانِ الرَّجِيمِ";
 const String kArBasmallah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
-const String kOrgEmail = "elteyab@smart.sd";
+const String kOrgEmail = "mpro@smart.sd";
+
+/// Official Telegram bot for contacting the team / reporting issues.
+const String kTelegramBotUsername = "@smart249_bot";
+const String kTelegramBotUrl = "https://t.me/smart249_bot";
 const String kOrgGithub = "https://github.com/thesmarter/muslim-pro";
 const String kOrgWebsite = "https://muslimpro.smart.sd/";
+
+/// Privacy policy document, published in the public repository.
+const String kPrivacyPolicyUrl = "https://github.com/thesmarter/muslim-pro/blob/main/PRIVACY.md";
 
 /// Remote catalog of the default (authentic) duas, hosted on the project's
 /// public GitHub repository. The bundled copy in [kDuasBundledAsset] is the

@@ -19,6 +19,25 @@ class SEn extends S {
   String get aboutUs => 'About Us';
 
   @override
+  String get aboutAppDescription =>
+      'Elmoslem Pro is a free Islamic companion app: read the Holy Quran in the Madinah Mushaf with tafsir, translation and word-by-word meanings, follow daily azkar and authentic duas, track prayer times with adhan, use the tasbeeh counter, and check your recitation with AI Tasmee — all with strong offline support and no ads.';
+
+  @override
+  String get sourcesAndCredits => 'Sources & Credits';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get privacyPolicyDesc => 'How the app handles your data';
+
+  @override
+  String get quickLinks => 'Quick Links';
+
+  @override
+  String get telegramBot => 'Telegram Bot';
+
+  @override
   String get activate => 'Activate';
 
   @override
@@ -74,6 +93,21 @@ class SEn extends S {
 
   @override
   String get appLanguage => 'App Language';
+
+  @override
+  String get chooseLanguageTitle => 'Choose Your Language';
+
+  @override
+  String get chooseLanguageSubtitle => 'Select your preferred language for the app';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get searchLanguages => 'Search languages';
+
+  @override
+  String get changeLanguageLater => 'You can change this anytime in Settings';
 
   @override
   String get appTitle => 'Elmoslem Pro';
@@ -1148,6 +1182,27 @@ class SEn extends S {
 
   @override
   String get showcaseTourDrawerTallyTitle => 'Tasbeeh Counter';
+
+  @override
+  String get showcaseTourDuas => 'Duas (Supplications)';
+
+  @override
+  String get showcaseTourDuasDesc =>
+      'Discover authentic supplications in one place: search by keyword, filter by category or source, and add your own duas. Pull down to refresh the authentic duas and keep them up to date';
+
+  @override
+  String get showcaseTourDuasAddBtn => 'Add Dua button';
+
+  @override
+  String get showcaseTourDuasAddBtnDesc =>
+      'Tap here to add your own dua: write its title and text, choose a category, and it will be saved under \"My Duas\"';
+
+  @override
+  String get showcaseTourDuasAddScreen => 'Add Dua screen';
+
+  @override
+  String get showcaseTourDuasAddScreenDesc =>
+      'This is where your dua takes shape: give it a title, pick a category, write the dua text, then tap \"Add\" to save it. You can find it anytime under the \"My Duas\" filter';
 
   @override
   String get showcaseTourFavoritesTitles => 'Favorites - Azkar Titles';

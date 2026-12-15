@@ -1,105 +1,50 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/features/home/presentation/screens/home_screen.dart';
+import 'package:muslim/src/features/localization/data/app_language.dart';
+import 'package:muslim/src/features/localization/presentation/components/app_language_tile.dart';
 import 'package:muslim/src/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
 import 'package:muslim/src/features/themes/presentation/controller/cubit/theme_cubit.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-class LanguageSelectionScreen extends StatelessWidget {
+/// First-run language picker, shown once when no language has been chosen.
+///
+/// The user selects a language (preselected to the device language when
+/// supported), sees a live greeting preview in that language, and confirms
+/// with the Continue button. The choice can be changed later in Settings.
+class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    const languages = <_LanguageOption>[
-      _LanguageOption('ar', 'العربية', 'English', '🇸🇦'),
-      _LanguageOption('en', 'English', 'English', '🇬🇧'),
-      _LanguageOption('fr', 'Français', 'French', '🇫🇷'),
-      _LanguageOption('tr', 'Türkçe', 'Turkish', '🇹🇷'),
-    ];
+  State<LanguageSelectionScreen> createState() => _LanguageSelectionScreenState();
+}
 
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            children: [
-              const Spacer(flex: 2),
-              Icon(
-                Icons.translate,
-                size: 80,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'Choose Your Language',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Select your preferred language for the app',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 180),
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const Spacer(),
-              ...languages.map(
-                (lang) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () => _onLanguageSelected(context, lang),
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(lang.flag, style: const TextStyle(fontSize: 24)),
-                          const SizedBox(width: 12),
-                          Column(
-                            children: [
-                              Text(
-                                lang.nativeName,
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              Text(
-                                lang.englishName,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface.withValues(alpha: 150),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const Spacer(flex: 2),
-            ],
-          ),
-        ),
-      ),
+class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
+  late AppLanguage _selectedLanguage;
+  bool _isConfirming = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Preselect the current (device) locale when it is supported, otherwise
+    // fall back to the app's default language.
+    _selectedLanguage = AppLanguage.fromCodeOrFallback(
+      sl<ThemeCubit>().state.locale?.languageCode,
     );
   }
 
-  Future<void> _onLanguageSelected(BuildContext context, _LanguageOption lang) async {
-    sl<ThemeCubit>().changeAppLocale(lang.code);
+  AppLanguage get _selected => _selectedLanguage;
+
+  Future<void> _onContinue() async {
+    if (_isConfirming) return;
+    setState(() => _isConfirming = true);
+
+    sl<ThemeCubit>().changeAppLocale(_selected.code);
     await sl<AppSettingsRepo>().changeLanguageChosen(value: true);
 
-    if (!context.mounted) return;
+    if (!mounted) return;
     final version = sl<PackageInfo>().version;
     final currentVersion = sl<AppSettingsRepo>().currentVersion;
     final nextScreen = currentVersion != version ? const OnBoardingScreen() : const HomeScreen();
@@ -108,12 +53,156 @@ class LanguageSelectionScreen extends StatelessWidget {
       MaterialPageRoute(builder: (_) => nextScreen),
     );
   }
-}
 
-class _LanguageOption {
-  final String code;
-  final String nativeName;
-  final String englishName;
-  final String flag;
-  const _LanguageOption(this.code, this.nativeName, this.englishName, this.flag);
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: Column(
+              children: [
+                const SizedBox(height: 28),
+                // App emblem + ornament, echoing the splash header.
+                ExcludeSemantics(
+                  child: Image.asset(
+                    'assets/images/app_icon.png',
+                    width: 76,
+                    height: 76,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                LanguageHeaderDivider(color: colorScheme.primary),
+                const SizedBox(height: 16),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Text(
+                    S.of(context).chooseLanguageTitle,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.onSurface,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Text(
+                    S.of(context).chooseLanguageSubtitle,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                // Live preview: a greeting in the selected language.
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: Container(
+                      key: ValueKey(_selected.code),
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 14,
+                      ),
+                      decoration: BoxDecoration(
+                        color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: colorScheme.primary.withValues(alpha: 0.25),
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          Text(
+                            _selected.greeting,
+                            textDirection: _selected.textDirection,
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: colorScheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${_selected.nativeName} · ${_selected.englishName}',
+                            textDirection: _selected.textDirection,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Expanded(
+                  child: ListView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                    itemCount: AppLanguage.all.length,
+                    itemBuilder: (context, index) {
+                      final language = AppLanguage.all[index];
+                      return AppLanguageTile(
+                        language: language,
+                        selected: language.code == _selected.code,
+                        onTap: () {
+                          if (language.code == _selected.code) return;
+                          setState(() => _selectedLanguage = language);
+                        },
+                      );
+                    },
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: FilledButton.icon(
+                          onPressed: _isConfirming ? null : _onContinue,
+                          style: FilledButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            textStyle: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          icon: const Icon(Icons.translate),
+                          label: Text(S.of(context).continueAction),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        S.of(context).changeLanguageLater,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

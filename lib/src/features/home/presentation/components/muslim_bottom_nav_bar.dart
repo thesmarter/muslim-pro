@@ -18,6 +18,7 @@ class MuslimBottomNavBar extends StatelessWidget {
     required this.navBarConfig,
     this.navBarDecoration = const NavBarDecoration(),
     this.itemAnimationProperties = const ItemAnimation(),
+    this.itemWrapper,
     this.height = 72,
     super.key,
   });
@@ -25,6 +26,12 @@ class MuslimBottomNavBar extends StatelessWidget {
   final NavBarConfig navBarConfig;
   final NavBarDecoration navBarDecoration;
   final ItemAnimation itemAnimationProperties;
+
+  /// Optional wrapper around each nav item, e.g. to attach a showcase tour
+  /// target to one tab. [index] is the item's position in the current
+  /// arrangement, so callers must resolve the tab identity from their own
+  /// arrangement list.
+  final Widget Function(BuildContext context, int index, Widget child)? itemWrapper;
   final double height;
 
   @override
@@ -76,18 +83,19 @@ class MuslimBottomNavBar extends StatelessWidget {
           child: Row(
             children: List.generate(navBarConfig.items.length, (index) {
               final isSelected = navBarConfig.selectedIndex == index;
+              final item = _NavBarItem(
+                item: navBarConfig.items[index],
+                isSelected: isSelected,
+                selectedColor: selectedColor,
+                unselectedColor: unselectedColor,
+                animationProperties: itemAnimationProperties,
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  navBarConfig.onItemSelected(index);
+                },
+              );
               return Expanded(
-                child: _NavBarItem(
-                  item: navBarConfig.items[index],
-                  isSelected: isSelected,
-                  selectedColor: selectedColor,
-                  unselectedColor: unselectedColor,
-                  animationProperties: itemAnimationProperties,
-                  onTap: () {
-                    HapticFeedback.selectionClick();
-                    navBarConfig.onItemSelected(index);
-                  },
-                ),
+                child: itemWrapper?.call(context, index, item) ?? item,
               );
             }),
           ),

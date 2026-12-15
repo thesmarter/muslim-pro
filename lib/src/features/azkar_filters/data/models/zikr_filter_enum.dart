@@ -27,7 +27,7 @@ enum ZikrFilter {
   hokmMawdue("موضوع", true),
   hokmAthar("أثر", true);
 
-  const ZikrFilter(this.lookupWord, this.isForHokm);
+  ZikrFilter(this.lookupWord, this.isForHokm);
   final String lookupWord;
   final bool isForHokm;
 }

@@ -1,14 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:muslim/src/features/duas/data/models/dua_item.dart';
 import 'package:muslim/src/features/duas/data/repository/duas_database_helper.dart';
-import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 DbDua _remote(String id, String title, int order) => DbDua(
   remoteId: id,
   title: title,
   text: 'text-$id',
-  category: 'general',
   source: 'src',
   hadithGrade: 'صحيح',
   referenceNumber: 'ref-$id',
@@ -50,7 +48,7 @@ void main() {
   test('insertUserDua forces user origin and null remote id', () async {
     final id = await DuasDatabaseHelper.insertUserDua(
       db,
-      DbDua(
+      const DbDua(
         remoteId: 'should-be-cleared',
         title: 'My dua',
         text: '...',
@@ -153,7 +151,7 @@ void main() {
   test('user update/delete cannot affect remote rows', () async {
     await DuasDatabaseHelper.replaceRemoteDuas(db, [
       _remote('r1', 'Remote One', 0),
-    ], DateTime(2026, 1, 1));
+    ], DateTime(2026));
     final remote = (await DuasDatabaseHelper.getAllDuas(db)).single;
 
     final updated = await DuasDatabaseHelper.updateUserDua(
@@ -221,7 +219,7 @@ void main() {
   test('user update and delete work on user rows', () async {
     final id = await DuasDatabaseHelper.insertUserDua(
       db,
-      _user('mine', 1, DateTime(2026, 1, 1)),
+      _user('mine', 1, DateTime(2026)),
     );
 
     final updated = await DuasDatabaseHelper.updateUserDua(

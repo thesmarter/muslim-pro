@@ -8,6 +8,8 @@ import 'package:muslim/src/features/duas/data/models/dua_category.dart';
 import 'package:muslim/src/features/duas/presentation/components/dua_card.dart';
 import 'package:muslim/src/features/duas/presentation/components/dua_editor.dart';
 import 'package:muslim/src/features/duas/presentation/controller/cubit/duas_cubit.dart';
+import 'package:muslim/src/features/showcase_tour/presentation/showcase_tour_coordinator.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 /// Duas tab: default (authentic) duas synced from GitHub + the user's own
 /// duas, filterable by origin/category and searchable. Works fully offline.
@@ -21,9 +23,14 @@ class DuasScreen extends StatefulWidget {
 class _DuasScreenState extends State<DuasScreen> {
   final TextEditingController _searchController = TextEditingController();
 
+  /// Lets the showcase tour open the add-dua editor for its editor step.
+  late final Future<void> Function() _openAddDuaForTour;
+
   @override
   void initState() {
     super.initState();
+    _openAddDuaForTour = () => _addDua(context);
+    ShowcaseTourCoordinator.instance.registerDuaAddOpener(_openAddDuaForTour);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final cubit = context.read<DuasCubit>();
@@ -35,6 +42,7 @@ class _DuasScreenState extends State<DuasScreen> {
 
   @override
   void dispose() {
+    ShowcaseTourCoordinator.instance.clearDuaAddOpener(_openAddDuaForTour);
     _searchController.dispose();
     super.dispose();
   }
@@ -77,10 +85,15 @@ class _DuasScreenState extends State<DuasScreen> {
                       ),
                     ),
                   ),
-                  FilledButton.icon(
-                    onPressed: () => _addDua(context),
-                    icon: const Icon(Icons.add),
-                    label: Text(s.addDua),
+                  Showcase(
+                    key: ShowcaseTourKeys.duasAddBtn,
+                    title: s.showcaseTourDuasAddBtn,
+                    description: s.showcaseTourDuasAddBtnDesc,
+                    child: FilledButton.icon(
+                      onPressed: () => _addDua(context),
+                      icon: const Icon(Icons.add),
+                      label: Text(s.addDua),
+                    ),
                   ),
                 ],
               ),
@@ -268,7 +281,18 @@ class _DuasScreenState extends State<DuasScreen> {
   }
 
   Future<void> _addDua(BuildContext context) async {
-    final result = await showDuaEditorBottomSheet(context: context);
+    // Lets the showcase tour close the editor when its step finishes.
+    VoidCallback? sheetClose;
+    final result = await showDuaEditorBottomSheet(
+      context: context,
+      onRegisterClose: (close) {
+        sheetClose = close;
+        ShowcaseTourCoordinator.instance.registerDuaEditorCloser(close);
+      },
+    );
+    if (sheetClose != null) {
+      ShowcaseTourCoordinator.instance.clearDuaEditorCloser(sheetClose!);
+    }
     if (!context.mounted) return;
     await applyDuaEditorResult(context, result);
   }

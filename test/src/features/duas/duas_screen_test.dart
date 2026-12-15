@@ -7,6 +7,9 @@ import 'package:muslim/src/features/duas/data/models/dua_item.dart';
 import 'package:muslim/src/features/duas/data/repository/duas_repo.dart';
 import 'package:muslim/src/features/duas/presentation/controller/cubit/duas_cubit.dart';
 import 'package:muslim/src/features/duas/presentation/screens/duas_screen.dart';
+import 'package:muslim/src/features/showcase_tour/presentation/showcase_tour_coordinator.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 class MockDuasRepo extends Mock implements DuasRepo {}
 
@@ -27,7 +30,6 @@ const _userDua = DbDua(
   id: 2,
   title: 'دعائي الخاص',
   text: 'نص دعائي الخاص الكامل هنا',
-  category: 'general',
   origin: DuaOrigin.user,
 );
 
@@ -64,6 +66,13 @@ void main() {
   });
 
   Future<void> pumpScreen(WidgetTester tester) async {
+    // DuasScreen hosts showcase tour targets (add button / editor), which
+    // require a registered ShowcaseView.
+    ShowcaseView.register(
+      overlayColor: Colors.black,
+      overlayOpacity: 0.6,
+      skipIfTargetNotPresent: true,
+    );
     // Tall-enough surface so the editor bottom sheet fits entirely.
     tester.view.physicalSize = const Size(900, 2400);
     tester.view.devicePixelRatio = 1.0;
@@ -168,4 +177,64 @@ void main() {
     expect(find.text('عنوان الدعاء'), findsNothing);
     expect(find.text('دعائي الخاص'), findsOneWidget);
   });
+
+  testWidgets(
+    'tour opens the editor after the add button step and closes it after the editor step',
+    (tester) async {
+      await pumpScreen(tester);
+
+      final coordinator = ShowcaseTourCoordinator.instance;
+      final navController = PersistentTabController();
+      addTearDown(navController.dispose);
+      addTearDown(coordinator.dispose);
+      coordinator.initialize(
+        persistentNavController: navController,
+        azkarTabIndex: 0,
+        favoritesTitlesTabIndex: 0,
+        favoritesZikrTabIndex: 0,
+        duasTabIndex: 0,
+      );
+      coordinator.setContext(tester.element(find.byType(DuasScreen)));
+
+      final sv = ShowcaseView.get();
+      sv.addOnStartCallback(
+        (index, key) => coordinator.onTourStart(index, key),
+      );
+      sv.addOnCompleteCallback(
+        (index, key) => coordinator.onTourComplete(index, key),
+      );
+      sv.addOnDismissCallback((key) => coordinator.onTourDismiss(key));
+
+      sv.startShowCase([
+        ShowcaseTourKeys.duasAddBtn,
+        ShowcaseTourKeys.duasAddScreen,
+      ]);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // Step 1: the add-dua button on the duas tab.
+      expect(find.text('زر إضافة دعاء'), findsOneWidget);
+
+      // Completing the button step opens the real add-dua editor and moves
+      // the tour to the editor step.
+      sv.next();
+      await tester.pump(const Duration(milliseconds: 500));
+      // Pump in small steps so frames (sheet build, tour overlay) are
+      // produced between timer firings, like in the running app.
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(find.text('عنوان الدعاء'), findsWidgets);
+      expect(find.text('شاشة إضافة دعاء'), findsOneWidget);
+
+      // Completing the editor step closes the sheet again.
+      sv.next();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('عنوان الدعاء'), findsNothing);
+    },
+  );
 }

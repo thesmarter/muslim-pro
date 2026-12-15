@@ -19,6 +19,25 @@ class STr extends S {
   String get aboutUs => 'Hakkımızda';
 
   @override
+  String get aboutAppDescription =>
+      'Elmoslem Pro ücretsiz bir İslami arkadaş uygulamasıdır: Medine Mushafı ile Kur\'an\'ı tefsir, meâl ve kelime kelime anlamlarıyla okuyun, günlük zikirleri ve sahih duaları takip edin, ezan ile namaz vakitlerini izleyin, tesbih sayacını kullanın ve kıraatinizi yapay zekâ Tasmee ile kontrol edin — güçlü çevrimdışı destek ve reklamsız kullanım ile.';
+
+  @override
+  String get sourcesAndCredits => 'Kaynaklar ve Atıflar';
+
+  @override
+  String get privacyPolicy => 'Gizlilik Politikası';
+
+  @override
+  String get privacyPolicyDesc => 'Uygulamanın verilerinizi nasıl işlediği';
+
+  @override
+  String get quickLinks => 'Hızlı Bağlantılar';
+
+  @override
+  String get telegramBot => 'Telegram Botu';
+
+  @override
   String get activate => 'Etkinleştir';
 
   @override
@@ -75,6 +94,21 @@ class STr extends S {
 
   @override
   String get appLanguage => 'Uygulama Dili';
+
+  @override
+  String get chooseLanguageTitle => 'Dilinizi Seçin';
+
+  @override
+  String get chooseLanguageSubtitle => 'Uygulama için tercih ettiğiniz dili seçin';
+
+  @override
+  String get continueAction => 'Devam Et';
+
+  @override
+  String get searchLanguages => 'Dil ara';
+
+  @override
+  String get changeLanguageLater => 'Bunu ayarlardan istediğiniz zaman değiştirebilirsiniz';
 
   @override
   String get appTitle => 'Hisnü\'l Müslim';
@@ -1149,6 +1183,27 @@ class STr extends S {
 
   @override
   String get showcaseTourDrawerTallyTitle => 'Tesbih';
+
+  @override
+  String get showcaseTourDuas => 'Dualar';
+
+  @override
+  String get showcaseTourDuasDesc =>
+      'Sahih duaları tek bir yerde keşfedin: anahtar kelimeyle arayın, kategoriye veya kaynağa göre filtreleyin ve kendi dualarınızı ekleyin. Sahih duaları güncellemek için aşağı çekin';
+
+  @override
+  String get showcaseTourDuasAddBtn => 'Dua Ekle düğmesi';
+
+  @override
+  String get showcaseTourDuasAddBtnDesc =>
+      'Kendi duanızı eklemek için buraya dokunun: başlığını ve metnini yazın, bir kategori seçin; duanız «Dualarım» altında kaydedilir';
+
+  @override
+  String get showcaseTourDuasAddScreen => 'Dua Ekle ekranı';
+
+  @override
+  String get showcaseTourDuasAddScreenDesc =>
+      'Duanızın şekillendiği yer burasıdır: ona bir başlık verin, bir kategori seçin, dua metnini yazın ve kaydetmek için «Ekle»ye dokunun. Duanızı dilediğiniz zaman «Dualarım» filtresiyle bulabilirsiniz';
 
   @override
   String get showcaseTourFavoritesTitles => 'Favoriler - Zikir Başlıkları';

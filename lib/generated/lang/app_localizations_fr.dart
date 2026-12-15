@@ -19,6 +19,25 @@ class SFr extends S {
   String get aboutUs => 'À propos de nous';
 
   @override
+  String get aboutAppDescription =>
+      'Elmoslem Pro est une application islamique gratuite : lisez le Saint Coran dans le Mushaf de Médine avec le tafsir, la traduction et les significations mot à mot, suivez les invocations quotidiennes et les douas authentiques, suivez les horaires de prière avec l\'adhan, utilisez le compteur de tasbih et vérifiez votre récitation avec Tasmee (IA) — avec un excellent support hors ligne et sans publicité.';
+
+  @override
+  String get sourcesAndCredits => 'Sources et crédits';
+
+  @override
+  String get privacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get privacyPolicyDesc => 'Comment l\'application traite vos données';
+
+  @override
+  String get quickLinks => 'Liens rapides';
+
+  @override
+  String get telegramBot => 'Bot Telegram';
+
+  @override
   String get activate => 'Activer';
 
   @override
@@ -75,6 +94,22 @@ class SFr extends S {
 
   @override
   String get appLanguage => 'Langue de l\'application';
+
+  @override
+  String get chooseLanguageTitle => 'Choisissez votre langue';
+
+  @override
+  String get chooseLanguageSubtitle => 'Sélectionnez la langue préférée de l\'application';
+
+  @override
+  String get continueAction => 'Continuer';
+
+  @override
+  String get searchLanguages => 'Rechercher une langue';
+
+  @override
+  String get changeLanguageLater =>
+      'Vous pouvez modifier ce choix à tout moment dans les Paramètres';
 
   @override
   String get appTitle => 'Elmoslem Pro';
@@ -1158,6 +1193,27 @@ class SFr extends S {
 
   @override
   String get showcaseTourDrawerTallyTitle => 'Tasbih (Chapelet)';
+
+  @override
+  String get showcaseTourDuas => 'Invocations (Duas)';
+
+  @override
+  String get showcaseTourDuasDesc =>
+      'Découvrez les invocations authentiques au même endroit : recherchez par mot-clé, filtrez par catégorie ou par source, et ajoutez vos propres invocations. Tirez vers le bas pour actualiser les invocations authentiques';
+
+  @override
+  String get showcaseTourDuasAddBtn => 'Bouton Ajouter une invocation';
+
+  @override
+  String get showcaseTourDuasAddBtnDesc =>
+      'Touchez ici pour ajouter votre propre invocation : écrivez son titre et son texte, choisissez une catégorie, et elle sera enregistrée dans « Mes invocations »';
+
+  @override
+  String get showcaseTourDuasAddScreen => 'Écran d\'ajout d\'une invocation';
+
+  @override
+  String get showcaseTourDuasAddScreenDesc =>
+      'C\'est ici que votre invocation prend forme : donnez-lui un titre, choisissez une catégorie, écrivez le texte de l\'invocation, puis touchez « Ajouter » pour l\'enregistrer. Retrouvez-la à tout moment grâce au filtre « Mes invocations »';
 
   @override
   String get showcaseTourFavoritesTitles => 'Favoris - Titres d\'Azkar';

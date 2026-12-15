@@ -18,6 +18,7 @@ import 'package:muslim/src/features/backup_restore/presentation/components/resta
 import 'package:muslim/src/features/backup_restore/presentation/controller/cubit/backup_restore_cubit.dart';
 import 'package:muslim/src/features/effects_manager/presentation/screens/effects_manager_screen.dart';
 import 'package:muslim/src/features/fonts/presentation/screens/font_family_screen.dart';
+import 'package:muslim/src/features/localization/data/app_language.dart';
 import 'package:muslim/src/features/localization/presentation/screens/app_language_screen.dart';
 import 'package:muslim/src/features/quran/presentation/screens/quran_downloads_screen.dart';
 import 'package:muslim/src/features/settings/presentation/components/rearrange_dashboard/rearrange_dashboard_page.dart';
@@ -64,7 +65,13 @@ class SettingsScreen extends StatelessWidget {
           ),
           ListTile(
             title: Text(S.of(context).appLanguage),
+            subtitle: Text(
+              AppLanguage.fromCodeOrFallback(
+                Localizations.localeOf(context).languageCode,
+              ).nativeName,
+            ),
             leading: const Icon(Icons.translate),
+            trailing: const Icon(Icons.keyboard_arrow_left),
             onTap: () {
               context.push(const AppLanguageScreen());
             },
@@ -330,8 +337,18 @@ class _SettingsContactSection extends StatelessWidget {
         ListTile(
           leading: const Icon(Icons.mail),
           title: Text(S.of(context).sendEmail),
+          subtitle: const Text(kOrgEmail),
           onTap: () {
             EmailManager.messageUS();
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.send),
+          trailing: const Icon(Icons.keyboard_arrow_left),
+          title: Text(S.of(context).telegramBot),
+          subtitle: const Text(kTelegramBotUsername),
+          onTap: () async {
+            await openURL(kTelegramBotUrl);
           },
         ),
         ListTile(

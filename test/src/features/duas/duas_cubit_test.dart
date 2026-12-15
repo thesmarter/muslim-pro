@@ -53,7 +53,7 @@ void main() {
     await cubit.close();
   });
 
-  Future<DuasLoadedState> _loaded() async {
+  Future<DuasLoadedState> loaded() async {
     await cubit.load();
     // Let the background sync settle.
     await Future<void>.delayed(Duration.zero);
@@ -62,7 +62,7 @@ void main() {
   }
 
   test('load emits all duas and starts a background sync', () async {
-    final state = await _loaded();
+    final state = await loaded();
 
     expect(state.duas, sample);
     expect(state.visibleDuas, hasLength(4));
@@ -71,7 +71,7 @@ void main() {
   });
 
   test('origin filter shows only remote or user duas', () async {
-    await _loaded();
+    await loaded();
 
     cubit.setOriginFilter(DuaOriginFilter.user);
     var state = cubit.state as DuasLoadedState;
@@ -91,7 +91,7 @@ void main() {
   });
 
   test('category and query filters compose with origin filter', () async {
-    await _loaded();
+    await loaded();
 
     cubit.setCategory('anxiety');
     var state = cubit.state as DuasLoadedState;
@@ -112,7 +112,7 @@ void main() {
   });
 
   test('addUserDua delegates to repo and reloads', () async {
-    await _loaded();
+    await loaded();
 
     when(
       () => mockRepo.addUserDua(
@@ -142,7 +142,7 @@ void main() {
   });
 
   test('refresh forces sync and returns its result', () async {
-    await _loaded();
+    await loaded();
     when(
       () => mockRepo.syncFromRemote(force: any(named: 'force')),
     ).thenAnswer((_) async => true);

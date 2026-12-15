@@ -121,25 +121,134 @@ class _Divider extends StatelessWidget {
   Widget _line() => Container(width: 52, height: 1.4, color: color);
 }
 
+/// The three "..." dots under the tagline, bouncing one after another so the
+/// splash feels alive while data loads behind it.
 class _Dots extends StatelessWidget {
-  const _Dots({required this.colors});
+  const _Dots({super.key, required this.colors, required this.animation});
 
   final List<Color> colors;
 
+  /// Looping idle phase driving the bounce.
+  final Animation<double> animation;
+
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (i, color) in colors.indexed) ...[
-          if (i > 0) const SizedBox(width: 10),
-          Container(
+    // Decorative: keep screen readers out of the busywork.
+    return ExcludeSemantics(
+      child: AnimatedBuilder(
+        animation: animation,
+        builder: (context, _) {
+          final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+          // Isolate the bouncing dots so their frames never repaint the
+          // mosque and title layers underneath.
+          return RepaintBoundary(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (i, color) in colors.indexed) ...[
+                  if (i > 0) const SizedBox(width: 10),
+                  _dot(i, color, reduceMotion),
+                ],
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _dot(int i, Color color, bool reduceMotion) {
+    // Four waves per idle loop (~1.3s each); each dot peaks a third of a wave
+    // after the previous one, like a typing indicator.
+    final wave = (animation.value * 4 + i / colors.length) % 1;
+    final lift = reduceMotion ? 0.0 : math.sin(wave * math.pi);
+    return Opacity(
+      opacity: 0.55 + 0.45 * lift,
+      child: Transform.translate(
+        offset: Offset(0, -5 * lift),
+        child: Transform.scale(
+          scale: 1 + 0.3 * lift,
+          child: Container(
             width: 6,
             height: 6,
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
-        ],
-      ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Slim indeterminate loading bar: a glowing segment sweeps along the track
+/// (right-to-left in RTL) until the splash hands over to the first screen.
+class _LoadingBar extends StatelessWidget {
+  const _LoadingBar({
+    super.key,
+    required this.animation,
+    required this.color,
+    required this.trackColor,
+    this.width = 150,
+    this.height = 4,
+  });
+
+  /// Looping idle phase driving the sweep.
+  final Animation<double> animation;
+  final Color color;
+  final Color trackColor;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    // Decorative: keep screen readers out of the busywork.
+    return ExcludeSemantics(
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: AnimatedBuilder(
+          animation: animation,
+          builder: (context, _) {
+            final rtl = Directionality.of(context) == TextDirection.rtl;
+            // Two sweeps per idle loop (~2.6s each); frozen mid-track when
+            // the user asked the system to reduce motion.
+            final t = reduceMotion ? 0.65 : (animation.value * 2) % 1;
+            final segmentWidth = width * 0.42;
+            final travel = -segmentWidth + t * (width + segmentWidth);
+            // Isolate the sweeping segment so its frames never repaint the
+            // mosque and title layers underneath.
+            return RepaintBoundary(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: trackColor,
+                        borderRadius: BorderRadius.circular(height / 2),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: rtl ? null : travel,
+                    right: rtl ? travel : null,
+                    top: 0,
+                    bottom: 0,
+                    width: segmentWidth,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(height / 2),
+                        gradient: LinearGradient(
+                          colors: [color.withAlpha(0), color, color.withAlpha(0)],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }
@@ -180,8 +289,73 @@ class _StarsPainter extends CustomPainter {
       final pulse = 0.72 + 0.28 * math.sin(twinkle * 2 * math.pi + i * 0.9);
       final alpha = (base * pulse).round().clamp(0, 255);
       paint.color = const Color(0xFFFFF4CD).withAlpha(alpha);
-      canvas.drawCircle(Offset(x, y), r, paint);
+      // Slow parallax drift on top of the shimmer, so the sky itself moves.
+      final drift = Offset(
+        math.cos(twinkle * 2 * math.pi + i * 0.35) * 1.4,
+        math.sin(twinkle * 2 * math.pi + i * 0.35) * 1.2,
+      );
+      canvas.drawCircle(Offset(x, y) + drift, r, paint);
     }
+
+    // A handful of larger four-point sparkles that grow, shrink and slowly
+    // turn — the visible star animation of the night sky.
+    final sparkleRandom = math.Random(21);
+    final sparklePaint = Paint()..style = PaintingStyle.fill;
+    for (var i = 0; i < 16; i++) {
+      final centre = Offset(
+        sparkleRandom.nextDouble() * size.width,
+        sparkleRandom.nextDouble() * size.height * 0.55,
+      );
+      final baseRadius = 4 + sparkleRandom.nextDouble() * 5;
+      // Sparkles twinkle twice per idle loop, out of phase with each other.
+      final tw = 0.5 + 0.5 * math.sin(twinkle * 4 * math.pi + i * 1.7);
+      final radius = baseRadius * (0.35 + 0.85 * tw);
+      final rotation = i * 0.6 + (tw - 0.5) * 0.5;
+      sparklePaint.color = const Color(0xFFFFF4CD).withAlpha((90 + 165 * tw).round());
+      final path = Path();
+      for (var j = 0; j < 8; j++) {
+        final angle = rotation + j * math.pi / 4;
+        final rad = j.isEven ? radius : radius * 0.18;
+        final point = Offset(
+          centre.dx + rad * math.cos(angle),
+          centre.dy + rad * math.sin(angle),
+        );
+        j == 0 ? path.moveTo(point.dx, point.dy) : path.lineTo(point.dx, point.dy);
+      }
+      canvas.drawPath(path..close(), sparklePaint);
+    }
+
+    _shootingStar(canvas, size);
+  }
+
+  /// A short meteor streak that crosses the upper sky once per idle loop,
+  /// fading in and out so it never feels like a looping glitch.
+  void _shootingStar(Canvas canvas, Size size) {
+    const start = 0.38;
+    const duration = 0.16;
+    if (twinkle < start || twinkle > start + duration) return;
+    final p = (twinkle - start) / duration;
+    // Smoothstep easing: the meteor accelerates off-screen and settles away.
+    final eased = p * p * (3 - 2 * p);
+    final from = Offset(size.width * 0.80, size.height * 0.06);
+    final to = Offset(size.width * 0.26, size.height * 0.38);
+    final head = Offset.lerp(from, to, eased)!;
+    final direction = head - from;
+    final length = direction.distance;
+    if (length == 0) return;
+    final unit = direction / length;
+    final tail = head - unit * math.min(120.0, length);
+    final fade = math.sin(p * math.pi).clamp(0.0, 1.0);
+    const headColor = Color(0xFFFFF4CD);
+    final trailPaint = Paint()
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..shader = ui.Gradient.linear(tail, head, [
+        headColor.withAlpha(0),
+        headColor.withAlpha((220 * fade).round()),
+      ]);
+    canvas.drawLine(tail, head, trailPaint);
+    canvas.drawCircle(head, 2.6, Paint()..color = headColor.withAlpha((200 * fade).round()));
   }
 
   @override
@@ -214,15 +388,17 @@ class _StarPatternPainter extends CustomPainter {
       ..strokeWidth = 1;
     var index = 0;
     void star(Offset centre, double r, double rotation) {
-      // Out-of-phase alpha shimmer so the pattern breathes instead of sitting
-      // dead still on screen.
-      final pulse = 0.45 + 0.55 * math.sin(twinkle * 2 * math.pi + index * 0.7);
-      paint.color = color.withAlpha((255 * pulse).round().clamp(0, 255));
+      // Out-of-phase shimmer so the pattern breathes instead of sitting dead
+      // still: alpha, size and a slight turn all pulse together.
+      final tw = 0.5 + 0.5 * math.sin(twinkle * 2 * math.pi + index * 0.7);
+      paint.color = color.withAlpha((70 + 185 * tw).round().clamp(0, 255));
       index++;
+      final scaledRadius = r * (0.82 + 0.36 * tw);
+      final turned = rotation + (tw - 0.5) * 0.35;
       final path = Path();
       for (var i = 0; i < 16; i++) {
-        final angle = rotation + i * math.pi / 8;
-        final rad = i.isEven ? r : r * 0.48;
+        final angle = turned + i * math.pi / 8;
+        final rad = i.isEven ? scaledRadius : scaledRadius * 0.48;
         final point = Offset(
           centre.dx + rad * math.cos(angle),
           centre.dy + rad * math.sin(angle),
@@ -407,6 +583,11 @@ class _MotionState extends State<_Motion> with TickerProviderStateMixin {
   /// later hiccup never restarts the reveal mid-way.
   bool _replayedOnScreen = false;
 
+  /// Mirrors the system "disable animations" setting: the splash then shows
+  /// its final frame statically instead of animating entrance, stars, dots
+  /// and loading bar.
+  bool _reduceMotion = false;
+
   @override
   void initState() {
     super.initState();
@@ -415,7 +596,28 @@ class _MotionState extends State<_Motion> with TickerProviderStateMixin {
     WidgetsBinding.instance.addTimingsCallback(_onFrameTimings);
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (reduceMotion == _reduceMotion) return;
+    _reduceMotion = reduceMotion;
+    if (reduceMotion) {
+      _idle.stop();
+      _idle.value = 0.25;
+      _entrance.value = 1;
+      _ticker.stop();
+      _lastTick = null;
+    } else if (!_idle.isAnimating) {
+      _idle.repeat();
+    }
+  }
+
   void _playEntrance() {
+    if (_reduceMotion) {
+      _entrance.value = 1;
+      return;
+    }
     _entrance.value = 0;
     _lastTick = null;
     if (_ticker.isActive) _ticker.stop();
@@ -443,7 +645,7 @@ class _MotionState extends State<_Motion> with TickerProviderStateMixin {
     final painted = timings.any(
       (timing) => timing.timestampInMicroseconds(ui.FramePhase.rasterFinish) > 0,
     );
-    if (!painted || _replayedOnScreen || !mounted) return;
+    if (!painted || _replayedOnScreen || !mounted || _reduceMotion) return;
 
     // Flutter draws behind the native starting window, so the entrance can be
     // half over before anything is visible. Restart it on the first frame that
@@ -581,8 +783,9 @@ class _NightSplash extends StatelessWidget {
                 Positioned.fill(
                   child: AnimatedBuilder(
                     animation: idle,
-                    builder: (context, _) =>
-                        CustomPaint(painter: _StarsPainter(twinkle: idle.value)),
+                    builder: (context, _) => RepaintBoundary(
+                      child: CustomPaint(painter: _StarsPainter(twinkle: idle.value)),
+                    ),
                   ),
                 ),
                 Positioned(
@@ -695,13 +898,30 @@ class _NightSplash extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 18),
                       _Reveal(
                         animation: entrance,
                         begin: 0.32,
                         end: 0.88,
                         rise: 8,
-                        child: const _Dots(colors: [gold, gold, gold]),
+                        child: _LoadingBar(
+                          key: const ValueKey('splashLoadingBar'),
+                          animation: idle,
+                          color: gold,
+                          trackColor: gold.withAlpha(45),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      _Reveal(
+                        animation: entrance,
+                        begin: 0.38,
+                        end: 0.94,
+                        rise: 8,
+                        child: _Dots(
+                          key: const ValueKey('splashDots'),
+                          colors: const [gold, gold, gold],
+                          animation: idle,
+                        ),
                       ),
                     ],
                   ),
@@ -743,11 +963,13 @@ class _LightSplash extends StatelessWidget {
                     rise: 0,
                     child: AnimatedBuilder(
                       animation: idle,
-                      builder: (context, _) => CustomPaint(
-                        painter: _StarPatternPainter(
-                          color: const Color(0xFF1F7A8C),
-                          radius: 12.5,
-                          twinkle: idle.value,
+                      builder: (context, _) => RepaintBoundary(
+                        child: CustomPaint(
+                          painter: _StarPatternPainter(
+                            color: const Color(0xFF1F7A8C),
+                            radius: 12.5,
+                            twinkle: idle.value,
+                          ),
                         ),
                       ),
                     ),
@@ -829,13 +1051,30 @@ class _LightSplash extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 18),
                       _Reveal(
                         animation: entrance,
                         begin: 0.32,
                         end: 0.88,
                         rise: 8,
-                        child: const _Dots(colors: [teal, gold, teal]),
+                        child: _LoadingBar(
+                          key: const ValueKey('splashLoadingBar'),
+                          animation: idle,
+                          color: gold,
+                          trackColor: teal.withAlpha(40),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      _Reveal(
+                        animation: entrance,
+                        begin: 0.38,
+                        end: 0.94,
+                        rise: 8,
+                        child: _Dots(
+                          key: const ValueKey('splashDots'),
+                          colors: const [teal, gold, teal],
+                          animation: idle,
+                        ),
                       ),
                     ],
                   ),
@@ -860,101 +1099,124 @@ class _GoldLineSplash extends StatelessWidget {
   Widget build(BuildContext context) {
     const gold = Color(0xFFE8C888);
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final size = constraints.biggest;
-          return Stack(
-            children: [
-              const Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Color(0xFF262626), Color(0xFF1E1E1E), Color(0xFF161616)],
+      body: _Motion(
+        builder: (context, entrance, idle) => LayoutBuilder(
+          builder: (context, constraints) {
+            final size = constraints.biggest;
+            return Stack(
+              children: [
+                const Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0xFF262626), Color(0xFF1E1E1E), Color(0xFF161616)],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const Positioned.fill(
-                child: CustomPaint(
-                  painter: _StarPatternPainter(
-                    color: Color(0xFFE8C888),
-                    radius: 15,
-                    cornerStars: true,
+                Positioned.fill(
+                  child: AnimatedBuilder(
+                    animation: idle,
+                    builder: (context, _) => RepaintBoundary(
+                      child: CustomPaint(
+                        painter: _StarPatternPainter(
+                          color: const Color(0xFFE8C888),
+                          radius: 15,
+                          cornerStars: true,
+                          twinkle: idle.value,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              Positioned(
-                bottom: -6,
-                left: (size.width - size.width * 1.06) / 2,
-                child: _mosque(
-                  size.width * 1.06,
-                  domeStyle: DomeStyle.pointed,
-                  fillColor: gold.withAlpha(14),
-                  finialColor: gold,
-                  strokeColor: gold,
-                  strokeWidth: 5,
+                Positioned(
+                  bottom: -6,
+                  left: (size.width - size.width * 1.06) / 2,
+                  child: _Reveal(
+                    animation: entrance,
+                    begin: 0.12,
+                    end: 1,
+                    rise: 48,
+                    child: _mosque(
+                      size.width * 1.06,
+                      domeStyle: DomeStyle.pointed,
+                      fillColor: gold.withAlpha(14),
+                      finialColor: gold,
+                      strokeColor: gold,
+                      strokeWidth: 5,
+                    ),
+                  ),
                 ),
-              ),
-              Positioned(
-                top: size.height * 0.185,
-                left: 0,
-                right: 0,
-                child: Column(
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 31,
-                        fontFamily: 'Cairo',
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFFF0DEB2),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'A L M O S L E M   P R O',
-                      style: TextStyle(fontSize: 8.5, letterSpacing: 3, color: Color(0xFFAA9668)),
-                    ),
-                    const SizedBox(height: 16),
-                    const _Divider(color: gold),
-                    const SizedBox(height: 18),
-                    // Slim loading bar (45% filled, as in the mockup).
-                    SizedBox(
-                      width: 120,
-                      height: 2,
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: gold.withAlpha(60),
-                                borderRadius: BorderRadius.circular(1),
-                              ),
-                            ),
+                Positioned(
+                  top: size.height * 0.185,
+                  left: 0,
+                  right: 0,
+                  child: Column(
+                    children: [
+                      _Reveal(
+                        animation: entrance,
+                        begin: 0,
+                        end: 0.42,
+                        rise: 10,
+                        child: Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 31,
+                            fontFamily: 'Cairo',
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFFF0DEB2),
                           ),
-                          Positioned(
-                            left: 0,
-                            top: 0,
-                            bottom: 0,
-                            width: 120 * 0.45,
-                            child: DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: gold,
-                                borderRadius: BorderRadius.circular(1),
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 12),
+                      _Reveal(
+                        animation: entrance,
+                        begin: 0.1,
+                        end: 0.55,
+                        rise: 8,
+                        child: const Text(
+                          'A L M O S L E M   P R O',
+                          style: TextStyle(
+                            fontSize: 8.5,
+                            letterSpacing: 3,
+                            color: Color(0xFFAA9668),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _Reveal(
+                        animation: entrance,
+                        begin: 0.2,
+                        end: 0.68,
+                        rise: 8,
+                        scaleFrom: 0.5,
+                        child: const _Divider(color: gold),
+                      ),
+                      const SizedBox(height: 18),
+                      // Slim loading bar sweeping while the splash is visible.
+                      _Reveal(
+                        animation: entrance,
+                        begin: 0.3,
+                        end: 0.85,
+                        rise: 8,
+                        child: _LoadingBar(
+                          key: const ValueKey('splashLoadingBar'),
+                          animation: idle,
+                          color: gold,
+                          trackColor: gold.withAlpha(60),
+                          width: 120,
+                          height: 3,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

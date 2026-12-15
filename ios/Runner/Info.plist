@@ -4,6 +4,16 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+		<string>en</string>
+		<string>fr</string>
+		<string>tr</string>
+		<string>hi</string>
+		<string>ur</string>
+		<string>am</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Muslim</string>
 	<key>CFBundleExecutable</key>

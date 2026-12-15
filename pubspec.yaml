@@ -3,7 +3,7 @@ description: muslim-pro start kit app.
 
 publish_to: "none"
 
-version: 3.4.0+44
+version: 3.4.1+45
 
 environment:
   sdk: ">=3.14.0 <4.0.0"

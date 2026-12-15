@@ -28,6 +28,16 @@ class MoreSection extends StatelessWidget {
         ),
         DrawerCard(
           child: ListTile(
+            leading: const Icon(Icons.send),
+            title: Text(S.of(context).telegramBot),
+            subtitle: const Text(kTelegramBotUsername),
+            onTap: () {
+              openURL(kTelegramBotUrl);
+            },
+          ),
+        ),
+        DrawerCard(
+          child: ListTile(
             leading: const Icon(Icons.language),
             title: Text(S.of(context).moreApps),
             onTap: () {

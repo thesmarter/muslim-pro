@@ -5,10 +5,13 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_am.dart';
 import 'app_localizations_ar.dart';
 import 'app_localizations_en.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
 import 'app_localizations_tr.dart';
+import 'app_localizations_ur.dart';
 
 // ignore_for_file: type=lint
 
@@ -91,10 +94,13 @@ abstract class S {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('am'),
     Locale('ar'),
     Locale('en'),
     Locale('fr'),
+    Locale('hi'),
     Locale('tr'),
+    Locale('ur'),
   ];
 
   /// No description provided for @abdul_basit.
@@ -114,6 +120,42 @@ abstract class S {
   /// In en, this message translates to:
   /// **'About Us'**
   String get aboutUs;
+
+  /// No description provided for @aboutAppDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Elmoslem Pro is a free Islamic companion app: read the Holy Quran in the Madinah Mushaf with tafsir, translation and word-by-word meanings, follow daily azkar and authentic duas, track prayer times with adhan, use the tasbeeh counter, and check your recitation with AI Tasmee — all with strong offline support and no ads.'**
+  String get aboutAppDescription;
+
+  /// No description provided for @sourcesAndCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources & Credits'**
+  String get sourcesAndCredits;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyPolicyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'How the app handles your data'**
+  String get privacyPolicyDesc;
+
+  /// No description provided for @quickLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Links'**
+  String get quickLinks;
+
+  /// No description provided for @telegramBot.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram Bot'**
+  String get telegramBot;
 
   /// No description provided for @activate.
   ///
@@ -222,6 +264,36 @@ abstract class S {
   /// In en, this message translates to:
   /// **'App Language'**
   String get appLanguage;
+
+  /// No description provided for @chooseLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Language'**
+  String get chooseLanguageTitle;
+
+  /// No description provided for @chooseLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your preferred language for the app'**
+  String get chooseLanguageSubtitle;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @searchLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Search languages'**
+  String get searchLanguages;
+
+  /// No description provided for @changeLanguageLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Settings'**
+  String get changeLanguageLater;
 
   /// No description provided for @appTitle.
   ///
@@ -2245,6 +2317,42 @@ abstract class S {
   /// **'Tasbeeh Counter'**
   String get showcaseTourDrawerTallyTitle;
 
+  /// No description provided for @showcaseTourDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas (Supplications)'**
+  String get showcaseTourDuas;
+
+  /// No description provided for @showcaseTourDuasDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover authentic supplications in one place: search by keyword, filter by category or source, and add your own duas. Pull down to refresh the authentic duas and keep them up to date'**
+  String get showcaseTourDuasDesc;
+
+  /// No description provided for @showcaseTourDuasAddBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Dua button'**
+  String get showcaseTourDuasAddBtn;
+
+  /// No description provided for @showcaseTourDuasAddBtnDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap here to add your own dua: write its title and text, choose a category, and it will be saved under \"My Duas\"'**
+  String get showcaseTourDuasAddBtnDesc;
+
+  /// No description provided for @showcaseTourDuasAddScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Dua screen'**
+  String get showcaseTourDuasAddScreen;
+
+  /// No description provided for @showcaseTourDuasAddScreenDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This is where your dua takes shape: give it a title, pick a category, write the dua text, then tap \"Add\" to save it. You can find it anytime under the \"My Duas\" filter'**
+  String get showcaseTourDuasAddScreenDesc;
+
   /// No description provided for @showcaseTourFavoritesTitles.
   ///
   /// In en, this message translates to:
@@ -3425,7 +3533,8 @@ class _SDelegate extends LocalizationsDelegate<S> {
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['ar', 'en', 'fr', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['am', 'ar', 'en', 'fr', 'hi', 'tr', 'ur'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_SDelegate old) => false;
@@ -3434,14 +3543,20 @@ class _SDelegate extends LocalizationsDelegate<S> {
 S lookupS(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'am':
+      return SAm();
     case 'ar':
       return SAr();
     case 'en':
       return SEn();
     case 'fr':
       return SFr();
+    case 'hi':
+      return SHi();
     case 'tr':
       return STr();
+    case 'ur':
+      return SUr();
   }
 
   throw FlutterError(

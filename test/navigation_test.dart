@@ -190,13 +190,13 @@ void main() {
       'Reordering tabs: icon follows the tab, not its position',
       (tester) async {
     // Swap the first two tabs: favorites_content moves to position 0.
-    when(() => mockHomeBloc.state).thenReturn(HomeLoadedState(
-      titles: const [],
-      bookmarkedContents: const [],
+    when(() => mockHomeBloc.state).thenReturn(const HomeLoadedState(
+      titles: [],
+      bookmarkedContents: [],
       isSearching: false,
-      dashboardArrangement: const [1, 0, 2, 3, 4, 5],
-      freqFilters: const [],
-      bookmarkedTitlesIds: const [],
+      dashboardArrangement: [1, 0, 2, 3, 4, 5],
+      freqFilters: [],
+      bookmarkedTitlesIds: [],
     ));
 
     await tester.pumpWidget(dashboardHarness().build());

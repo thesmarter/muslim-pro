@@ -27,7 +27,6 @@ void main() {
         colorScheme: const ColorScheme.light(
           primary: primary,
           onSurfaceVariant: onSurfaceVariant,
-          surface: Colors.white,
         ),
         bottomNavigationBarTheme: const BottomNavigationBarThemeData(
           // Hostile values: same color as the surface.

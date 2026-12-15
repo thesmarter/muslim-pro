@@ -19,6 +19,25 @@ class SAr extends S {
   String get aboutUs => 'حول التطبيق';
 
   @override
+  String get aboutAppDescription =>
+      'المسلم برو تطبيق إسلامي مجاني يجمع القرآن الكريم برواية المدينة المنورة مع التفسير والترجمة ومعاني الكلمات، والأذكار اليومية والأدعية الصحيحة، ومواقيت الصلاة مع الأذان، وعداد التسبيح، وتصحيح التلاوة بالذكاء الاصطناعي (التسميع) — مع دعم قوي للعمل دون اتصال وبدون أي إعلانات.';
+
+  @override
+  String get sourcesAndCredits => 'المصادر والإحالات';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get privacyPolicyDesc => 'كيف يتعامل التطبيق مع بياناتك';
+
+  @override
+  String get quickLinks => 'روابط سريعة';
+
+  @override
+  String get telegramBot => 'بوت تلغرام';
+
+  @override
   String get activate => 'تفعيل';
 
   @override
@@ -75,6 +94,21 @@ class SAr extends S {
 
   @override
   String get appLanguage => 'لغة التطبيق';
+
+  @override
+  String get chooseLanguageTitle => 'اختر لغتك';
+
+  @override
+  String get chooseLanguageSubtitle => 'اختر اللغة المفضلة لديك للتطبيق';
+
+  @override
+  String get continueAction => 'متابعة';
+
+  @override
+  String get searchLanguages => 'ابحث عن اللغات';
+
+  @override
+  String get changeLanguageLater => 'يمكنك تغيير هذا في أي وقت من الإعدادات';
 
   @override
   String get appTitle => 'حصن المسلم';
@@ -408,7 +442,7 @@ class SAr extends S {
 
   @override
   String get digitalCopyOfElmoslemPro =>
-      'A digital copy of Elmoslem Pro was used from the Aloka Network.';
+      'تم الاستعانة بنسخة رقمية من كتاب حصن المسلم من شبكة الألوكة';
 
   @override
   String get dislikeAboutApp => 'ما لم يعجبك في التطبيق:';
@@ -1148,6 +1182,27 @@ class SAr extends S {
   String get showcaseTourDrawerTallyTitle => 'المسبحة';
 
   @override
+  String get showcaseTourDuas => 'الأدعية';
+
+  @override
+  String get showcaseTourDuasDesc =>
+      'اكتشف الأدعية المأثورة في مكان واحد: ابحث بالكلمات المفتاحية، وصفِّ حسب الفئة أو المصدر، وأضف أدعيتك الخاصة. اسحب لأسفل لتحديث الأدعية المأثورة والبقاء على اطلاع بأحدثها';
+
+  @override
+  String get showcaseTourDuasAddBtn => 'زر إضافة دعاء';
+
+  @override
+  String get showcaseTourDuasAddBtnDesc =>
+      'اضغط هنا لإضافة دعائك الخاص: اكتب عنوانه ونصّه واختر تصنيفه، وسيُحفظ تحت قسم «أدعيتي»';
+
+  @override
+  String get showcaseTourDuasAddScreen => 'شاشة إضافة دعاء';
+
+  @override
+  String get showcaseTourDuasAddScreenDesc =>
+      'هنا يتشكّل دعاؤك: اكتب له عنوانًا واختر تصنيفًا ودوّن نص الدعاء، ثم اضغط «إضافة» لحفظه. ستجده في أي وقت عبر مرشّح «أدعيتي»';
+
+  @override
   String get showcaseTourFavoritesTitles => 'المفضلة - عناوين الأذكار';
 
   @override
@@ -1237,7 +1292,7 @@ class SAr extends S {
   String get skip => 'تخط';
 
   @override
-  String get smartsite => 'Smart Team';
+  String get smartsite => 'فريق سمارت';
 
   @override
   String get soundEffectAtEveryPraise => 'اشعار صوتي عند كل تسبيحة';

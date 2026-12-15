@@ -145,17 +145,27 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
     final int favoritesZikrTabIdx = arrangement.indexOf(
       appDashboardTabs.indexWhere((t) => t.id == 'favorites_zikr'),
     );
+    final int duasTabIdx = arrangement.indexOf(
+      appDashboardTabs.indexWhere((t) => t.id == 'duas'),
+    );
     ShowcaseTourCoordinator.instance.initialize(
       persistentNavController: _navController,
       azkarTabIndex: azkarTabIdx >= 0 ? azkarTabIdx : 0,
       favoritesTitlesTabIndex: favoritesTitlesTabIdx >= 0 ? favoritesTitlesTabIdx : 0,
       favoritesZikrTabIndex: favoritesZikrTabIdx >= 0 ? favoritesZikrTabIdx : 0,
+      duasTabIndex: duasTabIdx >= 0 ? duasTabIdx : 0,
     );
     ShowcaseTourCoordinator.instance.setContext(context);
 
     final sv = ShowcaseView.get();
     sv.addOnStartCallback((index, key) {
       ShowcaseTourCoordinator.instance.onTourStart(index, key);
+    });
+    sv.addOnCompleteCallback((index, key) {
+      ShowcaseTourCoordinator.instance.onTourComplete(index, key);
+    });
+    sv.addOnDismissCallback((key) {
+      ShowcaseTourCoordinator.instance.onTourDismiss(key);
     });
     sv.addOnFinishCallback(() {
       ShowcaseTourCoordinator.instance.completeTour();
@@ -336,6 +346,19 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                     tabs: _cachedTabs(arrangement),
                     navBarBuilder: (navBarConfig) => MuslimBottomNavBar(
                       navBarConfig: navBarConfig,
+                      itemWrapper: (context, index, child) {
+                        final component = appDashboardTabs[arrangement[index]];
+                        if (component.id != 'duas') return child;
+                        return Showcase(
+                          key: ShowcaseTourKeys.duasTab,
+                          title: S.of(context).showcaseTourDuas,
+                          description: S.of(context).showcaseTourDuasDesc,
+                          targetShapeBorder: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: child,
+                        );
+                      },
                     ),
                     hideOnScrollVelocity: _isQuranSelected(arrangement) ? 0 : 10,
 

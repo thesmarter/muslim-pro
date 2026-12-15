@@ -201,9 +201,18 @@ class AppState extends State<App> {
             supportedLocales: S.supportedLocales,
             localizationsDelegates: S.localizationsDelegates,
             localeResolutionCallback: (locale, supportedLocales) {
-              return locale != null && supportedLocales.contains(locale)
-                  ? locale
-                  : supportedLocales.first;
+              if (locale != null) {
+                for (final supported in supportedLocales) {
+                  if (supported.languageCode == locale.languageCode) {
+                    return supported;
+                  }
+                }
+              }
+              // Fall back to the app's default language (Arabic), not
+              // supportedLocales.first: generated locales are sorted
+              // alphabetically (am, ar, en, ...), so `.first` would
+              // silently switch unsupported devices to Amharic.
+              return const Locale('ar');
             },
             debugShowCheckedModeBanner: false,
             theme: state.theme,

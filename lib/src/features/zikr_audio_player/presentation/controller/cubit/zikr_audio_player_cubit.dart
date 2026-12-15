@@ -53,9 +53,6 @@ class ZikrAudioPlayerCubit extends Cubit<ZikrAudioPlayerState> {
       await _player.setAudioContext(
         AudioContext(
           android: const AudioContextAndroid(
-            // Respect connected headphones/Bluetooth instead of forcing the
-            // loudspeaker; falls back to it only when nothing is connected.
-            isSpeakerphoneOn: false,
             stayAwake: true,
             contentType: AndroidContentType.speech,
           ),
