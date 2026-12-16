@@ -1,11 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
+import 'package:muslim/src/core/extensions/extension.dart';
 import 'package:muslim/src/core/functions/show_toast.dart';
 import 'package:muslim/src/core/models/editor_result.dart';
 import 'package:muslim/src/features/duas/data/models/dua_category.dart';
 import 'package:muslim/src/features/duas/data/models/dua_item.dart';
 import 'package:muslim/src/features/duas/presentation/components/dua_editor.dart';
+import 'package:muslim/src/features/share_as_image/presentation/screens/share_as_image_screen.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Full-screen reader for a single dua: text, source/fadl (for default
@@ -40,6 +42,11 @@ class _DuaViewerScreenState extends State<DuaViewerScreen> {
         backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
         actions: [
+          IconButton(
+            tooltip: s.shareAsImage,
+            icon: const Icon(Icons.image_outlined),
+            onPressed: _shareAsImage,
+          ),
           IconButton(
             tooltip: s.copy,
             icon: const Icon(Icons.content_copy_outlined),
@@ -165,12 +172,16 @@ class _DuaViewerScreenState extends State<DuaViewerScreen> {
         minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: Row(
           children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: _copy,
-                icon: const Icon(Icons.content_copy_outlined),
-                label: Text(s.copy),
-              ),
+            IconButton.outlined(
+              tooltip: s.copy,
+              onPressed: _copy,
+              icon: const Icon(Icons.content_copy_outlined),
+            ),
+            const SizedBox(width: 8),
+            IconButton.outlined(
+              tooltip: s.shareAsImage,
+              onPressed: _shareAsImage,
+              icon: const Icon(Icons.image_outlined),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -196,6 +207,10 @@ class _DuaViewerScreenState extends State<DuaViewerScreen> {
     await SharePlus.instance.share(
       ShareParams(text: _dua.sharedText(), subject: _dua.title),
     );
+  }
+
+  void _shareAsImage() {
+    context.push(ShareAsImageScreen.dua(_dua));
   }
 
   Future<void> _edit() async {

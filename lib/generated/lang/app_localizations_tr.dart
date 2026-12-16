@@ -1114,17 +1114,17 @@ class STr extends S {
 
   @override
   String shareImageCount(Object count) {
-    return '🔢 Zikir sayısı: $count';
+    return 'Zikir sayısı: $count';
   }
 
   @override
   String shareImageFadl(Object value) {
-    return '🏆 Fazilet: $value';
+    return 'Fazilet: $value';
   }
 
   @override
   String shareImageSource(Object source) {
-    return '📚 Kaynak: $source';
+    return 'Kaynak: $source';
   }
 
   @override
@@ -1806,4 +1806,54 @@ class STr extends S {
 
   @override
   String get duaSourceTypePersonal => 'Kişisel dua';
+
+  @override
+  String get shareImageBackgroundStyle => 'Arka plan stili';
+
+  @override
+  String get shareImageBackgroundPlain => 'Sade';
+
+  @override
+  String get shareImageBackgroundPattern => 'İslami desen';
+
+  @override
+  String get shareImageBackgroundMosque => 'Cami';
+
+  @override
+  String get shareImageBackgroundFrame => 'Süslü çerçeve';
+
+  @override
+  String get shareImageAppearance => 'Görünüm';
+
+  @override
+  String get shareImageColors => 'Renkler';
+
+  @override
+  String get shareImageTypography => 'Yazı tipleri';
+
+  @override
+  String get shareImageContentOptions => 'İçerik';
+
+  @override
+  String get shareImageBodyFont => 'Metin yazı tipi';
+
+  @override
+  String get shareImageTitleFont => 'Başlık yazı tipi';
+
+  @override
+  String get shareImageFontSize => 'Yazı boyutu';
+
+  @override
+  String get shareImageMatchTheme => 'Mevcut temayla eşleştir';
+
+  @override
+  String get shareImageCustomize => 'Tasarımı özelleştir';
+
+  @override
+  String shareImageZikrNumber(int number) {
+    return 'Zikir #$number';
+  }
+
+  @override
+  String get shareImageBrand => 'Elmoslem Pro uygulaması';
 }

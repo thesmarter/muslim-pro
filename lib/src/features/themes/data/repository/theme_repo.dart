@@ -12,7 +12,7 @@ class ThemeRepo {
 
   Brightness _getBrightness() {
     final String? brightness = box.read(_brightnessKey) as String?;
-    return brightness == Brightness.light.toString() ? Brightness.light : Brightness.dark;
+    return brightness == Brightness.dark.toString() ? Brightness.dark : Brightness.light;
   }
 
   ///
@@ -75,7 +75,7 @@ class ThemeRepo {
 
   Color getBackgroundColor() {
     final int? colorValue = box.read(_backgroundColorKey) as int?;
-    return colorValue != null ? Color(colorValue) : Colors.black;
+    return colorValue != null ? Color(colorValue) : Colors.white;
   }
 
   Future setBackgroundColor(Color color) async {

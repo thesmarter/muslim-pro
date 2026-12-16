@@ -14,9 +14,11 @@ import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/core/functions/show_toast.dart';
-import 'package:muslim/src/features/home/data/models/zikr_title.dart';
+import 'package:muslim/src/features/duas/data/models/dua_item.dart';
 import 'package:muslim/src/features/home/data/repository/hisn_db_helper.dart';
+import 'package:muslim/src/features/share_as_image/data/models/share_background_style.dart';
 import 'package:muslim/src/features/share_as_image/data/models/share_image_settings.dart';
+import 'package:muslim/src/features/share_as_image/data/models/shareable_content.dart';
 import 'package:muslim/src/features/share_as_image/data/models/shareable_image_card_settings.dart';
 import 'package:muslim/src/features/share_as_image/data/repository/share_as_image_const.dart';
 import 'package:muslim/src/features/share_as_image/data/repository/share_as_image_repo.dart';
@@ -46,104 +48,123 @@ class ShareImageCubit extends Cubit<ShareImageState> {
   }
 
   ///MARK: Split
-  int charPer1080(int standardLength, String text) {
-    if (text.length < standardLength) {
-      return standardLength;
+
+  /// Splits [text] into balanced pages around word boundaries so each page
+  /// fits comfortably inside the 1080x1080 card without shrinking the text
+  /// to an unreadable size.
+  List<TextRange> splitTextIntoChunks(
+    String text, {
+    int maxCharsPerPage = kShareImageMaxCharsPerPage,
+  }) {
+    if (text.trim().isEmpty) {
+      return [TextRange(start: 0, end: text.length)];
+    }
+    final tokens = RegExp(r'\S+').allMatches(text).toList();
+    if (tokens.isEmpty) {
+      return [TextRange(start: 0, end: text.length)];
     }
 
-    final chunkCount = (text.split(" ").length / standardLength).ceil();
+    final totalLength = tokens.fold<int>(0, (sum, token) => sum + token.end - token.start);
+    final chunkCount = (totalLength / maxCharsPerPage).ceil().clamp(
+      1,
+      tokens.length,
+    );
+    final targetLength = (totalLength / chunkCount).ceil();
 
-    final charLength = text.split(" ").length ~/ chunkCount;
-    final overflowChars = text.split(" ").length % chunkCount;
-    final result = charLength + overflowChars;
+    final ranges = <TextRange>[];
+    var chunkStart = 0;
+    var chunkLength = 0;
+    var chunksClosed = 0;
 
-    return result + 2;
+    for (var i = 0; i < tokens.length; i++) {
+      final token = tokens[i];
+      final tokenLength = token.end - token.start;
+      final extra = chunkLength == 0 ? 0 : 1;
+
+      final canCloseChunk =
+          chunksClosed < chunkCount - 1 &&
+          chunkLength > 0 &&
+          chunkLength + extra + tokenLength > targetLength;
+
+      if (canCloseChunk) {
+        ranges.add(TextRange(start: chunkStart, end: tokens[i - 1].end));
+        chunksClosed++;
+        chunkStart = token.start;
+        chunkLength = tokenLength;
+      } else {
+        chunkLength += extra + tokenLength;
+      }
+    }
+
+    ranges.add(TextRange(start: chunkStart, end: tokens.last.end));
+    return ranges;
   }
 
-  List<TextRange> splitStringIntoChunksRange(String text, int wordsPerChunk) {
-    // Handle edge cases
-    if (text.isEmpty || wordsPerChunk <= 0) {
-      return [];
-    }
-
-    final List<String> words = text.split(' ');
-    final List<TextRange> chunkIndices = [];
-
-    int chunkStart = 0;
-    int wordCount = 0;
-    int currentPos = 0;
-
-    for (int i = 0; i < words.length; i++) {
-      // Get the word's start and end indices in the text
-      final String word = words[i];
-      final int wordStart = text.indexOf(word, currentPos);
-      final int wordEnd = wordStart + word.length;
-
-      if (wordCount < wordsPerChunk) {
-        // Add the word to the current chunk
-        wordCount++;
-        currentPos = wordEnd;
-      }
-
-      // If the chunk reaches the word limit, finalize it
-      if (wordCount == wordsPerChunk || i == words.length - 1) {
-        chunkIndices.add(TextRange(start: chunkStart, end: wordEnd));
-
-        // Start a new chunk
-        chunkStart = wordEnd + 1; // Skip the space
-        wordCount = 0;
-      }
-    }
-
-    return chunkIndices;
-  }
-
-  FutureOr start(DbContent content) async {
+  FutureOr start(ShareImageInput input) async {
     final ShareImageSettings shareImageSettings = shareAsImageRepo.shareImageSettings;
-    final isContainsQuranText = content.content.contains("QuranText");
-    late final DbContent content2Set;
-    if (isContainsQuranText) {
-      content2Set = content.copyWith(content: await content.getPlainText());
-    } else {
-      content2Set = content;
-    }
 
-    final baseTitle = await _getTitle(content2Set);
+    final ShareableContent content = switch (input) {
+      ZikrShareInput(:final content) => await _buildZikrContent(content),
+      DuaShareInput(:final dua) => _buildDuaContent(dua),
+    };
 
-    final settings = const ShareableImageCardSettings.defaultSettings().copyWith(
-      wordsCountPerSize: 120,
-    );
+    const settings = ShareableImageCardSettings.defaultSettings();
 
-    final String proccessedText = content2Set.content;
-    final charsPerChunk = charPer1080(settings.wordsCountPerSize, proccessedText);
-
-    final List<TextRange> splittedMatnRanges = splitStringIntoChunksRange(
-      proccessedText,
-      charsPerChunk,
-    );
-
+    final List<TextRange> splittedMatnRanges = splitTextIntoChunks(content.text);
     imageKeys = List.generate(splittedMatnRanges.length, (index) => GlobalKey());
+
+    if (isClosed) return;
     emit(
       ShareImageLoadedState(
-        content: content2Set,
-        title: baseTitle,
+        content: content,
         shareImageSettings: shareImageSettings,
         showLoadingIndicator: false,
-        settings: settings.copyWith(wordsCountPerSize: charsPerChunk),
+        settings: settings,
         splittedMatn: splittedMatnRanges,
         activeIndex: 0,
       ),
     );
   }
 
-  FutureOr<DbTitle> _getTitle(DbContent content) async {
-    final DbTitle title;
-    if (content.titleId >= 0) {
-      title = await sl<HisnDBHelper>().getTitleById(id: content.titleId);
-    } else {
-      title = const DbTitle(id: -1, name: "أحاديث منتشرة لا تصح", freq: "", order: -1);
+  Future<ShareableContent> _buildZikrContent(DbContent content) async {
+    final containsQuran = content.content.contains('QuranText');
+    final plainText = containsQuran ? await content.getPlainText() : content.content;
+    final titleName = await _getTitleName(content.titleId);
+
+    return ShareableContent(
+      kind: ShareableContentKind.zikr,
+      id: content.id,
+      title: titleName,
+      text: plainText,
+      count: content.count,
+      fadl: content.fadl,
+      source: content.source,
+      order: content.order,
+      containsQuran: containsQuran,
+      isFakeHadith: content.titleId < 0,
+    );
+  }
+
+  ShareableContent _buildDuaContent(DbDua dua) {
+    final title = dua.title.trim();
+    return ShareableContent(
+      kind: ShareableContentKind.dua,
+      id: dua.id ?? 0,
+      title: title.isEmpty ? 'دعاء' : title,
+      text: dua.text,
+      fadl: dua.fadl,
+      source: dua.source,
+      grade: dua.hadithGrade,
+      reference: dua.referenceNumber,
+    );
+  }
+
+  Future<String> _getTitleName(int titleId) async {
+    if (titleId >= 0) {
+      final title = await sl<HisnDBHelper>().getTitleById(id: titleId);
+      return title.name;
     }
-    return title;
+    return 'أحاديث منتشرة لا تصح';
   }
 
   /// MARK: ** EVENTS **
@@ -153,8 +174,11 @@ class ShareImageCubit extends Cubit<ShareImageState> {
     if (state is! ShareImageLoadedState) return;
 
     await shareAsImageRepo.updateShareImageSettings(shareImageSettings);
+    if (isClosed) return;
 
-    emit(state.copyWith(shareImageSettings: shareImageSettings));
+    final currentState = this.state;
+    if (currentState is! ShareImageLoadedState) return;
+    emit(currentState.copyWith(shareImageSettings: shareImageSettings));
   }
 
   /// MARK: Colors EVENTS
@@ -163,35 +187,52 @@ class ShareImageCubit extends Cubit<ShareImageState> {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(bodyTextColor: color));
+    await _updateSettings(state.shareImageSettings.copyWith(bodyTextColor: color));
   }
 
   Future<void> updateTitleColor(Color color) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(titleTextColor: color));
+    await _updateSettings(state.shareImageSettings.copyWith(titleTextColor: color));
   }
 
   Future<void> updateBackgroundColor(Color color) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(backgroundColor: color));
+    await _updateSettings(state.shareImageSettings.copyWith(backgroundColor: color));
   }
 
   Future<void> updateAdditionalTextColor(Color color) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(additionalTextColor: color));
+    await _updateSettings(
+      state.shareImageSettings.copyWith(additionalTextColor: color),
+    );
   }
 
-  void resetColors() {
+  Future<void> applyColorsFromTheme(ColorScheme scheme) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(
+    final isDark = scheme.brightness == Brightness.dark;
+    await _updateSettings(
+      state.shareImageSettings.copyWith(
+        backgroundColor: isDark ? scheme.surface : scheme.surfaceContainerLowest,
+        titleTextColor: scheme.primary,
+        bodyTextColor: scheme.onSurface,
+        additionalTextColor: scheme.onSurfaceVariant,
+      ),
+    );
+  }
+
+  Future<void> resetColors() async {
+    final state = this.state;
+    if (state is! ShareImageLoadedState) return;
+
+    await _updateSettings(
       state.shareImageSettings.copyWith(
         titleTextColor: kShareImageTitleTextColor,
         bodyTextColor: kShareImageBodyTextColor,
@@ -201,14 +242,50 @@ class ShareImageCubit extends Cubit<ShareImageState> {
     );
   }
 
+  /// MARK: Appearance EVENTS
+
+  Future<void> updateBackgroundStyle(ShareBackgroundStyle style) async {
+    final state = this.state;
+    if (state is! ShareImageLoadedState) return;
+
+    await _updateSettings(state.shareImageSettings.copyWith(backgroundStyle: style));
+  }
+
+  Future<void> cycleBackgroundStyle() async {
+    final state = this.state;
+    if (state is! ShareImageLoadedState) return;
+
+    const styles = ShareBackgroundStyle.values;
+    final currentIndex = styles.indexOf(state.shareImageSettings.backgroundStyle);
+    final nextStyle = styles[(currentIndex + 1) % styles.length];
+    await updateBackgroundStyle(nextStyle);
+  }
+
+  Future<void> updateBodyFontFamily(String family) async {
+    final state = this.state;
+    if (state is! ShareImageLoadedState) return;
+
+    await _updateSettings(state.shareImageSettings.copyWith(bodyFontFamily: family));
+  }
+
+  Future<void> updateTitleFontFamily(String family) async {
+    final state = this.state;
+    if (state is! ShareImageLoadedState) return;
+
+    await _updateSettings(state.shareImageSettings.copyWith(titleFontFamily: family));
+  }
+
   /// MARK: Font EVENTS
+
   Future<void> _changFontSize(double value) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    final double tempValue = value.clamp(10, 70);
-    _updateSettings(state.shareImageSettings.copyWith(fontSize: tempValue));
+    final double tempValue = value.clamp(10, 60);
+    await _updateSettings(state.shareImageSettings.copyWith(fontSize: tempValue));
   }
+
+  Future<void> updateFontSize(double value) => _changFontSize(value);
 
   void increaseFontSize() {
     final state = this.state;
@@ -231,35 +308,35 @@ class ShareImageCubit extends Cubit<ShareImageState> {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(imageQuality: value));
+    await _updateSettings(state.shareImageSettings.copyWith(imageQuality: value));
   }
 
   Future<void> uodateShowFadl({required bool value}) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(showFadl: value));
+    await _updateSettings(state.shareImageSettings.copyWith(showFadl: value));
   }
 
   Future<void> updateShowSource({required bool value}) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(showSource: value));
+    await _updateSettings(state.shareImageSettings.copyWith(showSource: value));
   }
 
   Future<void> updateShowZikrIndex({required bool value}) async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(showZikrIndex: value));
+    await _updateSettings(state.shareImageSettings.copyWith(showZikrIndex: value));
   }
 
   Future<void> toggleRemoveDiacritics() async {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(
+    await _updateSettings(
       state.shareImageSettings.copyWith(
         removeDiacritics: !state.shareImageSettings.removeDiacritics,
       ),
@@ -270,7 +347,7 @@ class ShareImageCubit extends Cubit<ShareImageState> {
     final state = this.state;
     if (state is! ShareImageLoadedState) return;
 
-    _updateSettings(state.shareImageSettings.copyWith(imageWidth: value));
+    await _updateSettings(state.shareImageSettings.copyWith(imageWidth: value));
   }
 
   void fitImageToScreen(BuildContext context) {
@@ -319,7 +396,7 @@ class ShareImageCubit extends Cubit<ShareImageState> {
 
       if (byteData == null) return;
 
-      final fileName = _getHadithOutputFileName(
+      final fileName = _getOutputFileName(
         state.content,
         state.activeIndex,
         state.splittedMatn.length,
@@ -336,19 +413,19 @@ class ShareImageCubit extends Cubit<ShareImageState> {
       }
     } catch (e) {
       hisnPrint(e.toString());
+    } finally {
+      if (!isClosed) {
+        final currentState = this.state;
+        if (currentState is ShareImageLoadedState) {
+          emit(currentState.copyWith(showLoadingIndicator: false));
+        }
+      }
     }
-
-    emit(state.copyWith(showLoadingIndicator: false));
   }
 
-  String _getHadithOutputFileName(DbContent zikr, int index, int length) {
-    return _getOutputFileName("Hisn-${zikr.id}_${index + 1}_of_$length");
-  }
-
-  String _getOutputFileName(String outputFileName) {
+  String _getOutputFileName(ShareableContent content, int index, int length) {
     final String timestamp = DateTime.now().millisecondsSinceEpoch.toString();
-    final fileName = "$outputFileName-$timestamp.png";
-    return fileName;
+    return '${content.filePrefix}-${content.id}_${index + 1}_of_$length-$timestamp.png';
   }
 
   Future _saveDesktop(List<ByteData> filesData, {required List<String> fileName}) async {
@@ -380,14 +457,20 @@ class ShareImageCubit extends Cubit<ShareImageState> {
       if (!context.mounted) return;
       final box = context.findRenderObject()! as RenderBox;
       await SharePlus.instance.share(
-        ShareParams(files: xFiles, sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size),
+        ShareParams(
+          files: xFiles,
+          sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
+        ),
       );
     } catch (e) {
       hisnPrint(e);
-    }
-
-    for (final file in xFiles) {
-      await File(file.path).delete();
+    } finally {
+      for (final file in xFiles) {
+        final fileObj = File(file.path);
+        if (fileObj.existsSync()) {
+          await fileObj.delete();
+        }
+      }
     }
   }
 
@@ -406,10 +489,7 @@ class ShareImageCubit extends Cubit<ShareImageState> {
 
       final byteData = await image?.toByteData(format: ImageByteFormat.png);
 
-      if (byteData == null) {
-        emit(state.copyWith(showLoadingIndicator: false));
-        return;
-      }
+      if (byteData == null) return;
 
       final uint8List = byteData.buffer.asUint8List();
 
@@ -426,15 +506,23 @@ class ShareImageCubit extends Cubit<ShareImageState> {
       await file.writeAsBytes(uint8List);
 
       await Gal.putImage(file.path);
-      showToast(
-        msg: S.of(captureWidgetController.imageKey.currentContext!).imageSavedSuccessfully,
-        type: ToastType.success,
-      );
+      final messageContext = captureWidgetController.imageKey.currentContext;
+      if (messageContext != null && messageContext.mounted) {
+        showToast(
+          msg: S.of(messageContext).imageSavedSuccessfully,
+          type: ToastType.success,
+        );
+      }
     } catch (e) {
       hisnPrint(e.toString());
+    } finally {
+      if (!isClosed) {
+        final currentState = this.state;
+        if (currentState is ShareImageLoadedState) {
+          emit(currentState.copyWith(showLoadingIndicator: false));
+        }
+      }
     }
-
-    emit(state.copyWith(showLoadingIndicator: false));
   }
 
   /// **************************
@@ -442,6 +530,7 @@ class ShareImageCubit extends Cubit<ShareImageState> {
   @override
   Future<void> close() {
     transformationController.dispose();
+    pageController.dispose();
     return super.close();
   }
 

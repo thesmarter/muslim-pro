@@ -110,10 +110,16 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
   late Brightness _brightness;
   List<PersistentTabConfig>? _tabsCache;
   String _tabsCacheKey = '';
+  late final List<GlobalKey<NavigatorState>> _tabNavigatorKeys;
+  List<int> _arrangement = const [];
 
   @override
   void initState() {
     _navController = PersistentTabController();
+    _tabNavigatorKeys = List.generate(
+      appDashboardTabs.length,
+      (_) => GlobalKey<NavigatorState>(),
+    );
     WidgetsBinding.instance.addObserver(this);
     _brightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
     super.initState();
@@ -194,12 +200,49 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
     super.dispose();
   }
 
+  int _homeTabIndex(List<int> arrangement) {
+    final int componentIndex = appDashboardTabs.indexWhere(
+      (tab) => tab.widget is TitlesScreen,
+    );
+    if (componentIndex == -1) return -1;
+    return arrangement.indexOf(componentIndex);
+  }
+
+  /// Handles the Android system back button for the whole dashboard.
+  ///
+  /// Back must never exit the app while there is somewhere to go inside it:
+  /// close the side drawer, pop a pushed screen inside the active tab, return
+  /// to the previous tab, or fall back to the main tab. Only then does back
+  /// leave the app. [PersistentTabView]'s own back handler is disabled so it
+  /// cannot race with this method (both would otherwise react to the same
+  /// system back event).
   void _handleSystemBack() {
     final drawer = ZoomDrawer.of(context);
     if (drawer != null && drawer.isOpen()) {
       drawer.close();
       return;
     }
+
+    final int index = _navController.index;
+    if (index >= 0 && index < _tabNavigatorKeys.length) {
+      final NavigatorState? tabNavigator = _tabNavigatorKeys[index].currentState;
+      if (tabNavigator != null && tabNavigator.canPop()) {
+        tabNavigator.pop();
+        return;
+      }
+    }
+
+    if (!_navController.historyIsEmpty()) {
+      _navController.jumpToPreviousTab();
+      return;
+    }
+
+    final int homeIndex = _homeTabIndex(_arrangement);
+    if (homeIndex != -1 && index != homeIndex) {
+      _navController.jumpToTab(homeIndex);
+      return;
+    }
+
     SystemNavigator.pop();
   }
 
@@ -253,23 +296,26 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
           activeForegroundColor: colorScheme.primary,
           inactiveForegroundColor: colorScheme.onSurface.withValues(alpha: 0.5),
         ),
-        navigatorConfig: isQuranTab
-            ? NavigatorConfig(
-                navigatorObservers: [
+        navigatorConfig: NavigatorConfig(
+          navigatorKey: _tabNavigatorKeys[index],
+          navigatorObservers: isQuranTab
+              ? [
                   _QuranTabUnderflowGuard(
                     onTabNavigatorEmptied: () {
                       if (!mounted) return;
-                      final int homeIndex = arrangement.indexWhere(
-                        (idx) => appDashboardTabs[idx].widget is TitlesScreen,
-                      );
-                      if (homeIndex != -1) {
+                      if (!_navController.historyIsEmpty()) {
+                        _navController.jumpToPreviousTab();
+                        return;
+                      }
+                      final int homeIndex = _homeTabIndex(arrangement);
+                      if (homeIndex != -1 && _navController.index != homeIndex) {
                         _navController.jumpToTab(homeIndex);
                       }
                     },
                   ),
-                ],
-              )
-            : null,
+                ]
+              : const <NavigatorObserver>[],
+        ),
       );
     });
   }
@@ -314,6 +360,7 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
             if (mainTabIndex < 0) {
               return const Loading();
             }
+            _arrangement = arrangement;
             // Keep the selected tab selected (by identity) when the user
             // reorders tabs: the controller index refers to positions, so
             // translate the previously selected component to its new index.
@@ -343,6 +390,8 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
                 builder: (context, child) {
                   return PersistentTabView(
                     controller: _navController,
+                    // Back is handled once by the PopScope above.
+                    handleAndroidBackButtonPress: false,
                     tabs: _cachedTabs(arrangement),
                     navBarBuilder: (navBarConfig) => MuslimBottomNavBar(
                       navBarConfig: navBarConfig,

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -226,6 +227,53 @@ void main() {
 
     expect(find.text('الفهرس'), findsOneWidget);
     expect(find.text('Index'), findsNothing);
+  });
+
+  testWidgets('System back leaves non-home tabs before exiting the app',
+      (tester) async {
+    final calls = <MethodCall>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      calls.add(call);
+      return null;
+    });
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(SystemChannels.platform, null);
+    });
+
+    await tester.pumpWidget(dashboardHarness().build());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final persistentTabView =
+        tester.widget<PersistentTabView>(find.byType(PersistentTabView));
+    final navController = persistentTabView.controller!;
+    navController.jumpToTab(1);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(navController.index, 1);
+
+    final dynamic widgetsAppState = tester.state(find.byType(WidgetsApp));
+
+    // Back from another tab returns to the previous tab, never exits.
+    // ignore: avoid_dynamic_calls
+    await widgetsAppState.didPopRoute();
+    await tester.pumpAndSettle();
+    expect(navController.index, 0);
+    expect(
+      calls.where((c) => c.method == 'SystemNavigator.pop'),
+      isEmpty,
+    );
+
+    // Back on the main tab with an empty tab history exits the app.
+    // ignore: avoid_dynamic_calls
+    await widgetsAppState.didPopRoute();
+    await tester.pumpAndSettle();
+    expect(
+      calls.where((c) => c.method == 'SystemNavigator.pop'),
+      hasLength(1),
+    );
   });
 }
 

@@ -1113,17 +1113,17 @@ class SEn extends S {
 
   @override
   String shareImageCount(Object count) {
-    return '🔢 Dhikr count: $count';
+    return 'Dhikr count: $count';
   }
 
   @override
   String shareImageFadl(Object value) {
-    return '🏆 Fadl: $value';
+    return 'Fadl: $value';
   }
 
   @override
   String shareImageSource(Object source) {
-    return '📚 Source: $source';
+    return 'Source: $source';
   }
 
   @override
@@ -1804,4 +1804,54 @@ class SEn extends S {
 
   @override
   String get duaSourceTypePersonal => 'Personal dua';
+
+  @override
+  String get shareImageBackgroundStyle => 'Background style';
+
+  @override
+  String get shareImageBackgroundPlain => 'Plain';
+
+  @override
+  String get shareImageBackgroundPattern => 'Islamic pattern';
+
+  @override
+  String get shareImageBackgroundMosque => 'Mosque';
+
+  @override
+  String get shareImageBackgroundFrame => 'Ornamental frame';
+
+  @override
+  String get shareImageAppearance => 'Appearance';
+
+  @override
+  String get shareImageColors => 'Colors';
+
+  @override
+  String get shareImageTypography => 'Fonts';
+
+  @override
+  String get shareImageContentOptions => 'Content';
+
+  @override
+  String get shareImageBodyFont => 'Text font';
+
+  @override
+  String get shareImageTitleFont => 'Title font';
+
+  @override
+  String get shareImageFontSize => 'Font size';
+
+  @override
+  String get shareImageMatchTheme => 'Match current theme';
+
+  @override
+  String get shareImageCustomize => 'Customize design';
+
+  @override
+  String shareImageZikrNumber(int number) {
+    return 'Dhikr #$number';
+  }
+
+  @override
+  String get shareImageBrand => 'Elmoslem Pro app';
 }

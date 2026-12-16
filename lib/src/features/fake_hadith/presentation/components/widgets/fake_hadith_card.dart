@@ -128,7 +128,7 @@ class _TopBar extends StatelessWidget {
               hasAudio: false,
             );
 
-            context.push(ShareAsImageScreen(dbContent: dbContent));
+            context.push(ShareAsImageScreen.zikr(dbContent));
           },
         ),
         IconButton(

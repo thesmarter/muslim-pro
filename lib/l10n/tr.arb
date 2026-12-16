@@ -357,9 +357,9 @@
   "settings": "Ayarlar",
   "share": "Paylaş",
   "shareAsImage": "Resim olarak paylaş",
-  "shareImageCount": "🔢 Zikir sayısı: {count}",
-  "shareImageFadl": "🏆 Fazilet: {value}",
-  "shareImageSource": "📚 Kaynak: {source}",
+  "shareImageCount": "Zikir sayısı: {count}",
+  "shareImageFadl": "Fazilet: {value}",
+  "shareImageSource": "Kaynak: {source}",
   "shareZikr": "Zikri Paylaş",
   "shouldBe": "Olması gereken:",
   "showAudioBar": "Ses Çubuğunu Göster",
@@ -584,5 +584,28 @@
   "duaSourceType": "Kaynak türü",
   "duaSourceTypeQuran": "Kur'an",
   "duaSourceTypeHadith": "Hadis",
-  "duaSourceTypePersonal": "Kişisel dua"
+  "duaSourceTypePersonal": "Kişisel dua",
+  "shareImageBackgroundStyle": "Arka plan stili",
+  "shareImageBackgroundPlain": "Sade",
+  "shareImageBackgroundPattern": "İslami desen",
+  "shareImageBackgroundMosque": "Cami",
+  "shareImageBackgroundFrame": "Süslü çerçeve",
+  "shareImageAppearance": "Görünüm",
+  "shareImageColors": "Renkler",
+  "shareImageTypography": "Yazı tipleri",
+  "shareImageContentOptions": "İçerik",
+  "shareImageBodyFont": "Metin yazı tipi",
+  "shareImageTitleFont": "Başlık yazı tipi",
+  "shareImageFontSize": "Yazı boyutu",
+  "shareImageMatchTheme": "Mevcut temayla eşleştir",
+  "shareImageCustomize": "Tasarımı özelleştir",
+  "shareImageZikrNumber": "Zikir #{number}",
+  "@shareImageZikrNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImageBrand": "Elmoslem Pro uygulaması"
 }

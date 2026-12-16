@@ -357,9 +357,9 @@
   "settings": "Settings",
   "share": "Share",
   "shareAsImage": "Share as image",
-  "shareImageCount": "🔢 Dhikr count: {count}",
-  "shareImageFadl": "🏆 Fadl: {value}",
-  "shareImageSource": "📚 Source: {source}",
+  "shareImageCount": "Dhikr count: {count}",
+  "shareImageFadl": "Fadl: {value}",
+  "shareImageSource": "Source: {source}",
   "shareZikr": "Share Zikr",
   "shouldBe": "It should be:",
   "showAudioBar": "Show Audio Bar",
@@ -584,5 +584,28 @@
   "duaSourceType": "Source type",
   "duaSourceTypeQuran": "Quran",
   "duaSourceTypeHadith": "Hadith",
-  "duaSourceTypePersonal": "Personal dua"
+  "duaSourceTypePersonal": "Personal dua",
+  "shareImageBackgroundStyle": "Background style",
+  "shareImageBackgroundPlain": "Plain",
+  "shareImageBackgroundPattern": "Islamic pattern",
+  "shareImageBackgroundMosque": "Mosque",
+  "shareImageBackgroundFrame": "Ornamental frame",
+  "shareImageAppearance": "Appearance",
+  "shareImageColors": "Colors",
+  "shareImageTypography": "Fonts",
+  "shareImageContentOptions": "Content",
+  "shareImageBodyFont": "Text font",
+  "shareImageTitleFont": "Title font",
+  "shareImageFontSize": "Font size",
+  "shareImageMatchTheme": "Match current theme",
+  "shareImageCustomize": "Customize design",
+  "shareImageZikrNumber": "Dhikr #{number}",
+  "@shareImageZikrNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImageBrand": "Elmoslem Pro app"
 }

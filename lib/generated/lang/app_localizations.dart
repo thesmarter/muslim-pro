@@ -2200,19 +2200,19 @@ abstract class S {
   /// No description provided for @shareImageCount.
   ///
   /// In en, this message translates to:
-  /// **'🔢 Dhikr count: {count}'**
+  /// **'Dhikr count: {count}'**
   String shareImageCount(Object count);
 
   /// No description provided for @shareImageFadl.
   ///
   /// In en, this message translates to:
-  /// **'🏆 Fadl: {value}'**
+  /// **'Fadl: {value}'**
   String shareImageFadl(Object value);
 
   /// No description provided for @shareImageSource.
   ///
   /// In en, this message translates to:
-  /// **'📚 Source: {source}'**
+  /// **'Source: {source}'**
   String shareImageSource(Object source);
 
   /// No description provided for @shareZikr.
@@ -3522,6 +3522,102 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Personal dua'**
   String get duaSourceTypePersonal;
+
+  /// No description provided for @shareImageBackgroundStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Background style'**
+  String get shareImageBackgroundStyle;
+
+  /// No description provided for @shareImageBackgroundPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain'**
+  String get shareImageBackgroundPlain;
+
+  /// No description provided for @shareImageBackgroundPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic pattern'**
+  String get shareImageBackgroundPattern;
+
+  /// No description provided for @shareImageBackgroundMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque'**
+  String get shareImageBackgroundMosque;
+
+  /// No description provided for @shareImageBackgroundFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Ornamental frame'**
+  String get shareImageBackgroundFrame;
+
+  /// No description provided for @shareImageAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get shareImageAppearance;
+
+  /// No description provided for @shareImageColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get shareImageColors;
+
+  /// No description provided for @shareImageTypography.
+  ///
+  /// In en, this message translates to:
+  /// **'Fonts'**
+  String get shareImageTypography;
+
+  /// No description provided for @shareImageContentOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get shareImageContentOptions;
+
+  /// No description provided for @shareImageBodyFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Text font'**
+  String get shareImageBodyFont;
+
+  /// No description provided for @shareImageTitleFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Title font'**
+  String get shareImageTitleFont;
+
+  /// No description provided for @shareImageFontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Font size'**
+  String get shareImageFontSize;
+
+  /// No description provided for @shareImageMatchTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Match current theme'**
+  String get shareImageMatchTheme;
+
+  /// No description provided for @shareImageCustomize.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize design'**
+  String get shareImageCustomize;
+
+  /// No description provided for @shareImageZikrNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr #{number}'**
+  String shareImageZikrNumber(int number);
+
+  /// No description provided for @shareImageBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Elmoslem Pro app'**
+  String get shareImageBrand;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

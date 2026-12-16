@@ -360,9 +360,9 @@
   "settings": "الإعدادات",
   "share": "مشاركة",
   "shareAsImage": "مشاركة كصورة",
-  "shareImageCount": "🔢 عدد مرات الذكر: {count}",
-  "shareImageFadl": "🏆 الفضل: {value}",
-  "shareImageSource": "📚 المصدر: {source}",
+  "shareImageCount": "عدد مرات الذكر: {count}",
+  "shareImageFadl": "الفضل: {value}",
+  "shareImageSource": "المصدر: {source}",
   "shareZikr": "مشاركة الذكر",
   "shouldBe": "والصواب",
   "showAudioBar": "عرض شريط الصوت",
@@ -587,5 +587,28 @@
   "duaSourceType": "نوع المصدر",
   "duaSourceTypeQuran": "قرآن",
   "duaSourceTypeHadith": "حديث",
-  "duaSourceTypePersonal": "دعاء شخصي"
+  "duaSourceTypePersonal": "دعاء شخصي",
+  "shareImageBackgroundStyle": "نمط الخلفية",
+  "shareImageBackgroundPlain": "بسيط",
+  "shareImageBackgroundPattern": "زخرفة إسلامية",
+  "shareImageBackgroundMosque": "مسجد",
+  "shareImageBackgroundFrame": "إطار مزخرف",
+  "shareImageAppearance": "المظهر",
+  "shareImageColors": "الألوان",
+  "shareImageTypography": "الخطوط",
+  "shareImageContentOptions": "المحتوى",
+  "shareImageBodyFont": "خط النص",
+  "shareImageTitleFont": "خط العنوان",
+  "shareImageFontSize": "حجم الخط",
+  "shareImageMatchTheme": "مطابقة المظهر الحالي",
+  "shareImageCustomize": "تخصيص التصميم",
+  "shareImageZikrNumber": "ذكر رقم {number}",
+  "@shareImageZikrNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImageBrand": "تطبيق حصن المسلم"
 }

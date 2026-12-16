@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:muslim/src/features/share_as_image/data/models/share_background_style.dart';
+import 'package:muslim/src/features/share_as_image/data/repository/share_as_image_const.dart';
 
 class ShareImageSettings extends Equatable {
   final Color titleTextColor;
@@ -15,6 +17,9 @@ class ShareImageSettings extends Equatable {
   final bool removeDiacritics;
   final int imageWidth;
   final double imageQuality;
+  final ShareBackgroundStyle backgroundStyle;
+  final String bodyFontFamily;
+  final String titleFontFamily;
 
   const ShareImageSettings({
     required this.titleTextColor,
@@ -28,6 +33,9 @@ class ShareImageSettings extends Equatable {
     required this.removeDiacritics,
     required this.imageWidth,
     required this.imageQuality,
+    this.backgroundStyle = ShareBackgroundStyle.pattern,
+    this.bodyFontFamily = kShareImageDefaultBodyFont,
+    this.titleFontFamily = kShareImageDefaultTitleFont,
   });
 
   ShareImageSettings copyWith({
@@ -42,6 +50,9 @@ class ShareImageSettings extends Equatable {
     bool? removeDiacritics,
     int? imageWidth,
     double? imageQuality,
+    ShareBackgroundStyle? backgroundStyle,
+    String? bodyFontFamily,
+    String? titleFontFamily,
   }) {
     return ShareImageSettings(
       titleTextColor: titleTextColor ?? this.titleTextColor,
@@ -55,6 +66,9 @@ class ShareImageSettings extends Equatable {
       removeDiacritics: removeDiacritics ?? this.removeDiacritics,
       imageWidth: imageWidth ?? this.imageWidth,
       imageQuality: imageQuality ?? this.imageQuality,
+      backgroundStyle: backgroundStyle ?? this.backgroundStyle,
+      bodyFontFamily: bodyFontFamily ?? this.bodyFontFamily,
+      titleFontFamily: titleFontFamily ?? this.titleFontFamily,
     );
   }
 
@@ -72,6 +86,9 @@ class ShareImageSettings extends Equatable {
       removeDiacritics,
       imageWidth,
       imageQuality,
+      backgroundStyle,
+      bodyFontFamily,
+      titleFontFamily,
     ];
   }
 
@@ -88,22 +105,36 @@ class ShareImageSettings extends Equatable {
       'removeDiacritics': removeDiacritics,
       'imageWidth': imageWidth,
       'imageQuality': imageQuality,
+      'backgroundStyle': backgroundStyle.storageKey,
+      'bodyFontFamily': bodyFontFamily,
+      'titleFontFamily': titleFontFamily,
     };
   }
 
+  /// Tolerant parser so settings saved by older app versions (missing the
+  /// newer background/font fields) keep loading with sensible defaults.
   factory ShareImageSettings.fromMap(Map<String, dynamic> map) {
+    int readColor(String key, Color fallback) => (map[key] as int?) ?? fallback.toARGB32();
+
     return ShareImageSettings(
-      titleTextColor: Color(map['titleTextColor'] as int),
-      bodyTextColor: Color(map['bodyTextColor'] as int),
-      additionalTextColor: Color(map['additionalTextColor'] as int),
-      backgroundColor: Color(map['backgroundColor'] as int),
-      fontSize: map['fontSize'] as double,
-      showFadl: map['showFadl'] as bool,
-      showSource: map['showSource'] as bool,
-      showZikrIndex: map['showZikrIndex'] as bool,
-      removeDiacritics: map['removeDiacritics'] as bool,
-      imageWidth: map['imageWidth'] as int,
-      imageQuality: map['imageQuality'] as double,
+      titleTextColor: Color(readColor('titleTextColor', kShareImageTitleTextColor)),
+      bodyTextColor: Color(readColor('bodyTextColor', kShareImageBodyTextColor)),
+      additionalTextColor: Color(
+        readColor('additionalTextColor', kShareImageAdditionalTextColor),
+      ),
+      backgroundColor: Color(readColor('backgroundColor', kShareImageBackgroundColor)),
+      fontSize: (map['fontSize'] as num?)?.toDouble() ?? 25,
+      showFadl: map['showFadl'] as bool? ?? true,
+      showSource: map['showSource'] as bool? ?? true,
+      showZikrIndex: map['showZikrIndex'] as bool? ?? false,
+      removeDiacritics: map['removeDiacritics'] as bool? ?? false,
+      imageWidth: map['imageWidth'] as int? ?? 600,
+      imageQuality: (map['imageQuality'] as num?)?.toDouble() ?? 2,
+      backgroundStyle: ShareBackgroundStyle.fromStorageKey(
+        map['backgroundStyle'] as String?,
+      ),
+      bodyFontFamily: map['bodyFontFamily'] as String? ?? kShareImageDefaultBodyFont,
+      titleFontFamily: map['titleFontFamily'] as String? ?? kShareImageDefaultTitleFont,
     );
   }
 

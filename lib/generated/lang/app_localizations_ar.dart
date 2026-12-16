@@ -1111,17 +1111,17 @@ class SAr extends S {
 
   @override
   String shareImageCount(Object count) {
-    return '🔢 عدد مرات الذكر: $count';
+    return 'عدد مرات الذكر: $count';
   }
 
   @override
   String shareImageFadl(Object value) {
-    return '🏆 الفضل: $value';
+    return 'الفضل: $value';
   }
 
   @override
   String shareImageSource(Object source) {
-    return '📚 المصدر: $source';
+    return 'المصدر: $source';
   }
 
   @override
@@ -1802,4 +1802,54 @@ class SAr extends S {
 
   @override
   String get duaSourceTypePersonal => 'دعاء شخصي';
+
+  @override
+  String get shareImageBackgroundStyle => 'نمط الخلفية';
+
+  @override
+  String get shareImageBackgroundPlain => 'بسيط';
+
+  @override
+  String get shareImageBackgroundPattern => 'زخرفة إسلامية';
+
+  @override
+  String get shareImageBackgroundMosque => 'مسجد';
+
+  @override
+  String get shareImageBackgroundFrame => 'إطار مزخرف';
+
+  @override
+  String get shareImageAppearance => 'المظهر';
+
+  @override
+  String get shareImageColors => 'الألوان';
+
+  @override
+  String get shareImageTypography => 'الخطوط';
+
+  @override
+  String get shareImageContentOptions => 'المحتوى';
+
+  @override
+  String get shareImageBodyFont => 'خط النص';
+
+  @override
+  String get shareImageTitleFont => 'خط العنوان';
+
+  @override
+  String get shareImageFontSize => 'حجم الخط';
+
+  @override
+  String get shareImageMatchTheme => 'مطابقة المظهر الحالي';
+
+  @override
+  String get shareImageCustomize => 'تخصيص التصميم';
+
+  @override
+  String shareImageZikrNumber(int number) {
+    return 'ذكر رقم $number';
+  }
+
+  @override
+  String get shareImageBrand => 'تطبيق حصن المسلم';
 }

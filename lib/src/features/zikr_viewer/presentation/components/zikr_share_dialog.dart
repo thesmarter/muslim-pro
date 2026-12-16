@@ -121,7 +121,7 @@ class _ZikrShareDialogState extends State<ZikrShareDialog> {
             tooltip: S.of(context).shareAsImage,
             icon: const Icon(Icons.camera_alt_outlined),
             onPressed: () {
-              context.push(ShareAsImageScreen(dbContent: dbContent));
+              context.push(ShareAsImageScreen.zikr(dbContent));
             },
           ),
           IconButton(

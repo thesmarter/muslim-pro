@@ -357,9 +357,9 @@
   "settings": "ترتیبات",
   "share": "شیئر کریں",
   "shareAsImage": "تصویر کے طور پر شیئر کریں",
-  "shareImageCount": "🔢 ذکر کی تعداد: {count}",
-  "shareImageFadl": "🏆 فضل: {value}",
-  "shareImageSource": "📚 ماخذ: {source}",
+  "shareImageCount": "ذکر کی تعداد: {count}",
+  "shareImageFadl": "فضل: {value}",
+  "shareImageSource": "ماخذ: {source}",
   "shareZikr": "ذکر شیئر کریں",
   "shouldBe": "یہ ہونا چاہیے:",
   "showAudioBar": "آڈیو بار دکھائیں",
@@ -584,5 +584,28 @@
   "duaSourceType": "ماخذ کی قسم",
   "duaSourceTypeQuran": "قرآن",
   "duaSourceTypeHadith": "حدیث",
-  "duaSourceTypePersonal": "ذاتی دعا"
+  "duaSourceTypePersonal": "ذاتی دعا",
+  "shareImageBackgroundStyle": "Background style",
+  "shareImageBackgroundPlain": "Plain",
+  "shareImageBackgroundPattern": "Islamic pattern",
+  "shareImageBackgroundMosque": "Mosque",
+  "shareImageBackgroundFrame": "Ornamental frame",
+  "shareImageAppearance": "Appearance",
+  "shareImageColors": "Colors",
+  "shareImageTypography": "Fonts",
+  "shareImageContentOptions": "Content",
+  "shareImageBodyFont": "Text font",
+  "shareImageTitleFont": "Title font",
+  "shareImageFontSize": "Font size",
+  "shareImageMatchTheme": "Match current theme",
+  "shareImageCustomize": "Customize design",
+  "shareImageZikrNumber": "Dhikr #{number}",
+  "@shareImageZikrNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shareImageBrand": "Elmoslem Pro app"
 }

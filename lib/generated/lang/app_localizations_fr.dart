@@ -1123,17 +1123,17 @@ class SFr extends S {
 
   @override
   String shareImageCount(Object count) {
-    return '🔢 Nombre de dhikr : $count';
+    return 'Nombre de dhikr : $count';
   }
 
   @override
   String shareImageFadl(Object value) {
-    return '🏆 Mérite : $value';
+    return 'Mérite : $value';
   }
 
   @override
   String shareImageSource(Object source) {
-    return '📚 Source : $source';
+    return 'Source : $source';
   }
 
   @override
@@ -1816,4 +1816,54 @@ class SFr extends S {
 
   @override
   String get duaSourceTypePersonal => 'Invocation personnelle';
+
+  @override
+  String get shareImageBackgroundStyle => 'Style d\'arrière-plan';
+
+  @override
+  String get shareImageBackgroundPlain => 'Simple';
+
+  @override
+  String get shareImageBackgroundPattern => 'Motif islamique';
+
+  @override
+  String get shareImageBackgroundMosque => 'Mosquée';
+
+  @override
+  String get shareImageBackgroundFrame => 'Cadre ornemental';
+
+  @override
+  String get shareImageAppearance => 'Apparence';
+
+  @override
+  String get shareImageColors => 'Couleurs';
+
+  @override
+  String get shareImageTypography => 'Polices';
+
+  @override
+  String get shareImageContentOptions => 'Contenu';
+
+  @override
+  String get shareImageBodyFont => 'Police du texte';
+
+  @override
+  String get shareImageTitleFont => 'Police du titre';
+
+  @override
+  String get shareImageFontSize => 'Taille de police';
+
+  @override
+  String get shareImageMatchTheme => 'Adapter au thème actuel';
+
+  @override
+  String get shareImageCustomize => 'Personnaliser le design';
+
+  @override
+  String shareImageZikrNumber(int number) {
+    return 'Dhikr n° $number';
+  }
+
+  @override
+  String get shareImageBrand => 'Application Elmoslem Pro';
 }
