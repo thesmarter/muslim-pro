@@ -1726,7 +1726,7 @@ abstract class S {
   /// No description provided for @onboardingUpdateDesc.
   ///
   /// In en, this message translates to:
-  /// **'Complete Madinah Mushaf in Uthmani script with tajweed colours, multiple display modes and hands-free auto-scroll.\nMultiple tafsir and translations beside every ayah, downloadable for offline reading.\nFull ayah-by-ayah and surah recitation by famous reciters, with offline downloads and resume.\nTap any word for the ten recitations, morphology, grammar and word meanings.\nFixed the oversized Basmala at surah starts in the middle of pages.\nNew: build your memorisation with AI Tasmee — word-by-word tracking with tajweed and pronunciation correction.\nInstant surah and ayah search, plus Mushaf downloads management in Settings.'**
+  /// **'New languages added to the app.\nImproved app size.\nFixed adhan sounds.\nAdded a Duas section.'**
   String get onboardingUpdateDesc;
 
   /// No description provided for @onboardingUpdateTitle.

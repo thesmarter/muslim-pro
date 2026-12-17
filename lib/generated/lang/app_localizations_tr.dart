@@ -875,7 +875,7 @@ class STr extends S {
 
   @override
   String get onboardingUpdateDesc =>
-      'Tecvid renkleriyle Osmanlı hatlı tam Medine Mushafı, çoklu görüntü modları ve dokunmadan otomatik kaydırma.\nHer ayetin yanında indirilebilir çoklu tefsir ve tercümeler, çevrimdışı okuma desteğiyle.\nÜnlü okuyuculardan ayet ayet ve sure sure tam tilavet, çevrimdışı indirme ve kaldığı yerden devam etme ile.\nOn kıraat, sarf, irab ve kelime anlamları için herhangi bir kelimeye dokunun.\nSayfa ortasında başlayan surelerdeki büyük Besmele boyutu düzeltildi.\nYeni: Yapay zekâ Tesmî ile ezberinizi güçlendirin — kelime kelime takip ve tecvid/telaffuz düzeltmesi.\nSure ve ayetlerde anında arama, ayrıca Ayarlar\'dan Mushaf indirmelerini yönetme.';
+      'Uygulamaya yeni diller eklendi.\nUygulama boyutu iyileştirildi.\nEzan sesleri düzeltildi.\nDualar bölümü eklendi.';
 
   @override
   String get onboardingUpdateTitle => 'Uygulama Güncellemesi';
