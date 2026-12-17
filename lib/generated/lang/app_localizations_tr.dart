@@ -264,6 +264,9 @@ class STr extends S {
   String get calculationMethod => 'Hesaplama Yöntemi';
 
   @override
+  String get cancel => 'İptal';
+
+  @override
   String get cardIndex => 'Kart indeksi';
 
   @override
@@ -319,6 +322,12 @@ class STr extends S {
 
   @override
   String get commentarySharh => 'Açıklama';
+
+  @override
+  String get confirmExitAppTitle => 'Uygulama kapatılsın mı?';
+
+  @override
+  String get confirmExitAppMessage => 'Uygulamayı kapatmak istediğinizden emin misiniz?';
 
   @override
   String get contact => 'İletişim';

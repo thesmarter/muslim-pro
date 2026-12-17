@@ -264,6 +264,9 @@ class SAr extends S {
   String get calculationMethod => 'طريقة الحساب';
 
   @override
+  String get cancel => 'إلغاء';
+
+  @override
   String get cardIndex => 'البطاقة رقم';
 
   @override
@@ -319,6 +322,12 @@ class SAr extends S {
 
   @override
   String get commentarySharh => 'الشرح';
+
+  @override
+  String get confirmExitAppTitle => 'إغلاق التطبيق؟';
+
+  @override
+  String get confirmExitAppMessage => 'هل أنت متأكد من إغلاق التطبيق؟';
 
   @override
   String get contact => 'التواصل';

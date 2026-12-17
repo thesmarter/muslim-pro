@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
+import 'package:muslim/src/core/shared/dialogs/exit_app_dialog.dart';
 import 'package:muslim/src/features/home/presentation/screens/home_screen.dart';
 import 'package:muslim/src/features/localization/data/app_language.dart';
 import 'package:muslim/src/features/localization/presentation/components/app_language_tile.dart';
@@ -59,152 +60,155 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 540),
-            child: Column(
-              children: [
-                const SizedBox(height: 28),
-                // App emblem + ornament, echoing the splash header.
-                ExcludeSemantics(
-                  child: Image.asset(
-                    'assets/images/app_icon.png',
-                    width: 76,
-                    height: 76,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                LanguageHeaderDivider(color: colorScheme.primary),
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(
-                    S.of(context).chooseLanguageTitle,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurface,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Text(
-                    S.of(context).chooseLanguageSubtitle,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                // Live preview: a greeting in the selected language.
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    child: Container(
-                      key: ValueKey(_selected.code),
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.primaryContainer.withValues(alpha: 0.45),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: colorScheme.primary.withValues(alpha: 0.25),
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Text(
-                            _selected.greeting,
-                            textDirection: _selected.textDirection,
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: colorScheme.onSurface,
-                              fontFamily: _selected.fontFamily,
-                              fontFamilyFallback: _selected.fontFamilyFallback,
-                              height: _selected.lineHeight,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${_selected.nativeName} · ${_selected.englishName}',
-                            textDirection: _selected.textDirection,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: colorScheme.onSurfaceVariant,
-                              fontFamily: _selected.fontFamily,
-                              fontFamilyFallback: _selected.fontFamilyFallback,
-                              height: _selected.lineHeight,
-                            ),
-                          ),
-                        ],
-                      ),
+    // Root screen with nowhere to go back to: confirm before exiting.
+    return ExitConfirmPopScope(
+      child: Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 540),
+              child: Column(
+                children: [
+                  const SizedBox(height: 28),
+                  // App emblem + ornament, echoing the splash header.
+                  ExcludeSemantics(
+                    child: Image.asset(
+                      'assets/images/app_icon.png',
+                      width: 76,
+                      height: 76,
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                Expanded(
-                  child: ListView.builder(
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    itemCount: AppLanguage.all.length,
-                    itemBuilder: (context, index) {
-                      final language = AppLanguage.all[index];
-                      return AppLanguageTile(
-                        language: language,
-                        selected: language.code == _selected.code,
-                        onTap: () {
-                          if (language.code == _selected.code) return;
-                          setState(() => _selectedLanguage = language);
-                        },
-                      );
-                    },
+                  const SizedBox(height: 16),
+                  LanguageHeaderDivider(color: colorScheme.primary),
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      S.of(context).chooseLanguageTitle,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurface,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-                  child: Column(
-                    children: [
-                      SizedBox(
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      S.of(context).chooseLanguageSubtitle,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  // Live preview: a greeting in the selected language.
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: Container(
+                        key: ValueKey(_selected.code),
                         width: double.infinity,
-                        height: 56,
-                        child: FilledButton.icon(
-                          onPressed: _isConfirming ? null : _onContinue,
-                          style: FilledButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            textStyle: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colorScheme.primaryContainer.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: colorScheme.primary.withValues(alpha: 0.25),
                           ),
-                          icon: const Icon(Icons.translate),
-                          label: Text(S.of(context).continueAction),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              _selected.greeting,
+                              textDirection: _selected.textDirection,
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: colorScheme.onSurface,
+                                fontFamily: _selected.fontFamily,
+                                fontFamilyFallback: _selected.fontFamilyFallback,
+                                height: _selected.lineHeight,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${_selected.nativeName} · ${_selected.englishName}',
+                              textDirection: _selected.textDirection,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: colorScheme.onSurfaceVariant,
+                                fontFamily: _selected.fontFamily,
+                                fontFamilyFallback: _selected.fontFamilyFallback,
+                                height: _selected.lineHeight,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Text(
-                        S.of(context).changeLanguageLater,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: ListView.builder(
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                      itemCount: AppLanguage.all.length,
+                      itemBuilder: (context, index) {
+                        final language = AppLanguage.all[index];
+                        return AppLanguageTile(
+                          language: language,
+                          selected: language.code == _selected.code,
+                          onTap: () {
+                            if (language.code == _selected.code) return;
+                            setState(() => _selectedLanguage = language);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                    child: Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          height: 56,
+                          child: FilledButton.icon(
+                            onPressed: _isConfirming ? null : _onContinue,
+                            style: FilledButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              textStyle: const TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            icon: const Icon(Icons.translate),
+                            label: Text(S.of(context).continueAction),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          S.of(context).changeLanguageLater,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

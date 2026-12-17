@@ -263,6 +263,9 @@ class SUr extends S {
   String get calculationMethod => 'حساب کا طریقہ';
 
   @override
+  String get cancel => 'منسوخ کریں';
+
+  @override
   String get cardIndex => 'کارڈ انڈیکس';
 
   @override
@@ -318,6 +321,12 @@ class SUr extends S {
 
   @override
   String get commentarySharh => 'شرح';
+
+  @override
+  String get confirmExitAppTitle => 'ایپ بند کریں؟';
+
+  @override
+  String get confirmExitAppMessage => 'کیا آپ ایپ بند کرنا چاہتے ہیں؟';
 
   @override
   String get contact => 'رابطہ کریں';

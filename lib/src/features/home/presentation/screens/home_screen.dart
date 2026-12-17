@@ -1,4 +1,5 @@
-import 'package:flutter/services.dart';
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_zoom_drawer/flutter_zoom_drawer.dart';
 import 'package:intl/intl.dart';
@@ -6,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
+import 'package:muslim/src/core/shared/dialogs/exit_app_dialog.dart';
 import 'package:muslim/src/core/shared/widgets/loading.dart';
 import 'package:muslim/src/features/alarms_manager/presentation/controller/bloc/alarms_bloc.dart';
 import 'package:muslim/src/features/home/data/data_source/app_dashboard_tabs.dart';
@@ -212,10 +214,11 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
   ///
   /// Back must never exit the app while there is somewhere to go inside it:
   /// close the side drawer, pop a pushed screen inside the active tab, return
-  /// to the previous tab, or fall back to the main tab. Only then does back
-  /// leave the app. [PersistentTabView]'s own back handler is disabled so it
-  /// cannot race with this method (both would otherwise react to the same
-  /// system back event).
+  /// to the previous tab, or fall back to the main tab. Only when there is
+  /// nowhere left to go is the user asked to confirm closing the app.
+  /// [PersistentTabView]'s own back handler is disabled so it cannot race
+  /// with this method (both would otherwise react to the same system back
+  /// event).
   void _handleSystemBack() {
     final drawer = ZoomDrawer.of(context);
     if (drawer != null && drawer.isOpen()) {
@@ -243,7 +246,8 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
       return;
     }
 
-    SystemNavigator.pop();
+    // Nowhere left to go inside the app: confirm before closing it.
+    unawaited(confirmAppExit(context));
   }
 
   List<int>? _previousArrangement;
@@ -346,7 +350,18 @@ class _DashboardScreenState extends State<DashboardScreen> with WidgetsBindingOb
               return const Loading();
             }
             if (state.isSearching) {
-              return const SearchScreen();
+              // Hardware back closes the search (same as its app-bar back
+              // button) instead of falling through to the exit confirmation.
+              return PopScope(
+                canPop: false,
+                onPopInvokedWithResult: (didPop, _) {
+                  if (didPop) return;
+                  context.read<HomeBloc>().add(
+                    const HomeToggleSearchEvent(isSearching: false),
+                  );
+                },
+                child: const SearchScreen(),
+              );
             }
 
             final arrangement = state.dashboardArrangement;

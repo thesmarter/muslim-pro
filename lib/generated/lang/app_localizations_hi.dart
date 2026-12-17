@@ -264,6 +264,9 @@ class SHi extends S {
   String get calculationMethod => 'गणना विधि';
 
   @override
+  String get cancel => 'रद्द करें';
+
+  @override
   String get cardIndex => 'कार्ड सूचकांक';
 
   @override
@@ -319,6 +322,12 @@ class SHi extends S {
 
   @override
   String get commentarySharh => 'व्याख्या';
+
+  @override
+  String get confirmExitAppTitle => 'ऐप बंद करें?';
+
+  @override
+  String get confirmExitAppMessage => 'क्या आप सुनिश्चित हैं कि आप ऐप बंद करना चाहते हैं?';
 
   @override
   String get contact => 'संपर्क';

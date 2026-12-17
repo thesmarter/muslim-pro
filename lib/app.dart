@@ -9,6 +9,7 @@ import 'package:muslim/scroll_behavior.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
+import 'package:muslim/src/core/shared/dialogs/exit_app_dialog.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
 import 'package:muslim/src/features/alarms_manager/presentation/controller/bloc/alarms_bloc.dart';
 import 'package:muslim/src/features/azkar_filters/presentation/controller/cubit/azkar_filters_cubit.dart';
@@ -281,11 +282,14 @@ class AppState extends State<App> {
                       ? KeyedSubtree(
                           key: const ValueKey('splash'),
                           // Builder: localizations only exist below MaterialApp.
-                          child: Builder(
-                            builder: (context) => AutoSplashScreen(
-                              brightnessMode: _splashBrightnessMode(state.themeBrightnessMode),
-                              appTitle: S.of(context).elmoslemPro,
-                              tagline: S.of(context).splashTagline,
+                          // Splash is a root screen: confirm before exiting.
+                          child: ExitConfirmPopScope(
+                            child: Builder(
+                              builder: (context) => AutoSplashScreen(
+                                brightnessMode: _splashBrightnessMode(state.themeBrightnessMode),
+                                appTitle: S.of(context).elmoslemPro,
+                                tagline: S.of(context).splashTagline,
+                              ),
                             ),
                           ),
                         )

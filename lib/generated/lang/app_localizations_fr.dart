@@ -265,6 +265,9 @@ class SFr extends S {
   String get calculationMethod => 'Méthode de calcul';
 
   @override
+  String get cancel => 'Annuler';
+
+  @override
   String get cardIndex => 'Index des fiches';
 
   @override
@@ -320,6 +323,12 @@ class SFr extends S {
 
   @override
   String get commentarySharh => 'Commentaire';
+
+  @override
+  String get confirmExitAppTitle => 'Quitter l\'application ?';
+
+  @override
+  String get confirmExitAppMessage => 'Êtes-vous sûr de vouloir fermer l\'application ?';
 
   @override
   String get contact => 'Contact';

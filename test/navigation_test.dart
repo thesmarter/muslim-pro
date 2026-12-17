@@ -266,9 +266,47 @@ void main() {
       isEmpty,
     );
 
-    // Back on the main tab with an empty tab history exits the app.
+    // Back on the main tab with an empty tab history asks for confirmation
+    // instead of exiting the app immediately.
     // ignore: avoid_dynamic_calls
     await widgetsAppState.didPopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Exit app?'), findsOneWidget);
+    expect(
+      find.text('Are you sure you want to close the app?'),
+      findsOneWidget,
+    );
+    expect(
+      calls.where((c) => c.method == 'SystemNavigator.pop'),
+      isEmpty,
+    );
+
+    // Cancelling keeps the app open and dismisses the dialog.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Cancel'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(
+      calls.where((c) => c.method == 'SystemNavigator.pop'),
+      isEmpty,
+    );
+
+    // Back again re-asks; confirming now exits the app.
+    // ignore: avoid_dynamic_calls
+    await widgetsAppState.didPopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Exit app?'), findsOneWidget);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Close'),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(
       calls.where((c) => c.method == 'SystemNavigator.pop'),

@@ -263,6 +263,9 @@ class SAm extends S {
   String get calculationMethod => 'የሂሳብ ዘዴ';
 
   @override
+  String get cancel => 'ሰርዝ';
+
+  @override
   String get cardIndex => 'የካርድ መረጃ ጠቋሚ';
 
   @override
@@ -318,6 +321,12 @@ class SAm extends S {
 
   @override
   String get commentarySharh => 'አተረጓጎም';
+
+  @override
+  String get confirmExitAppTitle => 'መተግበሪያውን ይዘጋ?';
+
+  @override
+  String get confirmExitAppMessage => 'መተግበሪያውን መዝጋት እንደሚፈልጉ እርግጠኛ ነዎት?';
 
   @override
   String get contact => 'ያግኙን';

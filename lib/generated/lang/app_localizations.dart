@@ -601,6 +601,12 @@ abstract class S {
   /// **'Calculation Method'**
   String get calculationMethod;
 
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
   /// No description provided for @cardIndex.
   ///
   /// In en, this message translates to:
@@ -714,6 +720,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Commentary'**
   String get commentarySharh;
+
+  /// No description provided for @confirmExitAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit app?'**
+  String get confirmExitAppTitle;
+
+  /// No description provided for @confirmExitAppMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to close the app?'**
+  String get confirmExitAppMessage;
 
   /// No description provided for @contact.
   ///

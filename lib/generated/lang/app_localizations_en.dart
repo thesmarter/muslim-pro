@@ -263,6 +263,9 @@ class SEn extends S {
   String get calculationMethod => 'Calculation Method';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
   String get cardIndex => 'Card index';
 
   @override
@@ -318,6 +321,12 @@ class SEn extends S {
 
   @override
   String get commentarySharh => 'Commentary';
+
+  @override
+  String get confirmExitAppTitle => 'Exit app?';
+
+  @override
+  String get confirmExitAppMessage => 'Are you sure you want to close the app?';
 
   @override
   String get contact => 'Contact';
