@@ -99,6 +99,9 @@ class _AppLanguageScreenState extends State<AppLanguageScreen> {
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                     color: colorScheme.onPrimary,
+                                    fontFamily: currentLanguage.fontFamily,
+                                    fontFamilyFallback: currentLanguage.fontFamilyFallback,
+                                    height: currentLanguage.lineHeight,
                                   ),
                                 ),
                                 Text(
@@ -106,6 +109,7 @@ class _AppLanguageScreenState extends State<AppLanguageScreen> {
                                   style: TextStyle(
                                     fontSize: 13,
                                     color: colorScheme.onPrimary.withValues(alpha: 0.85),
+                                    fontFamilyFallback: AppLanguage.scriptFontFallbacks,
                                   ),
                                 ),
                               ],

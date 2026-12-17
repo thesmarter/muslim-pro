@@ -27,12 +27,24 @@ class AppLanguage {
   /// Whether this language was added recently (gets a "New" badge).
   final bool isNew;
 
+  /// Bundled font family that fully covers this language's script:
+  /// Latin (en/fr/tr) -> `NotoSans`, Hindi -> `NotoSansDevanagari`,
+  /// Urdu -> `NotoNastaliqUrdu`, Amharic -> `NotoSansEthiopic`,
+  /// Arabic -> `Cairo`. Registered in `pubspec.yaml` under `fonts:`.
+  ///
+  /// Used as the first entry of [fontFamilyFallback] for the locale, and
+  /// explicitly for this language's own name/greeting in the language
+  /// pickers, so each language is always previewed in its own script's
+  /// typeface regardless of the UI font currently selected.
+  final String fontFamily;
+
   const AppLanguage({
     required this.code,
     required this.nativeName,
     required this.englishName,
     required this.flag,
     required this.greeting,
+    required this.fontFamily,
     this.isNew = false,
   });
 
@@ -43,12 +55,27 @@ class AppLanguage {
 
   Locale get locale => Locale(code);
 
+  /// `fontFamilyFallback` chain for text written in this language: this
+  /// language's own font first, then the other bundled script fonts, so
+  /// glyphs the selected UI/preset font lacks (e.g. Devanagari under an
+  /// Arabic display font) are supplied by a bundled font instead of
+  /// depending on platform fallback. `Cairo` is last because it also
+  /// covers Arabic ligatures/symbols (e.g. ﷺ) and Latin.
+  List<String> get fontFamilyFallback => fontFallbacksForLocale(code);
+
+  /// Line-height multiplier for this language's font. Nastaliq's tall
+  /// ascent/descent needs a larger line height (~1.9x) to avoid glyphs
+  /// clipping into neighbouring lines; other scripts use the theme's
+  /// default leading (`null`).
+  double? get lineHeight => code == 'ur' ? 1.9 : null;
+
   static const AppLanguage arabic = AppLanguage(
     code: 'ar',
     nativeName: 'العربية',
     englishName: 'Arabic',
     flag: '🇸🇦',
     greeting: 'السلام عليكم',
+    fontFamily: 'Cairo',
   );
 
   static const AppLanguage english = AppLanguage(
@@ -57,6 +84,7 @@ class AppLanguage {
     englishName: 'English',
     flag: '🇬🇧',
     greeting: 'Hello',
+    fontFamily: 'NotoSans',
   );
 
   static const AppLanguage french = AppLanguage(
@@ -65,6 +93,7 @@ class AppLanguage {
     englishName: 'French',
     flag: '🇫🇷',
     greeting: 'Bonjour',
+    fontFamily: 'NotoSans',
   );
 
   static const AppLanguage turkish = AppLanguage(
@@ -73,6 +102,7 @@ class AppLanguage {
     englishName: 'Turkish',
     flag: '🇹🇷',
     greeting: 'Merhaba',
+    fontFamily: 'NotoSans',
   );
 
   static const AppLanguage hindi = AppLanguage(
@@ -81,6 +111,7 @@ class AppLanguage {
     englishName: 'Hindi',
     flag: '🇮🇳',
     greeting: 'नमस्ते',
+    fontFamily: 'NotoSansDevanagari',
     isNew: true,
   );
 
@@ -90,6 +121,7 @@ class AppLanguage {
     englishName: 'Urdu',
     flag: '🇵🇰',
     greeting: 'السلام علیکم',
+    fontFamily: 'NotoNastaliqUrdu',
     isNew: true,
   );
 
@@ -99,6 +131,7 @@ class AppLanguage {
     englishName: 'Amharic',
     flag: '🇪🇹',
     greeting: 'ሰላም',
+    fontFamily: 'NotoSansEthiopic',
     isNew: true,
   );
 
@@ -134,6 +167,34 @@ class AppLanguage {
 
   /// The supported language for [code], falling back to [fallback].
   static AppLanguage fromCodeOrFallback(String? code) => fromCode(code) ?? fallback;
+
+  /// Bundled script fonts covering every supported UI script, ordered so
+  /// each script's own font comes before the general Latin/Arabic fonts:
+  /// glyph resolution picks the first font in the chain that has the
+  /// glyph, so mixed-script screens (the language pickers list every
+  /// native name on one screen) render correctly in any UI locale.
+  static const List<String> scriptFontFallbacks = [
+    'NotoSansDevanagari',
+    'NotoSansEthiopic',
+    'NotoNastaliqUrdu',
+    'NotoSans',
+    'Cairo',
+  ];
+
+  /// `fontFamilyFallback` for the UI when [code] is the active locale:
+  /// the locale's own script font first, then [scriptFontFallbacks].
+  ///
+  /// This is what the app theme (see `ThemeState.theme`) applies for
+  /// every locale, including the theme presets whose fixed Arabic fonts
+  /// (Cairo/Amiri/Tajawal) have no Devanagari or Ethiopic glyphs.
+  static List<String> fontFallbacksForLocale(String? code) {
+    final primary = fromCode(code)?.fontFamily;
+    return [
+      ?primary,
+      for (final family in scriptFontFallbacks)
+        if (family != primary) family,
+    ];
+  }
 
   /// Whether [query] matches this language by native name, English name or
   /// language code (used by the Settings language search field).

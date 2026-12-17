@@ -30,6 +30,9 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final currentLanguage = AppLanguage.fromCodeOrFallback(
+      Localizations.localeOf(context).languageCode,
+    );
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -66,9 +69,12 @@ class SettingsScreen extends StatelessWidget {
           ListTile(
             title: Text(S.of(context).appLanguage),
             subtitle: Text(
-              AppLanguage.fromCodeOrFallback(
-                Localizations.localeOf(context).languageCode,
-              ).nativeName,
+              currentLanguage.nativeName,
+              style: TextStyle(
+                fontFamily: currentLanguage.fontFamily,
+                fontFamilyFallback: currentLanguage.fontFamilyFallback,
+                height: currentLanguage.lineHeight,
+              ),
             ),
             leading: const Icon(Icons.translate),
             trailing: const Icon(Icons.keyboard_arrow_left),

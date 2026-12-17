@@ -87,10 +87,19 @@ class AppLanguageTile extends StatelessWidget {
                                 textDirection: language.textDirection,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
+                                // Always preview the language in its own
+                                // script's bundled font (Hindi ->
+                                // NotoSansDevanagari, Urdu ->
+                                // NotoNastaliqUrdu, Amharic ->
+                                // NotoSansEthiopic, Latin -> NotoSans),
+                                // whatever UI font is currently selected.
                                 style: TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.bold,
                                   color: colorScheme.onSurface,
+                                  fontFamily: language.fontFamily,
+                                  fontFamilyFallback: language.fontFamilyFallback,
+                                  height: language.lineHeight,
                                 ),
                               ),
                             ),
@@ -125,6 +134,7 @@ class AppLanguageTile extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             color: colorScheme.onSurfaceVariant,
+                            fontFamilyFallback: AppLanguage.scriptFontFallbacks,
                           ),
                         ),
                       ],

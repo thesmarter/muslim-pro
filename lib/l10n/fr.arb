@@ -211,6 +211,7 @@
   "freqWeekly": "Hebdomadaire",
   "fullAdhanTestSuccess": "Tous les sons Adhan ont été testés avec succès et la validité du système confirmée.",
   "general": "Général",
+  "getValue": "{key, select, fajr{Fajr} sunrise{Lever du soleil} sunrise_end{Fin du lever du soleil} dhuhr{Dhuhr} asr{Asr} maghrib{Maghrib} isha{Icha} siddiq_hamdoun{Siddiq Hamdoun} abdul_basit{Abdul Basit} farooq_hadrawi{Farooq Hadrawi} noreen_mohammed{Noreen Mohammed} wadie_alyamani{Wadie Al-Yamani} yasser_alhouri{Yasser Al-Houri}ali_mulla{Ali Ibn Ahmad Mulla (Haram de La Mecque)}makkah_haram{Adhan du Haram de La Mecque}madinah_haram{Adhan du Haram de Médine}al_aqsa{Adhan de la mosquée Al-Aqsa} other{{key}}}",
   "github": "Code source de GitHub",
   "goodEvening": "Bonsoir 🌙",
   "goodMorning": "Bonjour ☀️",

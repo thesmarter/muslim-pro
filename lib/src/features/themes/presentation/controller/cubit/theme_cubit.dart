@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:muslim/src/features/localization/data/app_language.dart';
 import 'package:muslim/src/features/themes/data/models/app_theme_preset.dart';
 import 'package:muslim/src/features/themes/data/models/theme_brightness_mode_enum.dart';
 import 'package:muslim/src/features/themes/data/repository/theme_repo.dart';

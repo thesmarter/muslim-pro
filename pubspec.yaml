@@ -172,6 +172,34 @@ flutter:
     - family: NotoNastaliqUrdu
       fonts:
         - asset: assets/fonts/NotoNastaliqUrdu-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoNastaliqUrdu-Bold.ttf
+          weight: 700
+    # Latin script (en/fr/tr) and mixed-script UI fallback. The bundled
+    # Arabic display fonts (Uthmanic, Nastaliq subset, Rakkas, ...) and the
+    # Devanagari/Ethiopic fonts below must not be the only coverage for
+    # Latin text, and the Arabic fonts have no Devanagari/Ethiopic glyphs.
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+    # Hindi (Devanagari). No previously bundled font covered this script,
+    # so Hindi UI text depended entirely on platform font fallback.
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansDevanagari-Bold.ttf
+          weight: 700
+    # Amharic (Ethiopic), same situation as Hindi above.
+    - family: NotoSansEthiopic
+      fonts:
+        - asset: assets/fonts/NotoSansEthiopic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansEthiopic-Bold.ttf
+          weight: 700
     - family: Lalezar
       fonts:
         - asset: assets/fonts/Lalezar-Regular.ttf

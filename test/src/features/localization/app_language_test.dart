@@ -9,6 +9,7 @@ import 'package:muslim/src/features/localization/presentation/components/app_lan
 import 'package:muslim/src/features/localization/presentation/screens/app_language_screen.dart';
 import 'package:muslim/src/features/onboarding/presentation/screens/language_selection_screen.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
+import 'package:muslim/src/features/themes/data/models/app_theme_preset.dart';
 import 'package:muslim/src/features/themes/data/models/theme_brightness_mode_enum.dart';
 import 'package:muslim/src/features/themes/presentation/controller/cubit/theme_cubit.dart';
 
@@ -16,7 +17,7 @@ class _MockThemeCubit extends Mock implements ThemeCubit {}
 
 class _MockAppSettingsRepo extends Mock implements AppSettingsRepo {}
 
-ThemeState _themeState(Locale locale) {
+ThemeState _themeState(Locale locale, {AppThemePreset? preset}) {
   return ThemeState(
     color: Colors.green,
     deviceBrightness: Brightness.light,
@@ -27,6 +28,8 @@ ThemeState _themeState(Locale locale) {
     fontFamily: 'Roboto',
     locale: locale,
     themeBrightnessMode: ThemeBrightnessModeEnum.system,
+    themePresetId: preset?.id,
+    themePreset: preset,
   );
 }
 
@@ -90,6 +93,83 @@ void main() {
       expect(AppLanguage.english.isNew, isFalse);
     });
 
+    test('every language is linked to a bundled font for its script', () {
+      final expectedFont = {
+        'ar': 'Cairo',
+        'en': 'NotoSans',
+        'fr': 'NotoSans',
+        'tr': 'NotoSans',
+        'hi': 'NotoSansDevanagari',
+        'ur': 'NotoNastaliqUrdu',
+        'am': 'NotoSansEthiopic',
+      };
+      for (final language in AppLanguage.all) {
+        expect(language.fontFamily, expectedFont[language.code], reason: language.code);
+        // The locale fallback chain leads with the language's own font
+        // and still covers every other supported script.
+        expect(language.fontFamilyFallback.first, language.fontFamily);
+        expect(
+          language.fontFamilyFallback,
+          containsAll(AppLanguage.scriptFontFallbacks),
+        );
+        expect(
+          AppLanguage.fontFallbacksForLocale(language.code),
+          language.fontFamilyFallback,
+        );
+      }
+      // Nastaliq needs tall leading; the other script fonts do not.
+      expect(AppLanguage.urdu.lineHeight, isNotNull);
+      expect(AppLanguage.hindi.lineHeight, isNull);
+      expect(AppLanguage.french.lineHeight, isNull);
+      expect(AppLanguage.turkish.lineHeight, isNull);
+    });
+
+    test('theme carries the locale font fallback chain', () {
+      final expectedFirst = {
+        'hi': 'NotoSansDevanagari',
+        'ur': 'NotoNastaliqUrdu',
+        'am': 'NotoSansEthiopic',
+        'fr': 'NotoSans',
+        'tr': 'NotoSans',
+      };
+      for (final entry in expectedFirst.entries) {
+        final theme = _themeState(Locale(entry.key)).theme;
+        // ThemeData applies fontFamilyFallback to its default textTheme
+        // instead of storing it, so assert on the resulting body style.
+        final fallback = theme.textTheme.bodyMedium!.fontFamilyFallback;
+        expect(fallback, isNotNull, reason: entry.key);
+        expect(fallback!.first, entry.value, reason: entry.key);
+      }
+    });
+
+    test('preset themes inherit script fallbacks on pinned text styles', () {
+      // Rawh pins Cairo/JannaLT with inherit:false on buttons, tabs,
+      // chips and dialogs; Hindi glyphs are absent from both fonts.
+      final theme = _themeState(
+        const Locale('hi'),
+        preset: AppThemePreset.findById('rawh'),
+      ).theme;
+
+      expect(
+        theme.textTheme.bodyMedium!.fontFamilyFallback,
+        contains('NotoSansDevanagari'),
+      );
+      final buttonText = theme.elevatedButtonTheme.style!.textStyle!.resolve(const <WidgetState>{});
+      expect(buttonText!.fontFamilyFallback, contains('NotoSansDevanagari'));
+      expect(
+        theme.chipTheme.labelStyle!.fontFamilyFallback,
+        contains('NotoSansDevanagari'),
+      );
+      expect(
+        theme.tabBarTheme.labelStyle!.fontFamilyFallback,
+        contains('NotoSansDevanagari'),
+      );
+      expect(
+        theme.dialogTheme.titleTextStyle!.fontFamilyFallback,
+        contains('NotoSansDevanagari'),
+      );
+    });
+
     test('search matches native name, English name and code', () {
       expect(AppLanguage.hindi.matchesQuery('hindi'), isTrue);
       expect(AppLanguage.hindi.matchesQuery('हिन्दी'), isTrue);
@@ -122,7 +202,55 @@ void main() {
     }
   });
 
+  group('generated localizations (fr)', () {
+    testWidgets('fr getValue is translated, not the English fallback', (tester) async {
+      String? sunrise;
+      String? makkah;
+      await tester.pumpWidget(
+        _localizedApp(
+          Builder(
+            builder: (context) {
+              sunrise = S.of(context).getValue('sunrise');
+              makkah = S.of(context).getValue('makkah_haram');
+              return const SizedBox();
+            },
+          ),
+          const Locale('fr'),
+        ),
+      );
+      await tester.pump();
+      expect(sunrise, 'Lever du soleil');
+      expect(makkah, 'Adhan du Haram de La Mecque');
+    });
+  });
+
   group('AppLanguageTile', () {
+    testWidgets('native name uses the language’s own script font', (tester) async {
+      for (final language in [
+        AppLanguage.hindi,
+        AppLanguage.urdu,
+        AppLanguage.amharic,
+        AppLanguage.french,
+        AppLanguage.turkish,
+      ]) {
+        await tester.pumpWidget(
+          _localizedApp(
+            Scaffold(
+              body: AppLanguageTile(language: language, selected: false, onTap: () {}),
+            ),
+            const Locale('en'),
+          ),
+        );
+        await tester.pump();
+        final text = tester.widget<Text>(find.text(language.nativeName));
+        expect(text.style!.fontFamily, language.fontFamily, reason: language.code);
+        expect(
+          text.style!.fontFamilyFallback,
+          contains(language.fontFamily),
+          reason: language.code,
+        );
+      }
+    });
     testWidgets('shows native name, English name and selected check', (tester) async {
       await tester.pumpWidget(
         _localizedApp(
@@ -183,6 +311,15 @@ void main() {
       expect(find.text('اردو'), findsOneWidget);
       expect(find.text('አማርኛ'), findsOneWidget);
       expect(find.text('العربية'), findsWidgets);
+    });
+
+    testWidgets('renders without overflow in every supported locale', (tester) async {
+      for (final language in AppLanguage.all) {
+        when(() => mockThemeCubit.state).thenReturn(_themeState(Locale(language.code)));
+        await pumpSettings(tester);
+        await tester.pumpWidget(const SizedBox());
+        expect(tester.takeException(), isNull, reason: language.code);
+      }
     });
 
     testWidgets('tapping a language applies it immediately', (tester) async {
@@ -258,6 +395,37 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
 
       expect(find.text('नमस्ते'), findsOneWidget);
+    });
+
+    testWidgets('greeting preview uses the selected language’s font', (tester) async {
+      tester.view.physicalSize = const Size(800, 2600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        _localizedApp(const LanguageSelectionScreen(), const Locale('en')),
+      );
+      await tester.pump();
+
+      for (final (name, greeting, font) in [
+        ('اردو', 'السلام علیکم', 'NotoNastaliqUrdu'),
+        ('Français', 'Bonjour', 'NotoSans'),
+        ('Türkçe', 'Merhaba', 'NotoSans'),
+        ('አማርኛ', 'ሰላም', 'NotoSansEthiopic'),
+      ]) {
+        await tester.tap(find.text(name));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+        final text = tester.widget<Text>(find.text(greeting));
+        expect(text.style!.fontFamily, font, reason: greeting);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(
+          _localizedApp(const LanguageSelectionScreen(), const Locale('en')),
+        );
+        await tester.pump();
+      }
+      expect(tester.takeException(), isNull);
     });
   });
 }
