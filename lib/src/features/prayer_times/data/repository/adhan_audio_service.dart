@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:audio_session/audio_session.dart';
@@ -40,6 +39,10 @@ class AdhanAudioService {
     'noreen_mohammed': 'assets/sounds/azhan/noreen_mohammed.mp3',
     'wadie_alyamani': 'assets/sounds/azhan/wadie_alyamani.mp3',
     'yasser_alhouri': 'assets/sounds/azhan/yasser_alhouri.mp3',
+    'ali_mulla': 'assets/sounds/azhan/ali_mulla.mp3',
+    'makkah_haram': 'assets/sounds/azhan/makkah_haram.mp3',
+    'madinah_haram': 'assets/sounds/azhan/madinah_haram.mp3',
+    'al_aqsa': 'assets/sounds/azhan/al_aqsa.mp3',
   };
 
   Future<void> init() async {
@@ -86,19 +89,21 @@ class AdhanAudioService {
   Future<void> _configureAlarmSession() async {
     try {
       final session = await AudioSession.instance;
-      await session.configure(const AudioSessionConfiguration(
-        avAudioSessionCategory: AVAudioSessionCategory.playback,
-        avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.duckOthers,
-        avAudioSessionMode: AVAudioSessionMode.defaultMode,
-        avAudioSessionRouteSharingPolicy: AVAudioSessionRouteSharingPolicy.defaultPolicy,
-        avAudioSessionSetActiveOptions: AVAudioSessionSetActiveOptions.none,
-        androidAudioAttributes: AndroidAudioAttributes(
-          contentType: AndroidAudioContentType.music,
-          usage: AndroidAudioUsage.alarm,
+      await session.configure(
+        const AudioSessionConfiguration(
+          avAudioSessionCategory: AVAudioSessionCategory.playback,
+          avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.duckOthers,
+          avAudioSessionMode: AVAudioSessionMode.defaultMode,
+          avAudioSessionRouteSharingPolicy: AVAudioSessionRouteSharingPolicy.defaultPolicy,
+          avAudioSessionSetActiveOptions: AVAudioSessionSetActiveOptions.none,
+          androidAudioAttributes: AndroidAudioAttributes(
+            contentType: AndroidAudioContentType.music,
+            usage: AndroidAudioUsage.alarm,
+          ),
+          androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientExclusive,
+          androidWillPauseWhenDucked: false,
         ),
-        androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientExclusive,
-        androidWillPauseWhenDucked: false,
-      ));
+      );
       await session.setActive(true);
     } catch (e) {
       hisnPrint("Error configuring alarm audio session: $e");
@@ -250,7 +255,10 @@ class AdhanAudioService {
     });
   }
 
-  Future<void> testFullAdhanSequence(String muadhinId, Function(String prayerName) onPrayerChange) async {
+  Future<void> testFullAdhanSequence(
+    String muadhinId,
+    Function(String prayerName) onPrayerChange,
+  ) async {
     final prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
     try {
       hisnPrint("--- Starting Full Adhan Test Sequence ---");

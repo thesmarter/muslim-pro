@@ -1324,7 +1324,7 @@ abstract class S {
   /// No description provided for @getValue.
   ///
   /// In en, this message translates to:
-  /// **'{key, select, fajr{Fajr} sunrise{Sunrise} sunrise_end{Sunrise End} dhuhr{Dhuhr} asr{Asr} maghrib{Maghrib} isha{Isha} siddiq_hamdoun{Siddiq Hamdoun} abdul_basit{Abdul Basit} farooq_hadrawi{Farooq Hadrawi} noreen_mohammed{Noreen Mohammed} wadie_alyamani{Wadie Al-Yamani} yasser_alhouri{Yasser Al-Houri} other{{key}}}'**
+  /// **'{key, select, fajr{Fajr} sunrise{Sunrise} sunrise_end{Sunrise End} dhuhr{Dhuhr} asr{Asr} maghrib{Maghrib} isha{Isha} siddiq_hamdoun{Siddiq Hamdoun} abdul_basit{Abdul Basit} farooq_hadrawi{Farooq Hadrawi} noreen_mohammed{Noreen Mohammed} wadie_alyamani{Wadie Al-Yamani} yasser_alhouri{Yasser Al-Houri}ali_mulla{Ali Ibn Ahmad Mulla (Makkah Haram)}makkah_haram{Adhan of Makkah Haram}madinah_haram{Adhan of Madinah Haram}al_aqsa{Adhan of Al-Aqsa Mosque} other{{key}}}'**
   String getValue(String key);
 
   /// No description provided for @github.
@@ -3618,6 +3618,150 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Elmoslem Pro app'**
   String get shareImageBrand;
+
+  /// No description provided for @mushafFontsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf fonts (604 pages)'**
+  String get mushafFontsTitle;
+
+  /// No description provided for @mushafFontsDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all Mushaf fonts'**
+  String get mushafFontsDownload;
+
+  /// No description provided for @mushafFontsDownloadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'About 65 MB. Downloaded once, the Mushaf then works fully offline.'**
+  String get mushafFontsDownloadNote;
+
+  /// No description provided for @mushafFontsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'All Mushaf fonts are downloaded'**
+  String get mushafFontsReady;
+
+  /// Seeded Mushaf font pages count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 604 pages on this device'**
+  String mushafFontsSeededPages(int count);
+
+  /// No description provided for @mushafFontsDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading Mushaf fonts…'**
+  String get mushafFontsDownloading;
+
+  /// No description provided for @mushafFontsDownloadDialogMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The Mushaf page fonts (about 65 MB) are not built into the app to keep it small. Download them once so every page opens instantly offline — or continue now and pages will load one by one as you read.'**
+  String get mushafFontsDownloadDialogMessage;
+
+  /// No description provided for @fontsDownloadNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Download now'**
+  String get fontsDownloadNow;
+
+  /// No description provided for @fontsDownloadInBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'In background'**
+  String get fontsDownloadInBackground;
+
+  /// No description provided for @fontsDownloadingInBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading Mushaf fonts in the background'**
+  String get fontsDownloadingInBackground;
+
+  /// No description provided for @azkarSoundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar audio (offline)'**
+  String get azkarSoundsTitle;
+
+  /// No description provided for @azkarSoundsDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download azkar audio'**
+  String get azkarSoundsDownload;
+
+  /// No description provided for @azkarSoundsDownloadNote.
+  ///
+  /// In en, this message translates to:
+  /// **'About 6 MB. Downloaded once for offline recitation playback.'**
+  String get azkarSoundsDownloadNote;
+
+  /// No description provided for @azkarSoundsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar audio is downloaded'**
+  String get azkarSoundsReady;
+
+  /// No description provided for @ali_mulla.
+  ///
+  /// In en, this message translates to:
+  /// **'Ali Ibn Ahmad Mulla (Makkah Haram)'**
+  String get ali_mulla;
+
+  /// No description provided for @makkah_haram.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan of Makkah Haram'**
+  String get makkah_haram;
+
+  /// No description provided for @madinah_haram.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan of Madinah Haram'**
+  String get madinah_haram;
+
+  /// No description provided for @al_aqsa.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhan of Al-Aqsa Mosque'**
+  String get al_aqsa;
+
+  /// Pack download progress
+  ///
+  /// In en, this message translates to:
+  /// **'{received} MB of {total} MB ({percent}%)'**
+  String downloadProgressText(String received, String total, int percent);
+
+  /// Pack download progress unknown total
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {received} MB'**
+  String downloadProgressUnknown(String received);
+
+  /// Pack extraction progress
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting… {done}/{total}'**
+  String extractProgressText(int done, int total);
+
+  /// No description provided for @downloadCompleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download complete'**
+  String get downloadCompleteTitle;
+
+  /// No description provided for @downloadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get downloadFailedTitle;
+
+  /// No description provided for @downloadFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed — tap download to retry'**
+  String get downloadFailedText;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

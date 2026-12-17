@@ -22,9 +22,11 @@ import 'package:muslim/src/core/values/constant.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/adhan_audio_service.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/prayer_times_repo.dart';
+import 'package:muslim/src/features/quran/data/repository/mushaf_fonts_download_service.dart';
 import 'package:muslim/src/features/quran/data/repository/quran_library_service.dart';
 import 'package:muslim/src/features/themes/data/repository/theme_repo.dart';
 import 'package:muslim/src/features/ui/data/repository/local_repo.dart';
+import 'package:muslim/src/features/zikr_audio_player/data/repository/azkar_sounds_download_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -150,6 +152,20 @@ Future<void> _initHeavyInBackground() async {
     await sl<QuranLibraryService>().ensureInitialized();
   } catch (e) {
     hisnPrint("Error initializing QuranLibrary: $e");
+  }
+
+  // Consented background downloads (Mushaf fonts pack + azkar audio):
+  // only run when the user previously picked "download in background"
+  // (or downloaded manually). Fire-and-forget so startup never blocks.
+  try {
+    unawaited(sl<MushafFontsDownloadService>().maybeStartAutoDownload());
+  } catch (e) {
+    hisnPrint("MushafFonts auto-download start failed: $e");
+  }
+  try {
+    unawaited(sl<AzkarSoundsDownloadService>().maybeStartAutoDownload());
+  } catch (e) {
+    hisnPrint("AzkarSounds auto-download start failed: $e");
   }
 
   try {

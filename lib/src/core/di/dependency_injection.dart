@@ -32,6 +32,7 @@ import 'package:muslim/src/features/prayer_times/data/repository/countdown_notif
 import 'package:muslim/src/features/prayer_times/data/repository/ip_location_service.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/prayer_times_repo.dart';
 import 'package:muslim/src/features/prayer_times/presentation/controller/prayer_times_bloc.dart';
+import 'package:muslim/src/features/quran/data/repository/mushaf_fonts_download_service.dart';
 import 'package:muslim/src/features/quran/data/repository/quran_library_service.dart';
 import 'package:muslim/src/features/quran/data/repository/uthmani_repository.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
@@ -48,6 +49,7 @@ import 'package:muslim/src/features/themes/presentation/controller/cubit/theme_c
 import 'package:muslim/src/features/ui/data/repository/local_repo.dart';
 import 'package:muslim/src/features/update/data/repository/update_repo.dart';
 import 'package:muslim/src/features/update/presentation/controller/update_cubit.dart';
+import 'package:muslim/src/features/zikr_audio_player/data/repository/azkar_sounds_download_service.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/repository/zikr_audio_player_repo.dart';
 import 'package:muslim/src/features/zikr_audio_player/presentation/controller/cubit/zikr_audio_player_cubit.dart';
 import 'package:muslim/src/features/zikr_viewer/data/repository/zikr_viewer_repo.dart';
@@ -86,6 +88,45 @@ Future<void> initSL() async {
   sl.registerLazySingleton(
     () => QuranLibraryService(settingsRepo: sl<AppSettingsRepo>()),
   );
+  // Background pack downloads announce completion/failure with a
+  // system notification (the services also toast when foregrounded).
+  Future<void> packFinished({
+    required String title,
+    required String body,
+    required bool success,
+    required String payload,
+  }) async {
+    try {
+      await sl<LocalNotificationManager>().showCustomNotification(
+        title: title,
+        body: body,
+        payload: payload,
+      );
+    } catch (_) {}
+  }
+
+  sl.registerLazySingleton(
+    () => MushafFontsDownloadService(
+      settingsRepo: sl<AppSettingsRepo>(),
+      finishedNotifier: ({required title, required body, required success}) => packFinished(
+        title: title,
+        body: body,
+        success: success,
+        payload: success ? 'fonts_done' : 'fonts_failed',
+      ),
+    ),
+  );
+  sl.registerLazySingleton(
+    () => AzkarSoundsDownloadService(
+      settingsRepo: sl<AppSettingsRepo>(),
+      finishedNotifier: ({required title, required body, required success}) => packFinished(
+        title: title,
+        body: body,
+        success: success,
+        payload: success ? 'azkar_done' : 'azkar_failed',
+      ),
+    ),
+  );
   sl.registerLazySingleton(() => UserDataDBHelper());
   sl.registerLazySingleton(() => HisnDBHelper());
   sl.registerLazySingleton(() => FakeHadithDBHelper(sl()));
@@ -120,7 +161,7 @@ Future<void> initSL() async {
   sl.registerLazySingleton(() => HomeBloc(sl(), sl(), sl(), sl(), sl(), sl(), sl()));
   sl.registerLazySingleton(() => SearchCubit(sl(), sl(), sl(), sl()));
   sl.registerLazySingleton(() => AzkarFiltersCubit(sl()));
-  sl.registerLazySingleton(() => ZikrAudioPlayerCubit(sl()));
+  sl.registerLazySingleton(() => ZikrAudioPlayerCubit(sl(), sl()));
   sl.registerLazySingleton(() => PrayerTimesBloc(sl()));
   sl.registerLazySingleton(() => BackupRestoreCubit(repo: sl()));
   sl.registerLazySingleton(() => UpdateCubit(sl(), sl()));

@@ -1,15 +1,29 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/features/quran/presentation/theme/quran_library_styles.dart';
+import 'package:muslim/src/features/quran/presentation/widgets/mushaf_fonts_download_dialog.dart';
 import 'package:muslim/src/features/quran/presentation/widgets/quran_library_gate.dart';
 import 'package:quran_library/quran_library.dart';
 
 /// Single-surah reading view with its own pagination
 /// (`SurahDisplayScreen` from `quran_library`), themed like the Mushaf.
-class QuranSurahDisplayScreen extends StatelessWidget {
+class QuranSurahDisplayScreen extends StatefulWidget {
   const QuranSurahDisplayScreen({super.key, required this.surahNumber});
 
   /// Surah number 1..114.
   final int surahNumber;
+
+  @override
+  State<QuranSurahDisplayScreen> createState() => _QuranSurahDisplayScreenState();
+}
+
+class _QuranSurahDisplayScreenState extends State<QuranSurahDisplayScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) promptMushafFontsDownloadIfNeeded(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +32,7 @@ class QuranSurahDisplayScreen extends StatelessWidget {
     return QuranLibraryGate(
       child: SurahDisplayScreen(
         parentContext: context,
-        surahNumber: surahNumber.clamp(1, 114),
+        surahNumber: widget.surahNumber.clamp(1, 114),
         isDark: isDark,
         appLanguageCode: Localizations.localeOf(context).languageCode,
         backgroundColor: scheme.surface,

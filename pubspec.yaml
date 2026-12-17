@@ -3,7 +3,7 @@ description: muslim-pro start kit app.
 
 publish_to: "none"
 
-version: 3.4.1+45
+version: 3.5.0+46
 
 environment:
   sdk: ">=3.14.0 <4.0.0"
@@ -56,7 +56,20 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
   persistent_bottom_nav_bar_v2: ^7.0.0
-  quran_library: ^5.2.0
+  # Local fork (thesmarter/quran_library), consumed by path. The checked-out
+  # branch there must be `build/no-bundled-qcf4-fonts`
+  # (see ../quran_library/BUILD_BRANCH.md): it only drops the bundled
+  # QCF4 page fonts from the fork's pubspec so this app downloads them on
+  # demand instead of shipping ~65MB. Upstreamable fixes live on the
+  # fork's `fix/audio-playback` branch; the build delta stays local to
+  # that branch and must never be merged into the public release.
+  # Clean-checkout alternative (once the branch is pushed to the fork):
+  #   quran_library:
+  #     git:
+  #       url: https://github.com/thesmarter/quran_library.git
+  #       ref: build/no-bundled-qcf4-fonts
+  quran_library:
+    path: ../quran_library
   rxdart: ^0.28.0
   share_plus: ^13.3.1
   showcaseview: ^5.0.2
@@ -106,7 +119,11 @@ flutter:
   assets:
     - assets/images/
     - assets/sounds/
-    - assets/sounds/azkar/
+    # NOTE: assets/sounds/azkar/ is intentionally NOT bundled (~7MB).
+    # AzkarAudioDownloadService fetches the pack (or single files) on
+    # demand into the documents directory. The folder stays in the repo
+    # as the source for packaging the downloadable ZIP (see
+    # tools/package_downloadable_assets.sh).
     - assets/sounds/azhan/
     - assets/db/
     - assets/duas/
@@ -167,6 +184,3 @@ flutter:
     - family: JannaLT
       fonts:
         - asset: assets/fonts/JannaLTBold.ttf
-    - family: Gabriola
-      fonts:
-        - asset: assets/fonts/Gabriola.ttf

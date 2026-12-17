@@ -8,6 +8,7 @@ import 'package:equatable/equatable.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/models/audio_delay_type_enum.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/models/audio_repeat_type_enum.dart';
+import 'package:muslim/src/features/zikr_audio_player/data/repository/azkar_sounds_download_service.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/repository/zikr_audio_player_repo.dart';
 import 'package:muslim/src/features/zikr_viewer/data/models/zikr_content.dart';
 
@@ -17,7 +18,12 @@ class ZikrAudioPlayerCubit extends Cubit<ZikrAudioPlayerState> {
   final AudioPlayer _player = AudioPlayer(playerId: "zikr_audio_player");
   final ZikrAudioPlayerRepo zikrAudioPlayerRepo;
 
-  ZikrAudioPlayerCubit(this.zikrAudioPlayerRepo) : super(const ZikrAudioPlayerState());
+  /// Resolves playbacks that are not bundled anymore: downloaded
+  /// copies under the documents directory first, then a single-file
+  /// download, then the bundled asset (backwards compatibility).
+  final AzkarSoundsDownloadService? azkarSoundsService;
+
+  ZikrAudioPlayerCubit(this.zikrAudioPlayerRepo, [this.azkarSoundsService]) : super(const ZikrAudioPlayerState());
 
   late Function(DbContent zikr)? onDonePlaying;
   int Function(int index)? getActiveZikrCount;
@@ -211,7 +217,7 @@ class ZikrAudioPlayerCubit extends Cubit<ZikrAudioPlayerState> {
     hisnPrint(_player.playerId);
 
     final audioPath = 'sounds/azkar/${zikr.audio}';
-    final source = AssetSource(audioPath);
+    final Source source = await _resolveSource(audioPath, zikr.audio);
 
     try {
       await _player.stop();
@@ -236,6 +242,20 @@ class ZikrAudioPlayerCubit extends Cubit<ZikrAudioPlayerState> {
       hisnPrint('AudioPlayer Error playing Zikr: $e');
       if (!isClosed) emit(state.copyWith(isPlaying: false, isPaused: false));
     }
+  }
+
+  /// Picks the playback source for [fileName]: a downloaded copy when
+  /// present, otherwise a one-off download, and finally the bundled
+  /// asset (older builds / tests that still ship the files).
+  Future<Source> _resolveSource(String assetPath, String fileName) async {
+    final service = azkarSoundsService;
+    if (service != null) {
+      final local = await service.localPathFor(fileName);
+      if (local != null) return DeviceFileSource(local);
+      final downloaded = await service.downloadSingle(fileName);
+      if (downloaded != null) return DeviceFileSource(downloaded);
+    }
+    return AssetSource(assetPath);
   }
 
   Future<void> _playNextZikr() async {

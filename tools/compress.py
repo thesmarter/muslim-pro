@@ -14,6 +14,12 @@ IMAGE_DIRECTORIES = [
 ]
 
 TARGET_BITRATE = "32k"  # Good balance for speech/adhan
+# Adhan/voice is mono content: downmixing stereo to mono + 22050 Hz and
+# dropping embedded cover art (-vn, no metadata) roughly halves the size
+# of stereo sources without audible loss for a voice recording. Files
+# already at/below the target bitrate are left untouched by compress_audio
+# (re-encoding them at 32k would only grow them).
+TARGET_SAMPLE_RATE = "22050"
 # ---------------------
 
 def get_file_size(path):
@@ -34,9 +40,12 @@ def compress_audio(file_path):
 
     try:
         cmd = [
-            "ffmpeg", "-y", "-i", file_path, 
-            "-b:a", TARGET_BITRATE, 
-            "-map_metadata", "0",
+            "ffmpeg", "-y", "-i", file_path,
+            "-vn",  # drop attached cover art (several adhan files embed PNGs)
+            "-ac", "1",  # mono: voice content, halves stereo size
+            "-ar", TARGET_SAMPLE_RATE,
+            "-b:a", TARGET_BITRATE,
+            "-map_metadata", "-1",
             temp_path
         ]
         

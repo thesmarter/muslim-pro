@@ -187,6 +187,20 @@ class QuranLibraryService {
 
   double get tajweedAyahDownloadProgress => _library.tajweedAyahDownloadProgress;
 
+  // ── Mushaf page fonts (host-seeded cache) ─────────────────────────────
+
+  /// Single-caller warm-up of the library's font cache for [page].
+  ///
+  /// The library initializes its font-cache directory lazily behind a
+  /// flag that concurrent first callers can observe as "not ready"
+  /// (they then fall back to the bundled assets). With the assets
+  /// removed, those callers fail permanently for the session. Awaiting
+  /// one warm-up call *after* the host seeded the font files (gate)
+  /// completes the initialization first, so every later page build
+  /// resolves the real cache directory.
+  Future<void> warmUpMushafFont(int page) =>
+      QuranFontsService.ensurePagesLoaded(page, radius: 0);
+
   // ── Word audio ────────────────────────────────────────────────────────
 
   /// Stops word-by-word playback (ayah/surah recitation is unaffected).

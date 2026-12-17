@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
@@ -5,8 +7,10 @@ import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/core/utils/app_audio_coordinator.dart';
 import 'package:muslim/src/features/quran/data/models/quran_target.dart';
+import 'package:muslim/src/features/quran/data/repository/mushaf_fonts_download_service.dart';
 import 'package:muslim/src/features/quran/data/repository/quran_library_service.dart';
 import 'package:muslim/src/features/quran/presentation/theme/quran_library_styles.dart';
+import 'package:muslim/src/features/quran/presentation/widgets/mushaf_fonts_download_dialog.dart';
 import 'package:muslim/src/features/quran/presentation/widgets/quran_library_gate.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
 import 'package:quran_library/quran_library.dart';
@@ -107,14 +111,46 @@ class _QuranReadScreenState extends State<QuranReadScreen> {
   void _applyTargetOnce() {
     if (_targetApplied) return;
     _targetApplied = true;
-    final target = _effectiveTarget;
-    if (target == null) return;
+    unawaited(_applyTarget(_effectiveTarget));
+  }
+
+  /// Seeds the target page's font (when known) before jumping, so the
+  /// library finds it in its cache, then offers the full-fonts
+  /// background download prompt (once per install).
+  Future<void> _applyTarget(QuranTarget? target) async {
     try {
-      sl<QuranLibraryService>().jumpTo(target);
+      final page = _targetPage(target);
+      if (page != null) {
+        await sl<MushafFontsDownloadService>()
+            .seedAround(page)
+            .timeout(const Duration(seconds: 25), onTimeout: () {});
+      }
     } catch (e) {
-      hisnPrint('QuranReadScreen: failed to apply target $target: $e');
+      hisnPrint('QuranReadScreen: target page-font seeding failed: $e');
+    }
+
+    if (target != null) {
+      try {
+        sl<QuranLibraryService>().jumpTo(target);
+      } catch (e) {
+        hisnPrint('QuranReadScreen: failed to apply target $target: $e');
+      }
+    }
+
+    if (mounted) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) promptMushafFontsDownloadIfNeeded(context);
+      });
     }
   }
+
+  /// The Mushaf page a [QuranTarget] lands on, when statically known.
+  int? _targetPage(QuranTarget? target) => switch (target) {
+        QuranPageTarget(:final clampedPage) => clampedPage,
+        QuranAyahTarget(:final clampedPage) => clampedPage,
+        QuranBookmarkTarget(:final bookmark) => bookmark.page.clamp(1, 604),
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {

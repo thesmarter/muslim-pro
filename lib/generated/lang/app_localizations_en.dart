@@ -655,6 +655,10 @@ class SEn extends S {
         'noreen_mohammed': 'Noreen Mohammed',
         'wadie_alyamani': 'Wadie Al-Yamani',
         'yasser_alhouri': 'Yasser Al-Houri',
+        'ali_mulla': 'Ali Ibn Ahmad Mulla (Makkah Haram)',
+        'makkah_haram': 'Adhan of Makkah Haram',
+        'madinah_haram': 'Adhan of Madinah Haram',
+        'al_aqsa': 'Adhan of Al-Aqsa Mosque',
         'other': '$key',
       },
     );
@@ -1854,4 +1858,87 @@ class SEn extends S {
 
   @override
   String get shareImageBrand => 'Elmoslem Pro app';
+
+  @override
+  String get mushafFontsTitle => 'Mushaf fonts (604 pages)';
+
+  @override
+  String get mushafFontsDownload => 'Download all Mushaf fonts';
+
+  @override
+  String get mushafFontsDownloadNote =>
+      'About 65 MB. Downloaded once, the Mushaf then works fully offline.';
+
+  @override
+  String get mushafFontsReady => 'All Mushaf fonts are downloaded';
+
+  @override
+  String mushafFontsSeededPages(int count) {
+    return '$count of 604 pages on this device';
+  }
+
+  @override
+  String get mushafFontsDownloading => 'Downloading Mushaf fonts…';
+
+  @override
+  String get mushafFontsDownloadDialogMessage =>
+      'The Mushaf page fonts (about 65 MB) are not built into the app to keep it small. Download them once so every page opens instantly offline — or continue now and pages will load one by one as you read.';
+
+  @override
+  String get fontsDownloadNow => 'Download now';
+
+  @override
+  String get fontsDownloadInBackground => 'In background';
+
+  @override
+  String get fontsDownloadingInBackground => 'Downloading Mushaf fonts in the background';
+
+  @override
+  String get azkarSoundsTitle => 'Azkar audio (offline)';
+
+  @override
+  String get azkarSoundsDownload => 'Download azkar audio';
+
+  @override
+  String get azkarSoundsDownloadNote =>
+      'About 6 MB. Downloaded once for offline recitation playback.';
+
+  @override
+  String get azkarSoundsReady => 'Azkar audio is downloaded';
+
+  @override
+  String get ali_mulla => 'Ali Ibn Ahmad Mulla (Makkah Haram)';
+
+  @override
+  String get makkah_haram => 'Adhan of Makkah Haram';
+
+  @override
+  String get madinah_haram => 'Adhan of Madinah Haram';
+
+  @override
+  String get al_aqsa => 'Adhan of Al-Aqsa Mosque';
+
+  @override
+  String downloadProgressText(String received, String total, int percent) {
+    return '$received MB of $total MB ($percent%)';
+  }
+
+  @override
+  String downloadProgressUnknown(String received) {
+    return 'Downloading… $received MB';
+  }
+
+  @override
+  String extractProgressText(int done, int total) {
+    return 'Extracting… $done/$total';
+  }
+
+  @override
+  String get downloadCompleteTitle => 'Download complete';
+
+  @override
+  String get downloadFailedTitle => 'Download failed';
+
+  @override
+  String get downloadFailedText => 'Download failed — tap download to retry';
 }

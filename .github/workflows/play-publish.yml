@@ -39,6 +39,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # quran_library is consumed by path (../quran_library) from our fork.
+      # The build-only branch drops the bundled QCF4 page fonts (~65MB);
+      # the app downloads them on demand instead. The branch must exist
+      # on the fork (push: git push origin build/no-bundled-qcf4-fonts).
+      # If the fork is private, add a PAT via `token:` on this step.
+      - name: Checkout quran_library fork (build branch)
+        uses: actions/checkout@v4
+        with:
+          repository: thesmarter/quran_library
+          ref: build/no-bundled-qcf4-fonts
+          path: quran_library
+
+      - name: Link quran_library sibling path
+        run: ln -sfn "$PWD/quran_library" ../quran_library
+
       # ── Java ───────────────────────────────────
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -132,7 +147,15 @@ jobs:
           flutter build appbundle \
             --flavor production \
             --dart-define=FLAVOR=production \
-            --release
+            --release \
+            --split-debug-info=build/app/outputs/symbols
+
+      - name: Upload debug symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-symbols
+          path: build/app/outputs/symbols
+          if-no-files-found: ignore
 
       - name: Verify AAB
         run: |

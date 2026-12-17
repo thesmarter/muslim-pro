@@ -61,7 +61,7 @@ class TallyCard extends StatelessWidget {
                   : null,
               image: isActivated
                   ? DecorationImage(
-                      image: const AssetImage("assets/images/grid.png"),
+                      image: const AssetImage("assets/images/grid.webp"),
                       fit: BoxFit.fitWidth,
                       repeat: ImageRepeat.repeat,
                       opacity: .06,

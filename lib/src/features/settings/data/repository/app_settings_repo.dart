@@ -255,6 +255,42 @@ class AppSettingsRepo {
   Future<void> changeQuranAllowLandscape({required bool value}) =>
       box.write(_quranAllowLandscapeKey, value);
 
+  ///MARK:On-demand downloads consent
+  /* ******* Background download consent for large optional content *******
+   *
+   * Mushaf QCF4 page fonts (~65MB) and azkar audio (~6MB) are no longer
+   * bundled. The user is asked once (dialog on first Mushaf open / first
+   * audio use): download now, download in background on app start, or
+   * later (per-page/per-file downloads still happen on demand — they are
+   * required to display/play anything). `asked` records that the dialog
+   * was shown so it isn't repeated every launch; `autoDownload` records
+   * the "in background" consent consumed at app start.
+   */
+
+  static const String _mushafFontsAskedKey = "mushafFontsAsked";
+  bool get mushafFontsAsked => box.read(_mushafFontsAskedKey) == true;
+
+  Future<void> changeMushafFontsAsked({required bool value}) =>
+      box.write(_mushafFontsAskedKey, value);
+
+  static const String _mushafFontsAutoDownloadKey = "mushafFontsAutoDownload";
+  bool get mushafFontsAutoDownload => box.read(_mushafFontsAutoDownloadKey) == true;
+
+  Future<void> changeMushafFontsAutoDownload({required bool value}) =>
+      box.write(_mushafFontsAutoDownloadKey, value);
+
+  static const String _azkarSoundsAskedKey = "azkarSoundsAsked";
+  bool get azkarSoundsAsked => box.read(_azkarSoundsAskedKey) == true;
+
+  Future<void> changeAzkarSoundsAsked({required bool value}) =>
+      box.write(_azkarSoundsAskedKey, value);
+
+  static const String _azkarSoundsAutoDownloadKey = "azkarSoundsAutoDownload";
+  bool get azkarSoundsAutoDownload => box.read(_azkarSoundsAutoDownloadKey) == true;
+
+  Future<void> changeAzkarSoundsAutoDownload({required bool value}) =>
+      box.write(_azkarSoundsAutoDownloadKey, value);
+
   ///MARK:Duas Catalog Sync
   /* ******* Duas catalog (remote defaults) sync state ******* */
 

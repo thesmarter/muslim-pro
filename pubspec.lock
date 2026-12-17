@@ -1263,10 +1263,9 @@ packages:
   quran_library:
     dependency: "direct main"
     description:
-      name: quran_library
-      sha256: "247cafc11d0840764dab1eec53178ffc30d7af2c600a6fc220f0b08a7d8cb3a4"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../quran_library"
+      relative: true
+    source: path
     version: "5.2.0"
   record:
     dependency: transitive

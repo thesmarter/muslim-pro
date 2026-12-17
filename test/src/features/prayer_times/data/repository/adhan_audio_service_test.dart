@@ -14,18 +14,15 @@ void main() {
     // AudioSession.instance catches MissingPluginException internally, but we
     // still install no-op handlers so constructing AdhanAudioService (which
     // creates an AudioPlayer) never surfaces unhandled channel errors.
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('adhan_scheduler'),
       (MethodCall call) async => null,
     );
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('com.ryanheise.audio_session'),
       (MethodCall call) async => null,
     );
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('com.ryanheise.just_audio.methods'),
       (MethodCall call) async => <String, dynamic>{},
     );
@@ -46,17 +43,19 @@ void main() {
         'noreen_mohammed',
         'wadie_alyamani',
         'yasser_alhouri',
+        'ali_mulla',
+        'makkah_haram',
+        'madinah_haram',
+        'al_aqsa',
       ]) {
         expect(adhanService.muadhins.containsKey(id), true, reason: 'missing $id');
       }
-      expect(adhanService.muadhins.length, 6);
+      expect(adhanService.muadhins.length, 10);
     });
 
     test('muadhins paths are correct', () {
-      expect(adhanService.muadhins['wadie_alyamani'],
-          'assets/sounds/azhan/wadie_alyamani.mp3');
-      expect(adhanService.muadhins['abdul_basit'],
-          'assets/sounds/azhan/abdul_basit.mp3');
+      expect(adhanService.muadhins['wadie_alyamani'], 'assets/sounds/azhan/wadie_alyamani.mp3');
+      expect(adhanService.muadhins['abdul_basit'], 'assets/sounds/azhan/abdul_basit.mp3');
       // Every entry follows assets/sounds/azhan/<id>.mp3.
       for (final entry in adhanService.muadhins.entries) {
         expect(entry.value, 'assets/sounds/azhan/${entry.key}.mp3');

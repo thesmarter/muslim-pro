@@ -56,3 +56,5 @@ app.*.map.json
 
 
 /web/
+# Generated downloadable packs (tools/package_downloadable_assets.sh)
+dist/

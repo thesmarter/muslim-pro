@@ -211,7 +211,7 @@
   "freqWeekly": "ہفتہ وار",
   "fullAdhanTestSuccess": "تمام اذان آوازوں کا کامیابی سے ٹیسٹ ہو گیا اور سسٹم کی درستگی کی تصدیق ہو گئی۔",
   "general": "عام",
-  "getValue": "{key, select, fajr{فجر} sunrise{طلوعِ آفتاب} sunrise_end{طلوعِ آفتاب کا اختتام} dhuhr{ظہر} asr{عصر} maghrib{مغرب} isha{عشاء} siddiq_hamdoun{صدیق حمدون} abdul_basit{عبدالباسط} farooq_hadrawi{فاروق حضراوی} noreen_mohammed{نورین محمد} wadie_alyamani{ودیع الیمانی} yasser_alhouri{یاسر الحوری} other{{key}}}",
+  "getValue": "{key, select, fajr{فجر} sunrise{طلوعِ آفتاب} sunrise_end{طلوعِ آفتاب کا اختتام} dhuhr{ظہر} asr{عصر} maghrib{مغرب} isha{عشاء} siddiq_hamdoun{صدیق حمدون} abdul_basit{عبدالباسط} farooq_hadrawi{فاروق حضراوی} noreen_mohammed{نورین محمد} wadie_alyamani{ودیع الیمانی} yasser_alhouri{یاسر الحوری}ali_mulla{علی بن احمد ملا (حرم مکی)}makkah_haram{اذان حرم مکی}madinah_haram{اذان حرم مدنی}al_aqsa{اذان مسجد الاقصی} other{{key}}}",
   "github": "GitHub ماخذ کوڈ",
   "goodEvening": "شب بخیر 🌙",
   "goodMorning": "صبح بخیر ☀️",
@@ -607,5 +607,70 @@
       }
     }
   },
-  "shareImageBrand": "Elmoslem Pro app"
+  "shareImageBrand": "Elmoslem Pro app",
+  "mushafFontsTitle": "Mushaf fonts (604 pages)",
+  "mushafFontsDownload": "Download all Mushaf fonts",
+  "mushafFontsDownloadNote": "About 65 MB. Downloaded once, the Mushaf then works fully offline.",
+  "mushafFontsReady": "All Mushaf fonts are downloaded",
+  "mushafFontsSeededPages": "{count} of 604 pages on this device",
+  "@mushafFontsSeededPages": {
+    "description": "Seeded Mushaf font pages count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafFontsDownloading": "Downloading Mushaf fonts…",
+  "mushafFontsDownloadDialogMessage": "The Mushaf page fonts (about 65 MB) are not built into the app to keep it small. Download them once so every page opens instantly offline — or continue now and pages will load one by one as you read.",
+  "fontsDownloadNow": "Download now",
+  "fontsDownloadInBackground": "In background",
+  "fontsDownloadingInBackground": "Downloading Mushaf fonts in the background",
+  "azkarSoundsTitle": "Azkar audio (offline)",
+  "azkarSoundsDownload": "Download azkar audio",
+  "azkarSoundsDownloadNote": "About 6 MB. Downloaded once for offline recitation playback.",
+  "azkarSoundsReady": "Azkar audio is downloaded",
+  "ali_mulla": "علی بن احمد ملا (حرم مکی)",
+  "makkah_haram": "اذان حرم مکی",
+  "madinah_haram": "اذان حرم مدنی",
+  "al_aqsa": "اذان مسجد الاقصی",
+  "downloadProgressText": "{received} MB of {total} MB ({percent}%)",
+  "@downloadProgressText": {
+    "description": "Pack download progress",
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadProgressUnknown": "Downloading… {received} MB",
+  "@downloadProgressUnknown": {
+    "description": "Pack download progress unknown total",
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "extractProgressText": "Extracting… {done}/{total}",
+  "@extractProgressText": {
+    "description": "Pack extraction progress",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadCompleteTitle": "Download complete",
+  "downloadFailedTitle": "Download failed",
+  "downloadFailedText": "Download failed — tap download to retry"
 }

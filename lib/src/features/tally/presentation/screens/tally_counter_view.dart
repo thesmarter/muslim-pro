@@ -61,7 +61,7 @@ class TallyCounterView extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: const AssetImage("assets/images/grid.png"),
+                  image: const AssetImage("assets/images/grid.webp"),
                   repeat: ImageRepeat.repeat,
                   opacity: .03,
                   colorFilter: ColorFilter.mode(

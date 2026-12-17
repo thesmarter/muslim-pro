@@ -211,7 +211,7 @@
   "freqWeekly": "በየሳምንቱ",
   "fullAdhanTestSuccess": "ሁሉም የአዛን ድምጾች በተሳካ ሁኔታ ተፈትነዋል እና የስርዓቱ ትክክለኛነት ተረጋግጧል።",
   "general": "አጠቃላይ",
-  "getValue": "{key, select, fajr{ፈጅር} sunrise{የንጋት} sunrise_end{የንጋት መጨረሻ} dhuhr{ዙህር} asr{ዐስር} maghrib{መግሪብ} isha{ኢሻ} siddiq_hamdoun{ሲዲቅ ሐምዱን} abdul_basit{አብዱል ባሲት} farooq_hadrawi{ፋሩቅ ሐድራዊ} noreen_mohammed{ኖሬን ሞሐመድ} wadie_alyamani{ዋዲ አል-ያማኒ} yasser_alhouri{ያሲር አል-ሑሪ} other{{key}}}",
+  "getValue": "{key, select, fajr{ፈጅር} sunrise{የንጋት} sunrise_end{የንጋት መጨረሻ} dhuhr{ዙህር} asr{ዐስር} maghrib{መግሪብ} isha{ኢሻ} siddiq_hamdoun{ሲዲቅ ሐምዱን} abdul_basit{አብዱል ባሲት} farooq_hadrawi{ፋሩቅ ሐድራዊ} noreen_mohammed{ኖሬን ሞሐመድ} wadie_alyamani{ዋዲ አል-ያማኒ} yasser_alhouri{ያሲር አል-ሑሪ}ali_mulla{አሊ ኢብን አህመድ ሙላ (የመከኸ ሐረም)}makkah_haram{የሐረም የመከኸ አዛን}madinah_haram{የሐረም የመዲና አዛን}al_aqsa{የአል-አቅሳ መስጂድ አዛን} other{{key}}}",
   "github": "የGithub የምንጭ ኮድ",
   "goodEvening": "እንኳን ደህና ምሽት 🌙",
   "goodMorning": "እንኳን ደህና ንጋት ☀️",
@@ -607,5 +607,70 @@
       }
     }
   },
-  "shareImageBrand": "Elmoslem Pro app"
+  "shareImageBrand": "Elmoslem Pro app",
+  "mushafFontsTitle": "Mushaf fonts (604 pages)",
+  "mushafFontsDownload": "Download all Mushaf fonts",
+  "mushafFontsDownloadNote": "About 65 MB. Downloaded once, the Mushaf then works fully offline.",
+  "mushafFontsReady": "All Mushaf fonts are downloaded",
+  "mushafFontsSeededPages": "{count} of 604 pages on this device",
+  "@mushafFontsSeededPages": {
+    "description": "Seeded Mushaf font pages count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafFontsDownloading": "Downloading Mushaf fonts…",
+  "mushafFontsDownloadDialogMessage": "The Mushaf page fonts (about 65 MB) are not built into the app to keep it small. Download them once so every page opens instantly offline — or continue now and pages will load one by one as you read.",
+  "fontsDownloadNow": "Download now",
+  "fontsDownloadInBackground": "In background",
+  "fontsDownloadingInBackground": "Downloading Mushaf fonts in the background",
+  "azkarSoundsTitle": "Azkar audio (offline)",
+  "azkarSoundsDownload": "Download azkar audio",
+  "azkarSoundsDownloadNote": "About 6 MB. Downloaded once for offline recitation playback.",
+  "azkarSoundsReady": "Azkar audio is downloaded",
+  "ali_mulla": "አሊ ኢብን አህመድ ሙላ (የመከኸ ሐረም)",
+  "makkah_haram": "የሐረም የመከኸ አዛን",
+  "madinah_haram": "የሐረም የመዲና አዛን",
+  "al_aqsa": "የአል-አቅሳ መስጂድ አዛን",
+  "downloadProgressText": "{received} MB of {total} MB ({percent}%)",
+  "@downloadProgressText": {
+    "description": "Pack download progress",
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadProgressUnknown": "Downloading… {received} MB",
+  "@downloadProgressUnknown": {
+    "description": "Pack download progress unknown total",
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "extractProgressText": "Extracting… {done}/{total}",
+  "@extractProgressText": {
+    "description": "Pack extraction progress",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadCompleteTitle": "Download complete",
+  "downloadFailedTitle": "Download failed",
+  "downloadFailedText": "Download failed — tap download to retry"
 }

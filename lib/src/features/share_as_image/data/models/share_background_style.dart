@@ -2,9 +2,9 @@ import 'package:muslim/generated/lang/app_localizations.dart';
 
 /// Decorative background treatments available for the shareable image card.
 enum ShareBackgroundStyle {
-  pattern('pattern', 'assets/images/share_bg_pattern.png'),
-  mosque('mosque', 'assets/images/share_bg_mosque.png'),
-  frame('frame', 'assets/images/share_bg_frame.png'),
+  pattern('pattern', 'assets/images/share_bg_pattern.webp'),
+  mosque('mosque', 'assets/images/share_bg_mosque.webp'),
+  frame('frame', 'assets/images/share_bg_frame.webp'),
   plain('plain', null);
 
   ShareBackgroundStyle(this.storageKey, this.assetPath);

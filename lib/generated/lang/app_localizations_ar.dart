@@ -654,6 +654,10 @@ class SAr extends S {
         'noreen_mohammed': 'نورين محمد صديق',
         'wadie_alyamani': 'وديع اليمني',
         'yasser_alhouri': 'ياسر الحوري',
+        'ali_mulla': 'علي بن أحمد ملا (الحرم المكي)',
+        'makkah_haram': 'أذان الحرم المكي',
+        'madinah_haram': 'أذان الحرم المدني',
+        'al_aqsa': 'أذان المسجد الأقصى',
         'other': '$key',
       },
     );
@@ -1852,4 +1856,86 @@ class SAr extends S {
 
   @override
   String get shareImageBrand => 'تطبيق حصن المسلم';
+
+  @override
+  String get mushafFontsTitle => 'خطوط المصحف (604 صفحات)';
+
+  @override
+  String get mushafFontsDownload => 'تحميل كل خطوط المصحف';
+
+  @override
+  String get mushafFontsDownloadNote =>
+      'حوالي 65 ميجابايت. تُحمّل مرة واحدة ثم يعمل المصحف كاملاً دون اتصال.';
+
+  @override
+  String get mushafFontsReady => 'كل خطوط المصحف محمّلة';
+
+  @override
+  String mushafFontsSeededPages(int count) {
+    return '$count من 604 صفحات على هذا الجهاز';
+  }
+
+  @override
+  String get mushafFontsDownloading => 'جاري تحميل خطوط المصحف…';
+
+  @override
+  String get mushafFontsDownloadDialogMessage =>
+      'خطوط صفحات المصحف (حوالي 65 ميجابايت) غير مضمّنة في التطبيق لتقليل حجمه. حمّلها مرة واحدة لتعمل كل الصفحات فوراً دون اتصال، أو تابع الآن وستُحمّل الصفحات واحدة تلو الأخرى أثناء القراءة.';
+
+  @override
+  String get fontsDownloadNow => 'تحميل الآن';
+
+  @override
+  String get fontsDownloadInBackground => 'في الخلفية';
+
+  @override
+  String get fontsDownloadingInBackground => 'جاري تحميل خطوط المصحف في الخلفية';
+
+  @override
+  String get azkarSoundsTitle => 'أصوات الأذكار (دون اتصال)';
+
+  @override
+  String get azkarSoundsDownload => 'تحميل أصوات الأذكار';
+
+  @override
+  String get azkarSoundsDownloadNote => 'حوالي 6 ميجابايت. تُحمّل مرة واحدة للاستماع دون اتصال.';
+
+  @override
+  String get azkarSoundsReady => 'أصوات الأذكار محمّلة';
+
+  @override
+  String get ali_mulla => 'علي بن أحمد ملا (الحرم المكي)';
+
+  @override
+  String get makkah_haram => 'أذان الحرم المكي';
+
+  @override
+  String get madinah_haram => 'أذان الحرم المدني';
+
+  @override
+  String get al_aqsa => 'أذان المسجد الأقصى';
+
+  @override
+  String downloadProgressText(String received, String total, int percent) {
+    return 'تم تحميل $received من $total ميجابايت ($percent%)';
+  }
+
+  @override
+  String downloadProgressUnknown(String received) {
+    return 'جاري التحميل… $received ميجابايت';
+  }
+
+  @override
+  String extractProgressText(int done, int total) {
+    return 'جاري فك الضغط… $done من $total';
+  }
+
+  @override
+  String get downloadCompleteTitle => 'اكتمل التحميل';
+
+  @override
+  String get downloadFailedTitle => 'فشل التحميل';
+
+  @override
+  String get downloadFailedText => 'فشل التحميل — اضغط التحميل للمحاولة مجدداً';
 }
