@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:bot_toast/bot_toast.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
@@ -60,7 +61,11 @@ class AppState extends State<App> {
   /// the engine can take seconds before presenting its first frame (shader
   /// compilation, debug mode), so a timer started in [initState] expired
   /// before the splash was ever visible — the splash appeared to be skipped.
-  static const Duration _splashMinVisible = Duration(milliseconds: 1500);
+  // Web loads fast and has no store-update to show off, so a long
+  // artificial splash just feels like slowness there.
+  static const Duration _splashMinVisibleWeb = Duration(milliseconds: 600);
+  static const Duration _splashMinVisibleNative = Duration(milliseconds: 1500);
+  static const Duration _splashMinVisible = kIsWeb ? _splashMinVisibleWeb : _splashMinVisibleNative;
 
   /// Hard cap so a slow or failed data load can never block the app.
   static const Duration _splashMaxVisible = Duration(seconds: 8);
@@ -155,14 +160,20 @@ class AppState extends State<App> {
   /// Whether the first screen after the splash needs the home dashboard data.
   bool get _needsHomeData {
     final settings = sl<AppSettingsRepo>();
-    return settings.isLanguageChosen && settings.currentVersion == sl<PackageInfo>().version;
+    if (!settings.isLanguageChosen) return false;
+    // Web has no store-update/what's-new flow (redeploys update it),
+    // so only the language gate stands between splash and home.
+    if (kIsWeb) return true;
+    return settings.currentVersion == sl<PackageInfo>().version;
   }
 
   /// The first real screen shown once the splash is gone.
   Widget _firstScreen() {
     final settings = sl<AppSettingsRepo>();
     if (!settings.isLanguageChosen) return const LanguageSelectionScreen();
-    if (settings.currentVersion != sl<PackageInfo>().version) {
+    // Web: skip the store-style "what's new" onboarding — a redeploy
+    // is the update, there is nothing new to announce per version.
+    if (!kIsWeb && settings.currentVersion != sl<PackageInfo>().version) {
       return const OnBoardingScreen();
     }
     return const HomeScreen();

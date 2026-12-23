@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/features/localization/data/app_language.dart';
@@ -103,7 +104,9 @@ class AppLanguageTile extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            if (showNewBadge && language.isNew) ...[
+                            // "New" badges announce store-release
+                            // additions; meaningless on web redeploys.
+                            if (showNewBadge && !kIsWeb && language.isNew) ...[
                               const SizedBox(width: 8),
                               Container(
                                 padding: const EdgeInsets.symmetric(

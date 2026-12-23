@@ -57,13 +57,14 @@ dependencies:
   path_provider: ^2.1.6
   persistent_bottom_nav_bar_v2: ^7.0.0
   # Local fork (thesmarter/quran_library), consumed by path. The checked-out
-  # branch there must be `build/no-bundled-qcf4-fonts`
-  # (see ../quran_library/BUILD_BRANCH.md): it only drops the bundled
-  # QCF4 page fonts from the fork's pubspec so this app downloads them on
-  # demand instead of shipping ~65MB. Upstreamable fixes live on the
-  # fork's `fix/audio-playback` branch; the build delta stays local to
-  # that branch and must never be merged into the public release.
-  # Clean-checkout alternative (once the branch is pushed to the fork):
+  # branch there must be `build/no-bundled-qcf4-fonts` — the shipping
+  # branch (see ../quran_library/BUILD_BRANCH.md for the fixed two-branch
+  # rule): it is the fork's public `main` (upstream + upstreamable fixes
+  # only) plus one build-only delta that drops the bundled QCF4 page
+  # fonts from the fork's pubspec so this app downloads them on demand
+  # instead of shipping ~65MB. The delta stays local to that branch and
+  # must never be merged into the public release.
+  # Clean-checkout alternative (branch is published on the fork):
   #   quran_library:
   #     git:
   #       url: https://github.com/thesmarter/quran_library.git

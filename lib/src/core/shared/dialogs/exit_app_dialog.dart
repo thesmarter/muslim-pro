@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
@@ -28,6 +29,9 @@ Future<bool> showExitConfirmationDialog(BuildContext context) async {
 
 /// Shows the exit confirmation dialog and closes the app if confirmed.
 Future<void> confirmAppExit(BuildContext context) async {
+  // Web has no "exit app" concept: the browser back button must
+  // never be trapped behind an exit confirmation dialog.
+  if (kIsWeb) return;
   if (await showExitConfirmationDialog(context)) {
     await SystemNavigator.pop();
   }
@@ -70,6 +74,7 @@ class ExitConfirmPopScope extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) return child;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {

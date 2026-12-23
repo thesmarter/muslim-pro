@@ -1,15 +1,18 @@
 #!/bin/bash
 # Updates the local quran_library fork and rebases our build delta.
 #
-# Branch model (see ../quran_library/BUILD_BRANCH.md):
-#   upstream/main (alheekmahlib) <- origin/main (thesmarter fork)
-#     <- fix/audio-playback                  (upstreamable fixes)
-#     <- build/no-bundled-qcf4-fonts         (build-only: no bundled fonts)
+# Branch model — exactly two long-lived branches
+# (see ../quran_library/BUILD_BRANCH.md):
+#   upstream/main (alheekmahlib) <- main (thesmarter fork, PUBLIC:
+#     upstream + upstreamable fixes only, the only branch published
+#     upstream)
+#     <- build/no-bundled-qcf4-fonts (SHIPPING: main + build-only
+#        delta, never published upstream)
 #
 # This script:
 #   1. fetches upstream + origin
-#   2. rebases fix/audio-playback onto upstream/main and tests it
-#   3. rebases build/no-bundled-qcf4-fonts onto fix/audio-playback and tests it
+#   2. rebases main onto upstream/main and tests it
+#   3. rebases build/no-bundled-qcf4-fonts onto main and tests it
 #   4. refreshes this app's dependencies (path dependency picks it up)
 #
 # Usage: tools/update_quran_library.sh [--dry-run]
@@ -22,7 +25,7 @@ DRY_RUN=0
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LIB="$ROOT/../quran_library"
-FIX_BRANCH="fix/audio-playback"
+PUBLIC_BRANCH="main"
 BUILD_BRANCH="build/no-bundled-qcf4-fonts"
 
 run() {
@@ -45,19 +48,20 @@ git remote get-url upstream >/dev/null 2>&1 || \
 run git fetch upstream
 run git fetch origin
 
-echo "== Rebasing $FIX_BRANCH onto upstream/main =="
-run git checkout "$FIX_BRANCH"
+echo "== Rebasing $PUBLIC_BRANCH onto upstream/main =="
+run git checkout "$PUBLIC_BRANCH"
 run git rebase upstream/main
-run flutter test test/quran_fonts_service_cache_version_test.dart
+run flutter test
 
-echo "== Rebasing $BUILD_BRANCH onto $FIX_BRANCH =="
+echo "== Rebasing $BUILD_BRANCH onto $PUBLIC_BRANCH =="
 run git checkout "$BUILD_BRANCH"
-run git rebase "$FIX_BRANCH"
+run git rebase "$PUBLIC_BRANCH"
 run flutter test test/quran_fonts_service_cache_version_test.dart
 
 echo "== Refreshing muslimapp dependencies =="
 cd "$ROOT"
 run flutter pub get
 
-echo "Done. If CI needs the build branch, push it to the fork only:"
-echo "  git -C ../quran_library push origin $BUILD_BRANCH"
+echo "Done. Publish (only these two branches, never anything else):"
+echo "  git -C ../quran_library push origin $PUBLIC_BRANCH"
+echo "  git -C ../quran_library push --force-with-lease origin $BUILD_BRANCH"

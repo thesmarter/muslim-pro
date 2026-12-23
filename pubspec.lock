@@ -1290,7 +1290,7 @@ packages:
       path: "../quran_library"
       relative: true
     source: path
-    version: "5.2.0"
+    version: "5.3.1+1"
   record:
     dependency: transitive
     description:

@@ -144,13 +144,18 @@ Future<void> initServices() async {
 
 /// تهيئة ثقيلة غير حاجبة: قرآن + إشعارات + أذان + Firebase + جدولة الصلوات.
 Future<void> _initHeavyInBackground() async {
-  try {
-    // Via the service facade: cached/idempotent future shared with the
-    // Quran screens' gate, word audio enabled, app digit conventions set.
-    // A failure here is not fatal — the gate retries on screen open.
-    await sl<QuranLibraryService>().ensureInitialized();
-  } catch (e) {
-    hisnPrint("Error initializing QuranLibrary: $e");
+  // Web: skip the eager init — the library loads its data/fonts over
+  // the network and every other tab is lighter without it. The Quran
+  // screens' gate awaits the same idempotent future on first open.
+  if (!kIsWeb) {
+    try {
+      // Via the service facade: cached/idempotent future shared with the
+      // Quran screens' gate, word audio enabled, app digit conventions set.
+      // A failure here is not fatal — the gate retries on screen open.
+      await sl<QuranLibraryService>().ensureInitialized();
+    } catch (e) {
+      hisnPrint("Error initializing QuranLibrary: $e");
+    }
   }
 
   // Consented background downloads (Mushaf fonts pack + azkar audio):
@@ -176,10 +181,14 @@ Future<void> _initHeavyInBackground() async {
 
   // Audio routing last: pins Quran to the media stream and locks the
   // headset/Bluetooth media-button receiver down until Quran UI opens.
-  try {
-    await sl<AppAudioCoordinator>().init();
-  } catch (e) {
-    hisnPrint("Error initializing AppAudioCoordinator: $e");
+  // Skipped on web: media-button routing is Android-only, and hooking
+  // the Quran player before the (deferred) library init throws.
+  if (!kIsWeb) {
+    try {
+      await sl<AppAudioCoordinator>().init();
+    } catch (e) {
+      hisnPrint("Error initializing AppAudioCoordinator: $e");
+    }
   }
 
   // Auto-sync prayer times and reschedule notifications on app start

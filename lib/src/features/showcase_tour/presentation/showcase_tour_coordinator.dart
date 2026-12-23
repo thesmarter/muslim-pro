@@ -157,6 +157,10 @@ class ShowcaseTourCoordinator {
   void onTourDismiss(GlobalKey? key) {
     if (_duasEditorTransition) return;
     _closeDuaEditor();
+    // Any dismissal (skip/tap-outside) also counts as done: with
+    // 17 steps almost nobody finishes naturally, so without this the
+    // tour nagged on every single launch.
+    unawaited(sl<ShowcaseTourRepo>().markTourCompleted());
   }
 
   Future<void> _transitionToDuaEditorStep() async {
@@ -240,6 +244,11 @@ class ShowcaseTourCoordinator {
   void startTour() {
     if (!_initialized) return;
     if (isTourCompleted) return;
+    // Mark as seen the first time it shows: completion is otherwise
+    // only reported on a natural finish, and almost nobody taps
+    // through every step — so the tour restarted on every launch.
+    // It remains replayable anytime from Settings ("Restart Tour").
+    unawaited(sl<ShowcaseTourRepo>().markTourCompleted());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final sv = ShowcaseView.get();
       if (!sv.isShowcaseRunning) {
