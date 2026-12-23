@@ -71,6 +71,9 @@ class AzkarSoundsDownloadService {
 
   /// Reads the persisted pack status and seeds [statusNotifier].
   Future<PackDownloadStatus> loadPersistedStatus() async {
+    // Web: audio is streamed from the release URLs on demand (no
+    // on-disk pack), so there is no persisted status to restore.
+    if (kIsWeb) return statusNotifier.value;
     try {
       final file = await _statusFile();
       if (await file.exists()) {
@@ -118,6 +121,7 @@ class AzkarSoundsDownloadService {
 
   /// Local downloaded path for [fileName], or null when not downloaded.
   Future<String?> localPathFor(String fileName) async {
+    if (kIsWeb) return null;
     final dir = await _dir();
     final file = File(p.join(dir.path, fileName));
     return await file.exists() && await file.length() > 0 ? file.path : null;
@@ -125,6 +129,7 @@ class AzkarSoundsDownloadService {
 
   /// Whether the full pack was downloaded and extracted successfully.
   Future<bool> isPackDownloaded() async {
+    if (kIsWeb) return false;
     final dir = await _dir();
     return File(p.join(dir.path, _packMarker)).existsSync();
   }
@@ -132,6 +137,7 @@ class AzkarSoundsDownloadService {
   /// Downloads a single audio file (first-play path). Returns its
   /// local path, or null when the download failed.
   Future<String?> downloadSingle(String fileName) async {
+    if (kIsWeb) return null;
     final existing = await localPathFor(fileName);
     if (existing != null) return existing;
 
@@ -170,6 +176,11 @@ class AzkarSoundsDownloadService {
     void Function(double progress)? onProgress,
     bool notifyOnComplete = false,
   }) {
+    if (kIsWeb) {
+      onProgress?.call(1);
+      statusNotifier.value = const PackDownloadStatus.done();
+      return Future<void>.value();
+    }
     return _packFuture ??= _doDownloadPack(
       onProgress,
       notifyOnComplete,
@@ -287,6 +298,7 @@ class AzkarSoundsDownloadService {
 
   /// Deletes the downloaded pack (used from the Downloads screen).
   Future<void> deletePack() async {
+    if (kIsWeb) return;
     final dir = await _dir();
     await for (final entity in dir.list(followLinks: false)) {
       await _safeDelete(entity);
@@ -302,6 +314,7 @@ class AzkarSoundsDownloadService {
   /// Starts the background pack download when the user previously
   /// consented to it.
   Future<void> maybeStartAutoDownload() async {
+    if (kIsWeb) return;
     final persisted = await loadPersistedStatus();
     final interrupted =
         persisted.phase == PackDownloadPhase.downloading ||

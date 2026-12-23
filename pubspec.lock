@@ -304,6 +304,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.8.1"
+  dev_build:
+    dependency: transitive
+    description:
+      name: dev_build
+      sha256: "9d880ee3284f485761ca36e16f3a3a63d38fc1952dd3014a02085a21ac88bad8"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.3"
   dio:
     dependency: transitive
     description:
@@ -1220,6 +1228,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
+  pool:
+    dependency: transitive
+    description:
+      name: pool
+      sha256: "4177f68c237ea2128d1bee66ac17b2ce05ba3dbaafcbdd54c5d40a39d0b6b11c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.3"
   posix:
     dependency: transitive
     description:
@@ -1244,6 +1260,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.6"
+  process_run:
+    dependency: transitive
+    description:
+      name: process_run
+      sha256: "560990d2c280e2a6a73fb2523073c336ec525eb499543af11feeb945c7a669c6"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.4+3"
   provider:
     dependency: transitive
     description:
@@ -1504,6 +1528,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.8"
+  sqflite_common_ffi_web:
+    dependency: "direct main"
+    description:
+      name: sqflite_common_ffi_web
+      sha256: "1e66a1509ee1fd16cba1a7c8338a6f898f8f67c104196bb95b31f8457c3d51ea"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.3.2"
   sqflite_darwin:
     dependency: transitive
     description:

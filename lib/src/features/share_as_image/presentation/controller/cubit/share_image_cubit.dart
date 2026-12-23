@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
 import 'package:capture_widget/core/widget_capture_controller.dart';
 import 'package:equatable/equatable.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:gal/gal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
@@ -405,7 +405,9 @@ class ShareImageCubit extends Cubit<ShareImageState> {
       filesData.add(byteData);
       filesName.add(fileName);
 
-      if (PlatformExtension.isDesktop) {
+      if (kIsWeb) {
+        await _saveWeb(filesData, fileName: filesName);
+      } else if (PlatformExtension.isDesktop) {
         await _saveDesktop(filesData, fileName: filesName);
       } else {
         if (!context.mounted) return;
@@ -440,6 +442,18 @@ class ShareImageCubit extends Cubit<ShareImageState> {
       final Uint8List uint8List = filesData[i].buffer.asUint8List();
       final File file = File(path.join(dir, fileName[i]));
       await file.writeAsBytes(uint8List);
+    }
+  }
+
+  /// Web: no file system or gallery — download each PNG via the
+  /// browser's save dialog (FilePicker with bytes).
+  Future _saveWeb(List<ByteData> filesData, {required List<String> fileName}) async {
+    for (var i = 0; i < filesData.length; i++) {
+      await FilePicker.saveFile(
+        dialogTitle: 'Save image',
+        fileName: fileName[i],
+        bytes: filesData[i].buffer.asUint8List(),
+      );
     }
   }
 
@@ -492,6 +506,23 @@ class ShareImageCubit extends Cubit<ShareImageState> {
       if (byteData == null) return;
 
       final uint8List = byteData.buffer.asUint8List();
+
+      if (kIsWeb) {
+        final String timestamp = DateTime.now().millisecondsSinceEpoch.toString();
+        await FilePicker.saveFile(
+          dialogTitle: 'Save image',
+          fileName: 'DownloadedImage_$timestamp.png',
+          bytes: uint8List,
+        );
+        final messageContext = captureWidgetController.imageKey.currentContext;
+        if (messageContext != null && messageContext.mounted) {
+          showToast(
+            msg: S.of(messageContext).imageSavedSuccessfully,
+            type: ToastType.success,
+          );
+        }
+        return;
+      }
 
       final hasPermission = await Gal.hasPermission();
       if (!hasPermission) {

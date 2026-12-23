@@ -5,6 +5,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/models/audio_delay_type_enum.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/models/audio_repeat_type_enum.dart';
@@ -248,6 +249,12 @@ class ZikrAudioPlayerCubit extends Cubit<ZikrAudioPlayerState> {
   /// present, otherwise a one-off download, and finally the bundled
   /// asset (older builds / tests that still ship the files).
   Future<Source> _resolveSource(String assetPath, String fileName) async {
+    // Web: no on-disk pack and the azkar audio is not bundled — stream
+    // the single file from the same release URL the pack uses.
+    if (kIsWeb) {
+      final url = AzkarSoundsDownloadService.fileUrlTemplate.replaceAll('{file}', fileName);
+      return UrlSource(url);
+    }
     final service = azkarSoundsService;
     if (service != null) {
       final local = await service.localPathFor(fileName);

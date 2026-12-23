@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
@@ -18,7 +20,7 @@ class DBHelper {
   Future<String> getDbPath() async {
     late final String path;
 
-    if (Platform.isWindows) {
+    if (PlatformExtension.isWindows) {
       final dbPath = (await getApplicationSupportDirectory()).path;
       path = join(dbPath, dbName);
     } else {
@@ -33,9 +35,18 @@ class DBHelper {
     hisnPrint("$dbName copying new db...");
 
     try {
-      Directory(dirname(path)).createSync(recursive: true);
       final ByteData data = await rootBundle.load(dbAssetPath);
       final List<int> bytes = data.buffer.asUint8List();
+
+      if (kIsWeb) {
+        // No file system on web: seed the IndexedDB-backed factory
+        // (sqflite_common_ffi_web) directly from the asset bytes.
+        await databaseFactory.writeDatabaseBytes(path, Uint8List.fromList(bytes));
+        hisnPrint("$dbName copy done (web)");
+        return;
+      }
+
+      Directory(dirname(path)).createSync(recursive: true);
 
       // Check if the ByteData size matches the expected size (optional, for debugging)
       hisnPrint(

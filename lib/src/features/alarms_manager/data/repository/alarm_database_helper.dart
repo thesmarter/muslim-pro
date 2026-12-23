@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/alarm.dart';
 import 'package:muslim/src/features/home/data/models/zikr_title.dart';
@@ -35,7 +35,7 @@ class AlarmDatabaseHelper {
   Future<String> getDbPath() async {
     late final String path;
 
-    if (Platform.isWindows) {
+    if (PlatformExtension.isWindows) {
       final dbPath = (await getApplicationSupportDirectory()).path;
       path = join(dbPath, dbName);
     } else {

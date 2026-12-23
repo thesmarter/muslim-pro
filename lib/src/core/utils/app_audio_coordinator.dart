@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/adhan_audio_service.dart';
 import 'package:quran_library/quran_library.dart';
@@ -94,7 +94,7 @@ class AppAudioCoordinator with WidgetsBindingObserver {
   /// Pins the Quran recitation player to the media stream explicitly so a
   /// previous adhan alarm configuration can never leak into it.
   Future<void> pinQuranToMedia() async {
-    if (!Platform.isAndroid && !Platform.isIOS) return;
+    if (!PlatformExtension.isAndroid && !PlatformExtension.isIOS) return;
     try {
       await AudioCtrl.instance.state.audioPlayer.setAndroidAudioAttributes(
         const AndroidAudioAttributes(
@@ -126,7 +126,7 @@ class AppAudioCoordinator with WidgetsBindingObserver {
   }
 
   Future<void> _refreshMediaButtonRouting() async {
-    if (!Platform.isAndroid) return;
+    if (!PlatformExtension.isAndroid) return;
     final enabled = shouldEnableMediaButtons(
       quranPlaying: _quranPlaying,
       quranScreenVisible: _quranScreenVisible,

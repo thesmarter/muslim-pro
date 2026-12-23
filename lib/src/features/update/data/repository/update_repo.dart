@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/update/data/models/update_info_model.dart';
@@ -10,6 +11,9 @@ class UpdateRepo {
   static const String _logUrl = '$_baseUrl/api/log';
 
   Future<UpdateInfo?> fetchUpdateInfo() async {
+    // Web builds update by redeploying; the store-update API also
+    // sends no CORS headers, so skip the check entirely on web.
+    if (kIsWeb) return null;
     try {
       final response = await http.get(Uri.parse(_apiUrl)).timeout(const Duration(seconds: 5));
       
@@ -28,6 +32,7 @@ class UpdateRepo {
   }
 
   Future<void> logUpdateAction(String action) async {
+    if (kIsWeb) return;
     try {
       await http.post(
         Uri.parse(_logUrl),

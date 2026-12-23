@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -10,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:muslim/app.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/extensions/localization_extension.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/alarms_manager/data/repository/alarm_database_helper.dart';
@@ -84,6 +86,10 @@ class LocalNotificationManager {
     try {
       await _configureLocalTimeZone();
 
+      // Web: flutter_local_notifications has no background scheduling;
+      // the show/schedule entry points below no-op on kIsWeb as well.
+      if (kIsWeb) return;
+
       const AndroidInitializationSettings androidInitializationSettings =
           AndroidInitializationSettings('@mipmap/ic_launcher');
 
@@ -108,7 +114,7 @@ class LocalNotificationManager {
         onDidReceiveBackgroundNotificationResponse: onDidReceiveNotificationResponse,
       );
 
-      if (Platform.isAndroid) {
+      if (PlatformExtension.isAndroid) {
         final androidPlugin = flutterLocalNotificationsPlugin
             .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
@@ -183,7 +189,7 @@ class LocalNotificationManager {
 
   WindowsInitializationSettings _windowsInitializationSettings() {
     String? iconPath;
-    if (Platform.isWindows) {
+    if (PlatformExtension.isWindows) {
       final String exePath = Platform.resolvedExecutable;
       final String appDir = path.dirname(exePath);
       iconPath = path.join(
@@ -212,6 +218,7 @@ class LocalNotificationManager {
   }
 
   Future<bool> requestPermissionWithDialog({bool triggerOnStartup = false}) async {
+    if (kIsWeb) return false;
     if (_isDialogShowing) return false;
 
     final appSettingsRepo = sl<AppSettingsRepo>();
@@ -228,10 +235,10 @@ class LocalNotificationManager {
     bool notificationsAllowed = false;
     bool exactAlarmsAllowed = true;
 
-    if (Platform.isAndroid) {
+    if (PlatformExtension.isAndroid) {
       notificationsAllowed = await androidPlugin?.areNotificationsEnabled() ?? false;
       exactAlarmsAllowed = await androidPlugin?.canScheduleExactNotifications() ?? true;
-    } else if (Platform.isIOS) {
+    } else if (PlatformExtension.isIOS) {
       notificationsAllowed = await isPermissionGranted();
       exactAlarmsAllowed = true;
     }
@@ -257,10 +264,12 @@ class LocalNotificationManager {
   }
 
   Future<void> cancelAllNotifications() async {
+    if (kIsWeb) return;
     await flutterLocalNotificationsPlugin.cancelAll();
   }
 
   Future<void> cancelNotificationById({required int id}) async {
+    if (kIsWeb) return;
     await flutterLocalNotificationsPlugin.cancel(id: id);
   }
 
@@ -404,6 +413,8 @@ class LocalNotificationManager {
   }) async {
     hisnPrint("Showing immediate adhan notification - sound: $soundFileName, muadhin: $muadhinId");
 
+    if (kIsWeb) return;
+
     await flutterLocalNotificationsPlugin.show(
       id: id,
       title: title,
@@ -428,6 +439,7 @@ class LocalNotificationManager {
     String? body,
     required String payload,
   }) async {
+    if (kIsWeb) return;
     await flutterLocalNotificationsPlugin.show(
       id: 999,
       title: title,
@@ -469,6 +481,7 @@ class LocalNotificationManager {
     required String? payload,
     DateTimeComponents? matchDateTimeComponents,
   }) async {
+    if (kIsWeb) return;
     try {
       await flutterLocalNotificationsPlugin.zonedSchedule(
         id: id,
@@ -619,16 +632,19 @@ class LocalNotificationManager {
   }
 
   Future<void> cancelScheduledNotificationById({required int id}) async {
+    if (kIsWeb) return;
     await flutterLocalNotificationsPlugin.cancel(id: id);
   }
 
   Future<void> cancelPreAdhanScheduledNotifications() async {
+    if (kIsWeb) return;
     for (int i = 7000; i <= 7300; i++) {
       await flutterLocalNotificationsPlugin.cancel(id: i);
     }
   }
 
   Future<void> cancelPostAdhanScheduledNotifications() async {
+    if (kIsWeb) return;
     for (int i = 8000; i <= 8300; i++) {
       await flutterLocalNotificationsPlugin.cancel(id: i);
     }
@@ -713,11 +729,11 @@ class LocalNotificationManager {
   }
 
   Future<bool> isPermissionGranted() async {
-    if (Platform.isAndroid) {
+    if (PlatformExtension.isAndroid) {
       final androidPlugin = flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
       return await androidPlugin?.areNotificationsEnabled() ?? false;
-    } else if (Platform.isIOS) {
+    } else if (PlatformExtension.isIOS) {
       final iosPlugin = flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
       final permissions = await iosPlugin?.checkPermissions();
@@ -727,7 +743,7 @@ class LocalNotificationManager {
   }
 
   // Future<void> _ensureAdhanChannelExists(String soundFileName) async {
-  //   if (!Platform.isAndroid) return;
+  //   if (!PlatformExtension.isAndroid) return;
 
   //   final androidPlugin = flutterLocalNotificationsPlugin
   //       .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();

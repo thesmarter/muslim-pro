@@ -1,10 +1,10 @@
-import 'dart:io';
-
 import 'package:adhan/adhan.dart';
+import 'package:flutter/foundation.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/extensions/localization_extension.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
@@ -15,7 +15,11 @@ import 'package:muslim/src/features/prayer_times/data/repository/countdown_notif
 class PrayerTimesRepo {
   late final GetStorage _box = GetStorage();
   static const String _settingsKey = 'prayer_settings';
-  final Geocoding _geocoding = Geocoding();
+  // The geocoding plugin has no working web implementation
+  // (constructing Geocoding() throws on web), so reverse/forward
+  // geocoding is skipped there — coordinates still come from
+  // Geolocator, and the city name is filled in only on native.
+  final Geocoding? _geocoding = kIsWeb ? null : Geocoding();
 
   static const String defaultMuadhin = 'wadie_alyamani';
 
@@ -57,6 +61,11 @@ class PrayerTimesRepo {
     }
 
     if (settings.latitude == 0 && settings.longitude == 0) return;
+
+    // Web: no background alarms/notifications — prayer times are still
+    // calculated and shown, but nothing can be scheduled while the tab
+    // is closed, so skip the native scheduling below entirely.
+    if (kIsWeb) return;
 
     // Cancel ALL existing notifications and alarms
     for (int i = 2000; i <= 2070; i++) {
@@ -159,7 +168,7 @@ class PrayerTimesRepo {
     //    after midnight so the 7-day window never lapses and all
     //    times stay accurate as they drift through the year.
     // ─────────────────────────────────────────────────────
-    if (Platform.isAndroid) {
+    if (PlatformExtension.isAndroid) {
       final nextRun = DateTime.now().add(const Duration(days: 1));
       final trigger = DateTime(nextRun.year, nextRun.month, nextRun.day, 0, 5);
       await adhanService.scheduleMaintenanceAlarm(trigger);
@@ -381,8 +390,10 @@ class PrayerTimesRepo {
   }
 
   Future<Placemark?> getPlacemark(double latitude, double longitude) async {
+    final geocoding = _geocoding;
+    if (geocoding == null) return null;
     try {
-      final placemarks = await _geocoding.placemarkFromCoordinates(latitude, longitude);
+      final placemarks = await geocoding.placemarkFromCoordinates(latitude, longitude);
       if (placemarks.isNotEmpty) {
         return placemarks.first;
       }
@@ -393,8 +404,10 @@ class PrayerTimesRepo {
   }
 
   Future<List<Location>> searchLocation(String query) async {
+    final geocoding = _geocoding;
+    if (geocoding == null) return [];
     try {
-      return await _geocoding.locationFromAddress(query);
+      return await geocoding.locationFromAddress(query);
     } catch (e) {
       return [];
     }

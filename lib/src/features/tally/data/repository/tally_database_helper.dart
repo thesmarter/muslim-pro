@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/tally/data/models/tally.dart';
 import 'package:path/path.dart';
@@ -35,7 +35,7 @@ class TallyDatabaseHelper {
   Future<String> getDbPath() async {
     late final String path;
 
-    if (Platform.isWindows) {
+    if (PlatformExtension.isWindows) {
       final dbPath = (await getApplicationSupportDirectory()).path;
       path = join(dbPath, dbName);
     } else {

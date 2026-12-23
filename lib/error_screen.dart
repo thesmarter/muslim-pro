@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,7 +29,7 @@ class ErrorScreen extends StatelessWidget {
       );
       final Email email = Email(
         body: 'حدث خطأ غير متوقع أثناء استخدام التطبيق.',
-        subject: 'حصن المسلم | خلل في الأداء | ${appVersion()}',
+        subject: 'المسلم برو | خلل في الأداء | ${appVersion()}',
         recipients: [emailReceiver],
         attachmentPaths: [errorReportFilePath],
       );
@@ -56,7 +57,7 @@ class ErrorScreen extends StatelessWidget {
 
     ///
     buffer.writeln('App Version: ${appVersion()}');
-    buffer.writeln('Operating System: ${Platform.operatingSystem}');
+    buffer.writeln('Operating System: ${defaultTargetPlatform.name}');
     buffer.writeln(lineBreaker);
 
     ///
@@ -72,6 +73,9 @@ class ErrorScreen extends StatelessWidget {
   }
 
   Future<String> writeToTextFile(String text) async {
+    // No file system on web: the email send below fails and the caller
+    // falls back to a mailto: link.
+    if (kIsWeb) return '';
     final Directory directory = await getTemporaryDirectory();
     final File file = File('${directory.path}/ErrorReport.txt');
     await file.writeAsString(text);

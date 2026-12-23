@@ -1,10 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/alarms_manager/data/repository/alarm_database_helper.dart';
 import 'package:muslim/src/features/fake_hadith/data/repository/fake_hadith_database_helper.dart';
@@ -37,7 +38,7 @@ class BackupRestoreRepo {
     paths.add(await alarmDatabaseHelper.getDbPath());
 
     late final String fakeHadithPath;
-    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+    if (PlatformExtension.isDesktop) {
       final dbPath = (await getApplicationSupportDirectory()).path;
       fakeHadithPath = join(dbPath, FakeHadithDBHelper.dbName);
     } else {
@@ -83,6 +84,16 @@ class BackupRestoreRepo {
       // Gather Databases
       final dbPaths = await _getDbPaths();
       for (final path in dbPaths) {
+        if (kIsWeb) {
+          // Databases live in IndexedDB on web — read via the factory.
+          try {
+            final bytes = await databaseFactory.readDatabaseBytes(path);
+            archive.addFile(ArchiveFile(basename(path), bytes.length, bytes));
+          } catch (e) {
+            hisnPrint("Backup: skipping $path: $e");
+          }
+          continue;
+        }
         final file = File(path);
         if (await file.exists()) {
           final bytes = await file.readAsBytes();
@@ -93,7 +104,7 @@ class BackupRestoreRepo {
       final zipBytes = ZipEncoder().encode(archive);
       if (zipBytes.isEmpty) return false;
 
-      if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+      if (kIsWeb || PlatformExtension.isDesktop) {
         final now = DateTime.now();
         final timestamp =
             '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}${now.second.toString().padLeft(2, '0')}';
@@ -140,10 +151,14 @@ class BackupRestoreRepo {
 
       if (result.isEmpty) return false;
 
-      final filePath = result.first.path;
-      if (filePath == null) return false;
+      final picked = result.first;
+      // Web picks have no path: read through the platform interface.
+      // Native picks carry a path, read from disk as before.
+      final List<int>? bytes = kIsWeb
+          ? await picked.readAsBytes()
+          : (picked.path != null ? await File(picked.path!).readAsBytes() : null);
+      if (bytes == null) return false;
 
-      final bytes = await File(filePath).readAsBytes();
       final archive = ZipDecoder().decodeBytes(bytes);
 
       // Close all DB connections before overriding files
@@ -179,8 +194,15 @@ class BackupRestoreRepo {
             );
 
             if (targetPath.isNotEmpty) {
-              final targetFile = File(targetPath);
-              await targetFile.writeAsBytes(data, flush: true);
+              if (kIsWeb) {
+                await databaseFactory.writeDatabaseBytes(
+                  targetPath,
+                  Uint8List.fromList(data),
+                );
+              } else {
+                final targetFile = File(targetPath);
+                await targetFile.writeAsBytes(data, flush: true);
+              }
             }
           }
         }

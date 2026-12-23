@@ -74,3 +74,18 @@ flutter build apk --flavor dev --dart-define=FLAVOR=dev
 flutter build apk --flavor production --dart-define=FLAVOR=production
 # Build App Bundle (لل متجر)
 flutter build appbundle --flavor production --dart-define=FLAVOR=production
+
+# Web (نسخة الويب)
+# One-off setup (creates web/sqlite3.wasm + web/sqflite_sw.js for the
+# sqflite_common_ffi_web factory; the files are committed):
+dart run sqflite_common_ffi_web:setup
+# Build release (also copies the QCF4 Mushaf page fonts from
+# ../quran_library into build/web — plain `flutter build web` leaves
+# the Quran reader without page fonts, see build-web.sh):
+./build-web.sh
+# Serve the result (any static host works, e.g.):
+python3 -m http.server 8000 --directory build/web
+# Or during development, after running build-web.sh once for the fonts:
+flutter run -d chrome --web-port 8000
+# (then copy the fonts into the dev server output if the reader
+#  reports missing QCF4 fonts)

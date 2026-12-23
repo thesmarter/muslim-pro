@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/src/core/di/dependency_injection.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/extensions/localization_extension.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
@@ -48,7 +47,7 @@ class _PermissionDialogState extends State<PermissionDialog> with WidgetsBinding
     final nAllowed = await sl<LocalNotificationManager>().isPermissionGranted();
     bool eAllowed = true;
 
-    if (Platform.isAndroid) {
+    if (PlatformExtension.isAndroid) {
       final androidPlugin = widget.flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
       eAllowed = await androidPlugin?.canScheduleExactNotifications() ?? true;
@@ -77,13 +76,13 @@ class _PermissionDialogState extends State<PermissionDialog> with WidgetsBinding
               isGranted: _notificationsAllowed,
               onTap: () async {
                 if (!_notificationsAllowed) {
-                  if (Platform.isAndroid) {
+                  if (PlatformExtension.isAndroid) {
                     final androidPlugin = widget.flutterLocalNotificationsPlugin
                         .resolvePlatformSpecificImplementation<
                           AndroidFlutterLocalNotificationsPlugin
                         >();
                     await androidPlugin?.requestNotificationsPermission();
-                  } else if (Platform.isIOS) {
+                  } else if (PlatformExtension.isIOS) {
                     final iosPlugin = widget.flutterLocalNotificationsPlugin
                         .resolvePlatformSpecificImplementation<
                           IOSFlutterLocalNotificationsPlugin
@@ -107,7 +106,7 @@ class _PermissionDialogState extends State<PermissionDialog> with WidgetsBinding
               },
             ),
             const SizedBox(height: 16),
-            if (Platform.isAndroid)
+            if (PlatformExtension.isAndroid)
               _PermissionTile(
                 label: SX.current.preciseTiming,
                 description: SX.current.preciseTimingDesc,
@@ -141,7 +140,7 @@ class _PermissionDialogState extends State<PermissionDialog> with WidgetsBinding
           child: Text(SX.current.later),
         ),
         FilledButton(
-          onPressed: (_notificationsAllowed && (!Platform.isAndroid || _exactAlarmsAllowed))
+          onPressed: (_notificationsAllowed && (!PlatformExtension.isAndroid || _exactAlarmsAllowed))
               ? () => Navigator.pop(context, true)
               : null,
           child: Text(SX.current.done),

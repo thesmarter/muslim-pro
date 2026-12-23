@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:muslim/src/features/quran/data/models/verse_model.dart';
 import 'package:path/path.dart';
@@ -21,13 +22,18 @@ class UthmaniRepository {
     final exists = await databaseExists(path);
 
     if (!exists) {
-      try {
-        await Directory(dirname(path)).create(recursive: true);
-      } catch (_) {}
-
       final data = await rootBundle.load(join("assets", "db", "quran.ar.uthmani.v2.db"));
       final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-      await File(path).writeAsBytes(bytes, flush: true);
+
+      if (kIsWeb) {
+        // No file system on web: seed the IndexedDB-backed factory.
+        await databaseFactory.writeDatabaseBytes(path, bytes);
+      } else {
+        try {
+          await Directory(dirname(path)).create(recursive: true);
+        } catch (_) {}
+        await File(path).writeAsBytes(bytes, flush: true);
+      }
     }
 
     return await openDatabase(path, readOnly: true);

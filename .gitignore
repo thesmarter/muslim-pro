@@ -32,7 +32,6 @@
 /build/
 
 # Web related
-lib/generated_plugin_registrant.dart
 
 # Symbolication related
 app.*.symbols
@@ -55,6 +54,5 @@ app.*.map.json
 /android/app/google-services.json
 
 
-/web/
 # Generated downloadable packs (tools/package_downloadable_assets.sh)
 dist/

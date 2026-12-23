@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:adhan/adhan.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:muslim/generated/lang/app_localizations.dart';
 import 'package:muslim/src/core/extensions/extension.dart';
+import 'package:muslim/src/core/extensions/extension_platform.dart';
 import 'package:muslim/src/core/shared/widgets/loading.dart';
 import 'package:muslim/src/features/prayer_times/data/models/prayer_settings.dart';
 import 'package:muslim/src/features/prayer_times/presentation/controller/prayer_times_bloc.dart';
@@ -47,12 +47,12 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
     try {
       final plugin = FlutterLocalNotificationsPlugin();
       try {
-        if (Platform.isAndroid) {
+        if (PlatformExtension.isAndroid) {
           final android = plugin
               .resolvePlatformSpecificImplementation<
                   AndroidFlutterLocalNotificationsPlugin>();
           await android?.requestNotificationsPermission();
-        } else if (Platform.isIOS) {
+        } else if (PlatformExtension.isIOS) {
           final ios = plugin.resolvePlatformSpecificImplementation<
               IOSFlutterLocalNotificationsPlugin>();
           await ios?.requestPermissions(
@@ -65,7 +65,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
 
       bool canScheduleExact = true;
       try {
-        if (Platform.isAndroid) {
+        if (PlatformExtension.isAndroid) {
           final android = plugin
               .resolvePlatformSpecificImplementation<
                   AndroidFlutterLocalNotificationsPlugin>();

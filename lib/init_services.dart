@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -18,6 +19,7 @@ import 'package:muslim/src/core/extensions/localization_extension.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/core/utils/app_audio_coordinator.dart';
 import 'package:muslim/src/core/utils/app_bloc_observer.dart';
+import 'package:muslim/src/core/utils/db_factory_init.dart';
 import 'package:muslim/src/core/values/constant.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/adhan_audio_service.dart';
@@ -27,7 +29,6 @@ import 'package:muslim/src/features/quran/data/repository/quran_library_service.
 import 'package:muslim/src/features/themes/data/repository/theme_repo.dart';
 import 'package:muslim/src/features/ui/data/repository/local_repo.dart';
 import 'package:muslim/src/features/zikr_audio_player/data/repository/azkar_sounds_download_service.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:window_manager/window_manager.dart';
@@ -135,10 +136,8 @@ Future<void> initServices() async {
 
   unawaited(phoneDeviceBars());
 
-  if (PlatformExtension.isDesktopOrWeb) {
-    sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
-  }
+  // Desktop: FFI factory; Android/iOS: plugin default; web: WASM factory.
+  await initDatabaseFactory();
 
   await initWindowsManager();
 }
@@ -238,6 +237,7 @@ Future<void> _setupFirebase() async {
 
 // ignore: unreachable_member
 Future phoneDeviceBars() async {
+  if (kIsWeb) return;
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(statusBarColor: Colors.transparent),
   );

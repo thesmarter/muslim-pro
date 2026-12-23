@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 enum VolumeButtonEvent {
@@ -46,6 +47,7 @@ class VolumeButtonManager {
   Stream<VolumeButtonEvent> get stream => _streamController.stream;
 
   Future<void> toggleActivation({required bool activate}) async {
+    if (kIsWeb) return;
     await channel.invokeMethod(
       'activate_volumeBtn',
       activate,

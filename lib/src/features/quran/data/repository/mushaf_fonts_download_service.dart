@@ -121,6 +121,12 @@ class MushafFontsDownloadService {
   /// Reads the persisted download status (survives app restarts so an
   /// interrupted download can resume) and seeds [statusNotifier].
   Future<PackDownloadStatus> loadPersistedStatus() async {
+    // Web: quran_library loads page fonts itself (no on-disk cache to
+    // seed), so the pack always reads as complete.
+    if (kIsWeb) {
+      statusNotifier.value = const PackDownloadStatus.done();
+      return statusNotifier.value;
+    }
     try {
       final file = await _statusFile();
       if (await file.exists()) {
@@ -187,12 +193,14 @@ class MushafFontsDownloadService {
 
   /// Whether [page]'s font is already seeded in the library cache.
   Future<bool> pageFontExists(int page) async {
+    if (kIsWeb) return true;
     final dir = await _cacheDir();
     return _hasPage(dir, page.clamp(1, totalPages));
   }
 
   /// Number of page fonts currently seeded in the library cache.
   Future<int> seededCount() async {
+    if (kIsWeb) return totalPages;
     final dir = await _cacheDir();
     final pageRe = RegExp(r'^page(\d+)\.ttf$');
     var count = 0;
@@ -215,6 +223,10 @@ class MushafFontsDownloadService {
     Iterable<int> pages, {
     void Function(double progress)? onProgress,
   }) async {
+    if (kIsWeb) {
+      onProgress?.call(1);
+      return;
+    }
     final dir = await _cacheDir();
     await _ensureVersionFile(dir);
 
@@ -271,6 +283,11 @@ class MushafFontsDownloadService {
     void Function(double progress)? onProgress,
     bool notifyOnComplete = false,
   }) {
+    if (kIsWeb) {
+      onProgress?.call(1);
+      statusNotifier.value = const PackDownloadStatus.done();
+      return Future<void>.value();
+    }
     return _downloadAllFuture ??= _doDownloadAll(
       onProgress,
       notifyOnComplete,
@@ -484,6 +501,7 @@ class MushafFontsDownloadService {
   /// library keeps the directory). Fonts already registered in memory
   /// by the library remain usable until the app restarts.
   Future<void> deleteAll() async {
+    if (kIsWeb) return;
     final dir = await _cacheDir();
     final pageRe = RegExp(r'^page\d+\.ttf$');
     await for (final entity in dir.list(followLinks: false)) {
@@ -503,6 +521,7 @@ class MushafFontsDownloadService {
   /// consented to it ("download in background" dialog choice or a
   /// manual download from the Downloads screen).
   Future<void> maybeStartAutoDownload() async {
+    if (kIsWeb) return;
     final persisted = await loadPersistedStatus();
     final interrupted =
         persisted.phase == PackDownloadPhase.downloading ||

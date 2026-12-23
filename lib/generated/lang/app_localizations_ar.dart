@@ -111,7 +111,7 @@ class SAr extends S {
   String get changeLanguageLater => 'يمكنك تغيير هذا في أي وقت من الإعدادات';
 
   @override
-  String get appTitle => 'حصن المسلم';
+  String get appTitle => 'المسلم برو';
 
   @override
   String get areYouSure => 'هل أنت متأكد؟';
