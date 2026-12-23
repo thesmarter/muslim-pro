@@ -5,10 +5,13 @@ import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/update/data/models/update_info_model.dart';
 
 class UpdateRepo {
-  // URL of your Vercel deployment
-  static const String _baseUrl = 'https://muslimpro-landing.vercel.app';
-  static const String _apiUrl = '$_baseUrl/api/update';
-  static const String _logUrl = '$_baseUrl/api/log';
+  // Cloudflare Worker dashboard backend (muslim-pro-dashboard repo) on the
+  // smart.sd custom domain. The old Vercel deployment
+  // (muslimpro-landing.vercel.app) is gone.
+  // Public so other services (e.g. FcmDeviceService) share the same origin.
+  static const String baseUrl = 'https://muslim-api.smart.sd';
+  static const String _apiUrl = '$baseUrl/api/update';
+  static const String _logUrl = '$baseUrl/api/log';
 
   Future<UpdateInfo?> fetchUpdateInfo() async {
     // Web builds update by redeploying; the store-update API also

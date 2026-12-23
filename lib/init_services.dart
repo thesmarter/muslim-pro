@@ -20,6 +20,7 @@ import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/core/utils/app_audio_coordinator.dart';
 import 'package:muslim/src/core/utils/app_bloc_observer.dart';
 import 'package:muslim/src/core/utils/db_factory_init.dart';
+import 'package:muslim/src/core/utils/fcm_device_service.dart';
 import 'package:muslim/src/core/values/constant.dart';
 import 'package:muslim/src/features/alarms_manager/data/models/local_notification_manager.dart';
 import 'package:muslim/src/features/prayer_times/data/repository/adhan_audio_service.dart';
@@ -239,6 +240,10 @@ Future<void> _setupFirebase() async {
     messaging.subscribeToTopic('all');
     messaging.subscribeToTopic('info');
     messaging.subscribeToTopic('dev');
+
+    // تسجيل توكن الجهاز في خادم لوحة التحكم (Cloudflare Worker) ليصل
+    // تدوير التوكن. لا يحجب الإقلاع أبدًا (يفشل بصمت عند عدم الاتصال).
+    unawaited(const FcmDeviceService().registerCurrentToken());
   } catch (e) {
     hisnPrint('Firebase init error: $e');
   }
