@@ -89,3 +89,7 @@ python3 -m http.server 8000 --directory build/web
 flutter run -d chrome --web-port 8000
 # (then copy the fonts into the dev server output if the reader
 #  reports missing QCF4 fonts)
+# Publish to GitHub Pages (https://thesmarter.github.io/muslim-pro/):
+#   BASE_HREF=/muslim-pro/ ./build-web.sh
+#   # force-push build/web contents to the gh-pages branch (orphan
+#   # commit in a temp repo), then Pages rebuilds from gh-pages:/

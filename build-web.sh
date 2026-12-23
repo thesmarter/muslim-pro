@@ -14,10 +14,12 @@ set -euo pipefail
 # committing them under web/) keeps this repo free of the duplicate.
 #
 # Extra args are passed through to `flutter build web`.
+# BASE_HREF: url path the build is served from (default "/").
+# GitHub Pages project sites need e.g. BASE_HREF=/muslim-pro/.
 
 cd "$(dirname "$0")"
 
-flutter build web --release "$@"
+flutter build web --release --base-href="${BASE_HREF:-/}" "$@"
 
 FONTS_SRC="../quran_library/assets/fonts/quran_fonts_qfc4"
 FONTS_DST="build/web/assets/packages/quran_library/assets/fonts/quran_fonts_qfc4"
