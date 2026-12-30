@@ -62,12 +62,21 @@ class _QuranLibraryGateState extends State<QuranLibraryGate> {
     // from its on-disk cache first and the bundled assets are gone.
     // Best-effort and time-boxed — a failure must not block the gate;
     // background seeding continues via the service's downloads.
+    //
+    // Fast path: once the whole ±10 window is already on disk (the
+    // normal case after the first visit), waiting for seedAround here
+    // only flashes the loading screen on every reader entry — the
+    // checks below are plain file-existence tests. The blocking seed
+    // is kept for cold/missing windows, where the first page build
+    // must not race a missing font.
     try {
       final fonts = sl<MushafFontsDownloadService>();
       final page = service.currentPageNumber;
-      await fonts
-          .seedAround(page, onProgress: (p) => _seedProgress.value = p)
-          .timeout(const Duration(seconds: 25), onTimeout: () {});
+      if (!await fonts.isWindowSeeded(page)) {
+        await fonts
+            .seedAround(page, onProgress: (p) => _seedProgress.value = p)
+            .timeout(const Duration(seconds: 25), onTimeout: () {});
+      }
 
       // Warm the library's font cache with ONE call before the subtree
       // builds: concurrent first page builds can otherwise observe the

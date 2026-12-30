@@ -202,6 +202,21 @@ class MushafFontsDownloadService {
     return _hasPage(dir, page.clamp(1, totalPages));
   }
 
+  /// Whether [centerPage] ± [radius] are all seeded already (local file
+  /// existence checks only — no network). The Quran gate uses this to
+  /// skip its blocking seed wait on the common warm-cache path instead
+  /// of flashing the loading screen on every reader entry.
+  Future<bool> isWindowSeeded(int centerPage, {int radius = 10}) async {
+    if (kIsWeb) return true;
+    final dir = await _cacheDir();
+    final start = (centerPage - radius).clamp(1, totalPages);
+    final end = (centerPage + radius).clamp(1, totalPages);
+    for (int p = start; p <= end; p++) {
+      if (!_hasPage(dir, p)) return false;
+    }
+    return true;
+  }
+
   /// Number of page fonts currently seeded in the library cache.
   Future<int> seededCount() async {
     if (kIsWeb) return totalPages;
