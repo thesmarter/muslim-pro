@@ -17,15 +17,18 @@ import 'package:path_provider/path_provider.dart';
 /// Downloads the Mushaf QCF4 page fonts (~65 MB, 604 pages) into the
 /// `quran_library` font cache so the app bundle stays small.
 ///
-/// `quran_library` is consumed **unmodified** (its pubspec no longer
-/// bundles the fonts). The library reads decompressed fonts from
-/// `<documents>/quran_fonts_cache/page{N}.ttf` first, so this service
-/// seeds that exact cache contract:
+/// `quran_library` is consumed with only its pubspec asset entry
+/// removed on the shipping branch (fonts stay out of the bundle).
+/// The library now loads page fonts from bundled assets by default,
+/// so `QuranLibraryService` registers this seeded directory via
+/// `QuranFontsService.externalFontCachePath`: the library then reads
+/// decompressed fonts from `<documents>/quran_fonts_cache/page{N}.ttf`
+/// first and never deletes the host-owned directory. This service
+/// seeds that contract:
 ///
 /// - directory `quran_fonts_cache` under the documents folder;
-/// - `cache_version.txt` containing [_expectedCacheVersion] (the
-///   library wipes the directory on a version mismatch — if a library
-///   upgrade bumps its cache version, update the constant below);
+/// - `cache_version.txt` containing [_expectedCacheVersion] (kept as
+///   seeding bookkeeping; the current library ignores the marker);
 /// - decompressed `page{N}.ttf` files, written atomically (tmp +
 ///   rename) so the library never reads a partially written font.
 ///
@@ -88,9 +91,10 @@ class MushafFontsDownloadService {
     return dir;
   }
 
-  /// Ensures the cache-version marker matches the library's expected
-  /// version; on mismatch the directory contents are cleared first
-  /// (mirroring the library's own validation) so seeded files survive.
+  /// Ensures the cache-version marker matches [_expectedCacheVersion];
+  /// on mismatch the directory contents are cleared first so stale
+  /// seeded files from another format never survive into a new seeding.
+  /// (Bookkeeping only — the library ignores the marker.)
   Future<void> _ensureVersionFile(Directory dir) async {
     final versionFile = File(p.join(dir.path, 'cache_version.txt'));
     String? stored;

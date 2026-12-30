@@ -1,9 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:muslim/src/core/functions/print.dart';
 import 'package:muslim/src/features/quran/data/models/quran_target.dart';
+import 'package:muslim/src/features/quran/data/repository/mushaf_fonts_download_service.dart';
 import 'package:muslim/src/features/settings/data/repository/app_settings_repo.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:quran_library/quran_library.dart';
 
 /// Facade over the `quran_library` singleton.
@@ -64,6 +68,24 @@ class QuranLibraryService {
         hindiDigits: hindiDigits,
       ),
     );
+    // The updated library loads page fonts from bundled assets and no
+    // longer reads the on-disk cache this app seeds — it even deletes
+    // that folder as legacy. Point it at our seeded directory instead
+    // (read-first there, never deleted by the library) so the
+    // unbundled-fonts build keeps working. Web has no documents
+    // directory and keeps loading from assets; a failure here leaves
+    // the asset fallback in place.
+    if (!kIsWeb) {
+      try {
+        final docs = await getApplicationDocumentsDirectory();
+        QuranFontsService.externalFontCachePath = p.join(
+          docs.path,
+          MushafFontsDownloadService.cacheDirName,
+        );
+      } catch (e) {
+        hisnPrint('QuranLibraryService: external font cache path failed: $e');
+      }
+    }
     // Word-by-word audio (public CDN, no auth) — must follow init().
     QuranLibrary.initWordAudio();
   }
@@ -198,8 +220,7 @@ class QuranLibraryService {
   /// one warm-up call *after* the host seeded the font files (gate)
   /// completes the initialization first, so every later page build
   /// resolves the real cache directory.
-  Future<void> warmUpMushafFont(int page) =>
-      QuranFontsService.ensurePagesLoaded(page, radius: 0);
+  Future<void> warmUpMushafFont(int page) => QuranFontsService.ensurePagesLoaded(page, radius: 0);
 
   // ── Word audio ────────────────────────────────────────────────────────
 
