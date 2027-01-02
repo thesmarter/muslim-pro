@@ -1,0 +1,15 @@
+{
+  "$schema": "https://waqftech.org/schemas/waqf-dpl-1.0.json",
+  "schemaVersion": 1,
+  "licenseLevel": "WaqfDPL-Mulzim 1.0",
+  "licensor": "فريق سمارت (Detatech)",
+  "effectiveDate": "2027-01-02",
+  "licenseFile": "LICENSE.md",
+  "licenseUrl": "https://waqftech.org/license/1.0",
+  "licenseEvidenceUrl": "https://github.com/thesmarter/muslim-pro/blob/main/LICENSE.md",
+  "work": {
+    "name": "المسلم برو",
+    "repo": "https://github.com/thesmarter/muslim-pro",
+    "site": "https://thesmarter.github.io/muslim-pro/"
+  }
+}
